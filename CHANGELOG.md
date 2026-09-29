@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Modern Notification System:** Replaced intrusive browser alerts with sleek, non-blocking Toast notifications across all core tools.
 - **Asynchronous Feedback:** Added global loading overlays and spinners to provide immediate, clear visual feedback during computationally heavy operations.
 
+### Fixed
+- **Responsive Header Layout:** Fixed an issue where navigation links overlapped the brand logo between 1024px and 1460px by switching to a fluid layout, adapting font sizes, and adjusting the hamburger menu breakpoint to `1280px` (`xl`).
+- **CloudGenerator Node Density:** Resolved a severe logic flaw where generated clouds were always extremely dense. The `cloud_size` is now computed explicitly based on the domain's bounding box rather than the proximity of contour pixels, correctly respecting the "Node density" user preference.
+
 ### Changed
 - **Global UI/UX Overhaul:** Re-engineered the entire application interface (Home, ContourCreator, CloudGenerator, CloudViewer, and NeighborsCalculator) using Tailwind CSS to deliver a cohesive, modern, and responsive user experience.
 - **Informational Pages Redesign:** Rebuilt the About, Examples, and Privacy Notice pages using a glassmorphic aesthetic and responsive grid layouts, adapting them perfectly to both light and dark themes.

@@ -91,7 +91,8 @@ Last Modification:
         <!-- Badge -->
         <div
             class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/20 bg-black/5 dark:bg-white/5 backdrop-blur-md px-4 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 mb-8 opacity-0 animate-[fade-in-up_0.8s_ease-out_forwards]">
-            <span class="flex h-2 w-2 rounded-full bg-purple-600 dark:bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,1)]"></span>
+            <span
+                class="flex h-2 w-2 rounded-full bg-purple-600 dark:bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,1)]"></span>
             {{ _('CloudGenerator Module') }}
         </div>
 
@@ -99,7 +100,8 @@ Last Modification:
         <h1
             class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-black dark:text-white mb-6 max-w-5xl mx-auto drop-shadow-2xl leading-tight opacity-0 animate-[fade-in-up_1s_ease-out_0.2s_forwards]">
             {{ _('Generate point clouds.') }} <br class="hidden md:block" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500 dark:from-purple-400 dark:via-blue-400 dark:to-white">{{
+            <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500 dark:from-purple-400 dark:via-blue-400 dark:to-white">{{
                 _('With absolute control.') }}</span>
         </h1>
 
@@ -139,10 +141,12 @@ Last Modification:
 <section id="uploadSectionContainer"
     class="py-12 md:py-24 bg-gray-100 dark:bg-[#0a0a0a] min-h-[60vh] relative z-10 flex items-center justify-center opacity-0 animate-[fade-in-up_1s_ease-out_0.2s_forwards]">
     <div class="mx-auto w-full max-w-5xl px-6">
-        <div class="premium-card bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 p-8 md:p-12 shadow-xl dark:shadow-2xl">
+        <div
+            class="premium-card bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 p-8 md:p-12 shadow-xl dark:shadow-2xl">
             <div class="text-center mb-10">
                 <h2 class="text-3xl font-bold text-black dark:text-white mb-3">{{ _('Upload Data') }}</h2>
-                <p class="text-gray-600 dark:text-gray-400">{{ _('Select a CSV file to generate your point cloud, or use our reference
+                <p class="text-gray-600 dark:text-gray-400">{{ _('Select a CSV file to generate your point cloud, or use
+                    our reference
                     example.') }}</p>
             </div>
 
@@ -159,9 +163,11 @@ Last Modification:
                                 <i id="uploadIcon"
                                     class="fas fa-cloud-upload-alt text-3xl text-blue-600 dark:text-blue-400 group-hover:text-blue-500 dark:group-hover:text-blue-300"></i>
                             </div>
-                            <h4 id="uploadTitle" class="mb-2 text-base font-semibold text-black dark:text-white">{{ _('Drop your CSV
+                            <h4 id="uploadTitle" class="mb-2 text-base font-semibold text-black dark:text-white">{{
+                                _('Drop your CSV
                                 file here') }}</h4>
-                            <p id="uploadSubtitle" class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ _('or click to browse files')
+                            <p id="uploadSubtitle" class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ _('or click
+                                to browse files')
                                 }}</p>
                             <div class="flex gap-3">
                                 <span
@@ -179,18 +185,21 @@ Last Modification:
                             <div class="relative w-20 h-20 mx-auto mb-6">
                                 <!-- Background track -->
                                 <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 80 80">
-                                    <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(0,0,0,0.1)" class="dark:stroke-[rgba(255,255,255,0.1)]"
-                                        stroke-width="4"></circle>
-                                    <circle class="progress-ring-circle transition-all duration-300 ease-out" style="transform-origin: 40px 40px;" cx="40"
-                                        cy="40" r="36" fill="none" stroke="#3b82f6" stroke-width="4"
-                                        stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+                                    <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(0,0,0,0.1)"
+                                        class="dark:stroke-[rgba(255,255,255,0.1)]" stroke-width="4"></circle>
+                                    <circle class="progress-ring-circle transition-all duration-300 ease-out"
+                                        style="transform-origin: 40px 40px;" cx="40" cy="40" r="36" fill="none"
+                                        stroke="#3b82f6" stroke-width="4" stroke-dasharray="226.19"
+                                        stroke-dashoffset="226.19"></circle>
                                 </svg>
                                 <!-- Text in center -->
                                 <div class="absolute inset-0 flex items-center justify-center">
-                                    <span id="progressText" class="text-lg font-bold text-black dark:text-white font-mono">0%</span>
+                                    <span id="progressText"
+                                        class="text-lg font-bold text-black dark:text-white font-mono">0%</span>
                                 </div>
                             </div>
-                            <p id="progressMessage" class="text-lg font-bold text-gray-700 dark:text-gray-300">{{ _('Analyzing data...') }}
+                            <p id="progressMessage" class="text-lg font-bold text-gray-700 dark:text-gray-300">{{
+                                _('Analyzing data...') }}
                             </p>
                         </div>
 
@@ -200,8 +209,10 @@ Last Modification:
                                 class="h-16 w-16 mx-auto rounded-2xl bg-green-100 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 flex items-center justify-center text-green-600 dark:text-green-400 mb-6">
                                 <i class="fas fa-check-circle text-2xl"></i>
                             </div>
-                            <h4 class="text-lg font-bold text-black dark:text-white mb-2">{{ _('Analysis Complete!') }}</h4>
-                            <p id="uploadedFileName" class="text-green-600 dark:text-green-400">{{ _('Data loaded successfully') }}</p>
+                            <h4 class="text-lg font-bold text-black dark:text-white mb-2">{{ _('Analysis Complete!') }}
+                            </h4>
+                            <p id="uploadedFileName" class="text-green-600 dark:text-green-400">{{ _('Data loaded
+                                successfully') }}</p>
                         </div>
 
                         <div id="uploadError"
@@ -211,7 +222,8 @@ Last Modification:
                                 <i class="fas fa-exclamation-triangle text-2xl"></i>
                             </div>
                             <h4 class="text-lg font-bold text-black dark:text-white mb-2">{{ _('Upload Error') }}</h4>
-                            <p id="errorMessage" class="text-gray-600 dark:text-gray-400 mb-6">{{ _('Please try again') }}</p>
+                            <p id="errorMessage" class="text-gray-600 dark:text-gray-400 mb-6">{{ _('Please try again')
+                                }}</p>
                             <button
                                 class="inline-flex items-center gap-2 rounded-full bg-red-100 dark:bg-red-500/20 border border-red-200 dark:border-red-500/30 px-6 py-2.5 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-500/30 transition-colors"
                                 onclick="event.stopPropagation(); resetUpload()">
@@ -233,30 +245,41 @@ Last Modification:
                                 <i class="fas fa-file-csv text-purple-600 dark:text-purple-400"></i>
                             </div>
                             <div>
-                                <h3 class="text-base font-semibold text-black dark:text-white">{{ _('Required Format') }}</h3>
-                                <p class="text-xs text-gray-600 dark:text-gray-400">{{ _('Structure your CSV data') }}</p>
+                                <h3 class="text-base font-semibold text-black dark:text-white">{{ _('Required Format')
+                                    }}</h3>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">{{ _('Structure your CSV data') }}
+                                </p>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2 mb-6">
-                            <div class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
+                            <div
+                                class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
                                 <div class="font-mono text-black dark:text-white text-sm font-bold">{{ _('x') }}</div>
-                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('float') }}</div>
+                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('float')
+                                    }}</div>
                             </div>
-                            <div class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
+                            <div
+                                class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
                                 <div class="font-mono text-black dark:text-white text-sm font-bold">{{ _('y') }}</div>
-                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('float') }}</div>
+                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('float')
+                                    }}</div>
                             </div>
-                            <div class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
-                                <div class="font-mono text-black dark:text-white text-sm font-bold">{{ _('region') }}</div>
-                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('int') }}</div>
+                            <div
+                                class="bg-white dark:bg-white/5 rounded-lg p-3 border border-black/10 dark:border-white/10 text-center shadow-sm dark:shadow-none">
+                                <div class="font-mono text-black dark:text-white text-sm font-bold">{{ _('region') }}
+                                </div>
+                                <div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase mt-1">{{ _('int') }}
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-white dark:bg-[#0a0a0a] rounded-xl border border-black/10 dark:border-white/10 overflow-hidden font-mono text-xs shadow-sm dark:shadow-none">
+                        <div
+                            class="bg-white dark:bg-[#0a0a0a] rounded-xl border border-black/10 dark:border-white/10 overflow-hidden font-mono text-xs shadow-sm dark:shadow-none">
                             <div
                                 class="flex items-center justify-between px-4 py-2 border-b border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/5">
-                                <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2"><i class="fas fa-code"></i> {{
+                                <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2"><i
+                                        class="fas fa-code"></i> {{
                                     _('example.csv') }}</span>
                                 <button
                                     onclick="copyToClipboard('x,y,region\n0.4571,0.8178,1\n0.4559,0.8166,1\n0.4547,0.8166,1')"
@@ -271,7 +294,8 @@ Last Modification:
                                     1<br>2<br>3<br>4
                                 </div>
                                 <div class="px-4 py-3 text-gray-700 dark:text-gray-300">
-                                    <div class="text-purple-600 dark:text-purple-400 font-bold">{{ _('x,y,region') }}</div>
+                                    <div class="text-purple-600 dark:text-purple-400 font-bold">{{ _('x,y,region') }}
+                                    </div>
                                     <div>0.4571,0.8178,1</div>
                                     <div>0.4559,0.8166,1</div>
                                     <div>0.4547,0.8166,1</div>
@@ -284,7 +308,8 @@ Last Modification:
                         <div class="flex items-start gap-3">
                             <i class="fas fa-lightbulb text-yellow-500/70 mt-1"></i>
                             <div>
-                                <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">{{ _('Use files generated by ContourCreator for
+                                <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">{{ _('Use files generated by
+                                    ContourCreator for
                                     seamless integration.') }}</p>
                                 <a href="{{ url_for('static', filename='examples/example_1_contour.csv') }}"
                                     download="example_1_contour.csv"
@@ -303,7 +328,8 @@ Last Modification:
 <!-- Main Application Workspace -->
 <section id="cloudSection" class="hidden py-12 md:py-16 bg-gray-100 dark:bg-[#0a0a0a] min-h-[40vh] relative z-10">
     <div class="mx-auto w-full max-w-[1600px] px-6">
-        <div class="premium-card bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 p-0 overflow-hidden shadow-xl dark:shadow-2xl">
+        <div
+            class="premium-card bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 p-0 overflow-hidden shadow-xl dark:shadow-2xl">
 
             <!-- Main Toolbar -->
             <div
@@ -327,7 +353,8 @@ Last Modification:
             </div>
 
             <!-- Workspace Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-black/10 dark:divide-white/10">
+            <div
+                class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-black/10 dark:divide-white/10">
 
                 <!-- Left: Chart & Data -->
                 <div class="lg:col-span-8 p-6 bg-white dark:bg-[#0a0a0a] flex flex-col">
@@ -341,9 +368,12 @@ Last Modification:
                             <div
                                 class="bg-gray-50 dark:bg-[#111] rounded-xl p-5 border border-black/5 dark:border-white/5 flex items-center justify-between shadow-inner dark:shadow-none">
                                 <div>
-                                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{{
+                                    <h4
+                                        class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">
+                                        {{
                                         _('Total Points') }}</h4>
-                                    <p id="totalPoints" class="text-2xl font-bold text-black dark:text-white font-mono">0</p>
+                                    <p id="totalPoints" class="text-2xl font-bold text-black dark:text-white font-mono">
+                                        0</p>
                                 </div>
                                 <div
                                     class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
@@ -353,9 +383,12 @@ Last Modification:
                             <div
                                 class="bg-gray-50 dark:bg-[#111] rounded-xl p-5 border border-black/5 dark:border-white/5 flex items-center justify-between shadow-inner dark:shadow-none">
                                 <div>
-                                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{{
+                                    <h4
+                                        class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">
+                                        {{
                                         _('Detected Regions') }}</h4>
-                                    <p id="totalRegions" class="text-2xl font-bold text-black dark:text-white font-mono">0</p>
+                                    <p id="totalRegions"
+                                        class="text-2xl font-bold text-black dark:text-white font-mono">0</p>
                                 </div>
                                 <div
                                     class="h-10 w-10 rounded-full bg-purple-100 dark:bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
@@ -392,7 +425,8 @@ Last Modification:
 
                             <!-- Generation Method -->
                             <div class="space-y-3">
-                                <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                                <label
+                                    class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
                                     <i class="fas fa-random text-gray-500"></i> {{ _('Generation Method') }}
                                 </label>
                                 <div class="grid grid-cols-2 gap-3">
@@ -403,7 +437,8 @@ Last Modification:
                                             class="rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-black/40 p-4 text-center cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-white/5 peer-checked:border-blue-500 peer-checked:bg-blue-50 dark:peer-checked:bg-blue-500/10 shadow-sm dark:shadow-none">
                                             <i
                                                 class="fas fa-border-all text-gray-400 peer-checked:text-blue-600 dark:peer-checked:text-blue-400 text-xl mb-2"></i>
-                                            <div class="text-sm font-semibold text-black dark:text-white">{{ _('Regular') }}</div>
+                                            <div class="text-sm font-semibold text-black dark:text-white">{{
+                                                _('Regular') }}</div>
                                             <div class="text-xs text-gray-500 mt-1">{{ _('Regular Distribution') }}
                                             </div>
                                         </div>
@@ -415,7 +450,8 @@ Last Modification:
                                             class="rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-black/40 p-4 text-center cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-white/5 peer-checked:border-purple-500 peer-checked:bg-purple-50 dark:peer-checked:bg-purple-500/10 shadow-sm dark:shadow-none">
                                             <i
                                                 class="fas fa-leaf text-gray-400 peer-checked:text-purple-600 dark:peer-checked:text-purple-400 text-xl mb-2"></i>
-                                            <div class="text-sm font-semibold text-black dark:text-white">{{ _('Natural') }}</div>
+                                            <div class="text-sm font-semibold text-black dark:text-white">{{
+                                                _('Natural') }}</div>
                                             <div class="text-xs text-gray-500 mt-1">{{ _('Natural Distribution') }}
                                             </div>
                                         </div>
@@ -424,27 +460,37 @@ Last Modification:
                             </div>
 
                             <!-- Node Density -->
-                            <div class="bg-white dark:bg-black/40 rounded-xl p-5 border border-black/10 dark:border-white/5 space-y-4 shadow-sm dark:shadow-none">
+                            <div
+                                class="bg-white dark:bg-black/40 rounded-xl p-5 border border-black/10 dark:border-white/5 space-y-4 shadow-sm dark:shadow-none">
                                 <div class="flex justify-between items-center mb-1">
-                                    <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                                    <label
+                                        class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
                                         <i class="fas fa-layer-group text-gray-500"></i> {{ _('Node Density') }}
                                     </label>
                                 </div>
                                 <select id="densityMultiplierOption"
                                     class="w-full bg-gray-50 dark:bg-black/40 border border-black/10 dark:border-white/20 text-black dark:text-white text-sm rounded-lg focus:ring-purple-500 focus:border-purple-500 block p-3 hover:border-black/20 dark:hover:border-white/40 transition-colors cursor-pointer outline-none shadow-sm dark:shadow-sm">
-                                    <option value="0.1" class="bg-white dark:bg-gray-900">{{ _('0.1x (Lowest Density)') }}</option>
-                                    <option value="0.25" class="bg-white dark:bg-gray-900">{{ _('0.25x (Lower Density)') }}</option>
-                                    <option value="0.5" class="bg-white dark:bg-gray-900">{{ _('0.5x (Lower Density)') }}</option>
-                                    <option value="1.0" class="bg-white dark:bg-gray-900" selected>{{ _('1.0x (Normal Density)') }}
+                                    <option value="0.1" class="bg-white dark:bg-gray-900">{{ _('0.1x (Lowest Density)')
+                                        }}</option>
+                                    <option value="0.25" class="bg-white dark:bg-gray-900">{{ _('0.25x (Lower Density)')
+                                        }}</option>
+                                    <option value="0.5" class="bg-white dark:bg-gray-900">{{ _('0.5x (Lower Density)')
+                                        }}</option>
+                                    <option value="1.0" class="bg-white dark:bg-gray-900" selected>{{ _('1.0x (Normal
+                                        Density)') }}
                                     </option>
-                                    <option value="1.5" class="bg-white dark:bg-gray-900">{{ _('1.5x (Higher Density)') }}</option>
-                                    <option value="2.0" class="bg-white dark:bg-gray-900">{{ _('2.0x (Higher Density)') }}</option>
-                                    <option value="3.0" class="bg-white dark:bg-gray-900">{{ _('3.0x (Extreme Density)') }}</option>
+                                    <option value="1.5" class="bg-white dark:bg-gray-900">{{ _('1.5x (Higher Density)')
+                                        }}</option>
+                                    <option value="2.0" class="bg-white dark:bg-gray-900">{{ _('2.0x (Higher Density)')
+                                        }}</option>
+                                    <option value="3.0" class="bg-white dark:bg-gray-900">{{ _('3.0x (Extreme Density)')
+                                        }}</option>
                                 </select>
                             </div>
 
                             <!-- Interior Point Clouds -->
-                            <div class="bg-white dark:bg-black/40 rounded-xl p-5 border border-black/10 dark:border-white/5 shadow-sm dark:shadow-none">
+                            <div
+                                class="bg-white dark:bg-black/40 rounded-xl p-5 border border-black/10 dark:border-white/5 shadow-sm dark:shadow-none">
                                 <div class="flex justify-between items-center mb-2">
                                     <label for="regionesInsideOption"
                                         class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2 cursor-pointer">
@@ -489,7 +535,8 @@ Last Modification:
                             </div>
                             <button id="viewNeighborsBtn"
                                 class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-100 dark:bg-teal-500/10 border border-teal-200 dark:border-teal-500/30 px-4 py-3 text-sm font-medium text-teal-600 dark:text-teal-400 hover:bg-teal-200 dark:hover:bg-teal-500/20 transition-colors mt-1"
-                                onclick="window.location.href='/neighbors'">
+                                data-url="{{ url_for('neighbors.neighbors') }}"
+                                onclick="window.location.href=this.getAttribute('data-url')">
                                 <i class="fas fa-project-diagram"></i> {{ _('Continue to Neighbors') }} <i
                                     class="fas fa-arrow-right text-xs ml-1"></i>
                             </button>
