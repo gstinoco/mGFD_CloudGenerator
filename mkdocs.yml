@@ -1,0 +1,153 @@
+site_name: mGFD CloudGenerator
+site_description: Web platform for extracting 2D geometric contours, generating unstructured point clouds, and analyzing regional neighbors for mGFD workflows.
+site_author: Gerardo Tinoco-Guerrero, Francisco Javier Domínguez-Mota, José Alberto Guzmán-Torres
+site_url: https://gstinoco.github.io/mGFD_CloudGenerator/
+
+repo_name: gstinoco/mGFD_CloudGenerator
+repo_url: https://github.com/gstinoco/mGFD_CloudGenerator
+edit_uri: edit/v2.0/docs/
+
+copyright: "MIT License - Universidad Michoacana de San Nicolás de Hidalgo (UMSNH) & SIIIA MATH: Soluciones en Ingeniería"
+
+theme:
+  name: material
+  language: en
+  logo: assets/images/icon-dark.svg
+  favicon: assets/images/icon.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/gstinoco/mGFD_CloudGenerator
+      name: mGFD CloudGenerator on GitHub
+    - icon: fontawesome/solid/globe
+      link: https://malla.umich.mx/CloudGenerator/
+      name: Live Demo
+    - icon: fontawesome/solid/book
+      link: https://gstinoco.github.io/mGFD/
+      name: mGFD Library Docs
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/mGFD/
+      name: mGFD on PyPI
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-chtml-full.js
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          copyright: "Licencia MIT - Universidad Michoacana de San Nicolás de Hidalgo (UMSNH) y SIIIA MATH: Soluciones en Ingeniería"
+          site_description: Plataforma web para extraer contornos geométricos 2D, generar nubes de puntos no estructuradas y analizar vecinos por región en flujos de trabajo mGFD.
+          nav_translations:
+            Home: Inicio
+            Getting Started: Primeros pasos
+            Installation: Instalación
+            Deployment & Docker: Despliegue y Docker
+            Lake Pátzcuaro Walkthrough: Tutorial (Lago de Pátzcuaro)
+            User Guide: Guía de uso
+            ContourCreator: ContourCreator
+            CloudGenerator: CloudGenerator
+            CloudViewer: CloudViewer
+            NeighborsCalculator: NeighborsCalculator
+            Examples Gallery: Galería de ejemplos
+            Reference: Referencia
+            Data Formats: Formatos de datos
+            Mathematical Model: Modelo matemático
+            REST API: API REST
+            Architecture & Tests: Arquitectura y pruebas
+            FAQ & Troubleshooting: Preguntas frecuentes
+            Project: Proyecto
+            Release Notes: Historial de versiones
+            Contributing & Citation: Contribuir y citar
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Deployment & Docker: getting-started/deployment.md
+      - Lake Pátzcuaro Walkthrough: getting-started/walkthrough.md
+  - User Guide:
+      - ContourCreator: guide/contour-creator.md
+      - CloudGenerator: guide/cloud-generator.md
+      - CloudViewer: guide/cloud-viewer.md
+      - NeighborsCalculator: guide/neighbors-calculator.md
+      - Examples Gallery: guide/examples-gallery.md
+  - Reference:
+      - Data Formats: reference/data-formats.md
+      - Mathematical Model: reference/mathematical-model.md
+      - REST API: reference/api.md
+      - Architecture & Tests: reference/architecture.md
+      - FAQ & Troubleshooting: reference/faq.md
+  - Project:
+      - Release Notes: project/changelog.md
+      - Contributing & Citation: project/contributing.md

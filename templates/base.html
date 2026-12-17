@@ -1,8 +1,9 @@
 <!--
-base.html — Core functionality for base.html
+base.html — Core Layout Template for mGFD CloudGenerator
 
 Overview:
-    HTML template for the base module.
+    Provides the shared HTML5 shell, anti-FOUC theme bootstrap, floating
+    responsive navigation bar, global loading overlay, footer, and scripts.
 
 Credits:
     All the codes presented below were developed by:
@@ -16,22 +17,40 @@ Credits:
         Secretary of Science, Humanities, Technology and Innovation, SECIHTI (Secretaria de Ciencia, Humanidades, Tecnología e Innovación). México.
         Coordination of Scientific Research, CIC-UMSNH (Coordinación de la Investigación Científica de la Universidad Michoacana de San Nicolás de Hidalgo, CIC-UMSNH). México.
         Aula CIMNE-Morelia. México.
-        SIIIA-MATH: Soluciones de Ingeniería. México.
+        SIIIA MATH: Soluciones en Ingeniería. México.
 
 Date:
     August, 2025.
 Last Modification:
-    September, 2026.
+    December, 2026.
 -->
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="{{ CURRENT_LANG }}" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.webp') }}">
-    <title>{{ _('mGFD: CloudGenerator v2.3') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/icon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/icon-dark.svg') }}" media="(prefers-color-scheme: dark)">
+    <title>mGFD: CloudGenerator v{{ APP_VERSION }}</title>
+
+    <!-- Prevent white flash before stylesheet paints in dark mode -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) { /* Ignore storage restrictions */ }
+        })();
+    </script>
 
     <!-- Tailwind CSS Output -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}?v={{ APP_VERSION }}">
@@ -49,11 +68,12 @@ Last Modification:
 
             <!-- Brand -->
             <a href="{{ url_for('main.home') }}" class="flex items-center gap-4 transition-opacity hover:opacity-80">
-                <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="CloudGenerator Logo"
-                    class="filter dark:invert opacity-90" style="height: 60px; width: auto;">
+                <img src="{{ url_for('static', filename='images/logo-light.svg') }}" alt="mGFD CloudGenerator Logo"
+                    class="dark:hidden opacity-95" style="height: 52px; width: auto;">
+                <img src="{{ url_for('static', filename='images/logo-dark.svg') }}" alt="mGFD CloudGenerator Logo"
+                    class="hidden dark:block opacity-95" style="height: 52px; width: auto;">
                 <span
-                    class="hidden sm:inline-flex px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-mono text-gray-600 dark:text-gray-400 border border-black/10 dark:border-white/10">v{{
-                    APP_VERSION }}</span>
+                    class="hidden sm:inline-flex px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-mono text-gray-600 dark:text-gray-400 border border-black/10 dark:border-white/10">v{{ APP_VERSION }}</span>
             </a>
 
             <!-- Links -->
@@ -137,11 +157,19 @@ Last Modification:
             <a href="{{ url_for('neighbors.neighbors') }}" class="nav-link text-base font-medium text-black dark:text-white py-3 border-b border-black/5 dark:border-white/5">NeighborsCalculator</a>
             <a href="{{ url_for('main.examples') }}" class="nav-link text-base font-medium text-black dark:text-white py-3 border-b border-black/5 dark:border-white/5">{{ _('Examples') }}</a>
             <a href="{{ url_for('main.about') }}" class="nav-link text-base font-medium text-black dark:text-white py-3">{{ _('About') }}</a>
-            
+
             <!-- Mobile CTA -->
             <a href="{{ url_for('contour.contour_creator') }}" class="nav-cta mt-2 w-full text-center rounded-full bg-apple-blue px-5 py-3 text-sm font-bold text-white transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_15px_rgba(0,102,204,0.3)]">
                 {{ _('Start Now') }}
             </a>
+        </div>
+    </div>
+
+    <!-- Global Loading Overlay -->
+    <div id="global-loader" class="hidden fixed inset-0 z-[9998] items-center justify-center bg-black/40 dark:bg-black/70 backdrop-blur-sm">
+        <div class="flex flex-col items-center gap-4 rounded-2xl border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#111]/95 px-8 py-6 shadow-2xl">
+            <div class="h-10 w-10 animate-spin rounded-full border-4 border-apple-blue/30 border-t-apple-blue"></div>
+            <p id="global-loader-text" class="text-sm font-medium text-black dark:text-white">{{ _('Processing...') }}</p>
         </div>
     </div>
 
@@ -164,9 +192,10 @@ Last Modification:
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                 <!-- Branding -->
                 <div class="col-span-1 md:col-span-1">
-                    <img src="{{ url_for('static', filename='images/logo.webp') }}" alt="Logo"
-                        class="mb-6 opacity-90 dark:opacity-60 filter dark:invert dark:grayscale"
-                        style="height: 80px; width: auto;">
+                    <img src="{{ url_for('static', filename='images/logo-light.svg') }}" alt="mGFD CloudGenerator Logo"
+                        class="mb-6 dark:hidden opacity-90" style="height: 68px; width: auto;">
+                    <img src="{{ url_for('static', filename='images/logo-dark.svg') }}" alt="mGFD CloudGenerator Logo"
+                        class="mb-6 hidden dark:block opacity-85" style="height: 68px; width: auto;">
                     <p class="leading-relaxed">
                         {{ _('Built for computational modeling research with Meshless methods. Engineered at UMSNH.') }}
                     </p>
@@ -177,17 +206,13 @@ Last Modification:
                     <h3 class="font-semibold text-black dark:text-white mb-4">{{ _('Tools') }}</h3>
                     <ul class="space-y-3">
                         <li><a href="{{ url_for('contour.contour_creator') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('ContourCreator')
-                                }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('ContourCreator') }}</a></li>
                         <li><a href="{{ url_for('cloud.cloud_generator') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('CloudGenerator')
-                                }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('CloudGenerator') }}</a></li>
                         <li><a href="{{ url_for('viewer.viewer') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{
-                                _('CloudViewer') }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('CloudViewer') }}</a></li>
                         <li><a href="{{ url_for('neighbors.neighbors') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{
-                                _('NeighborsCalculator') }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('NeighborsCalculator') }}</a></li>
                     </ul>
                 </div>
 
@@ -195,14 +220,11 @@ Last Modification:
                     <h3 class="font-semibold text-black dark:text-white mb-4">{{ _('Information') }}</h3>
                     <ul class="space-y-3">
                         <li><a href="{{ url_for('main.examples') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{
-                                _('Examples') }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('Examples') }}</a></li>
                         <li><a href="{{ url_for('main.about') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('About
-                                the Project') }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('About the Project') }}</a></li>
                         <li><a href="{{ url_for('main.privacy_notice') }}"
-                                class="hover:text-black dark:hover:text-white transition-colors">{{
-                                _('Privacy Notice') }}</a></li>
+                                class="hover:text-black dark:hover:text-white transition-colors">{{ _('Privacy Notice') }}</a></li>
                     </ul>
                 </div>
 
@@ -221,9 +243,14 @@ Last Modification:
                                 class="h-7 w-auto mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity">
                         </a>
                         <a href="http://siiia.com.mx/" target="_blank" rel="noopener noreferrer"
-                            class="col-span-2 flex items-center justify-center p-3 bg-black/5 dark:bg-white rounded-xl transition-all hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 group">
-                            <img src="{{ url_for('static', filename='images/siiia_horizontal.png') }}" alt="SIIIA"
-                                class="h-8 w-auto mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity">
+                            class="flex items-center justify-center p-3 bg-black/5 dark:bg-white rounded-xl transition-all hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 group">
+                            <img src="{{ url_for('static', filename='images/siiia_horizontal.png') }}" alt="SIIIA MATH"
+                                class="h-7 w-auto mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity">
+                        </a>
+                        <a href="https://aulas.cimne.com/aula/aula-morelia/" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-center p-3 bg-black/5 dark:bg-white rounded-xl transition-all hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 group">
+                            <img src="{{ url_for('static', filename='images/cimne.webp') }}" alt="Aula CIMNE-Morelia"
+                                class="h-7 w-auto mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity">
                         </a>
                     </div>
                 </div>
@@ -231,12 +258,11 @@ Last Modification:
 
             <div
                 class="flex flex-col md:flex-row justify-between items-center border-t border-black/10 dark:border-white/10 pt-8">
-                <p>&copy; 2025 mGFD CloudGenerator. {{ _('All rights reserved.') }}</p>
+                <p>&copy; {{ CURRENT_YEAR }} mGFD CloudGenerator. {{ _('All rights reserved.') }}</p>
                 <div class="mt-4 md:mt-0 flex gap-6">
                     <a href="{{ url_for('main.privacy_notice') }}"
-                        class="hover:text-black dark:hover:text-white transition-colors">{{
-                        _('Privacy Policy') }}</a>
-                    <a href="https://github.com/gstinoco/mGFD_CloudGenerator" target="_blank"
+                        class="hover:text-black dark:hover:text-white transition-colors">{{ _('Privacy Policy') }}</a>
+                    <a href="https://github.com/gstinoco/mGFD_CloudGenerator" target="_blank" rel="noopener noreferrer"
                         class="hover:text-black dark:hover:text-white transition-colors">GitHub</a>
                 </div>
             </div>
@@ -244,9 +270,9 @@ Last Modification:
     </footer>
 
     <!-- Common Scripts -->
-    <script src="{{ url_for('static', filename='js/theme.js') }}?v={{ APP_VERSION }}"></script>
-    <script src="{{ url_for('static', filename='js/toast.js') }}?v={{ APP_VERSION }}"></script>
-    <script src="{{ url_for('static', filename='js/navbar.js') }}?v={{ APP_VERSION }}"></script>
+    <script src="{{ url_for('static', filename='js/core/theme.js') }}?v={{ APP_VERSION }}"></script>
+    <script src="{{ url_for('static', filename='js/core/toast.js') }}?v={{ APP_VERSION }}"></script>
+    <script src="{{ url_for('static', filename='js/core/navbar.js') }}?v={{ APP_VERSION }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 

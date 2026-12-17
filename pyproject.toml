@@ -1,0 +1,44 @@
+[project]
+name = "mgfd-cloudgenerator"
+version = "2.4.0"
+description = "Web platform for generating 2D unstructured point clouds and geometric contours for mGFD workflows."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask==3.1.3",
+    "Werkzeug==3.1.9",
+    "Flask-Babel==4.0.0",
+    "gunicorn==27.0.1",
+    "opencv-python-headless==5.1.0.95",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "shapely==2.2.0",
+    "matplotlib==3.11.2",
+    "mGFD==0.13.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.12.0",
+]
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "mkdocs-static-i18n>=1.2",
+    "pymdown-extensions>=10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 160
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E402"]

@@ -1,18 +1,19 @@
 {
   "name": "mgfd-cloudgenerator",
-  "version": "1.0.0",
-  "description": "<div align=\"center\">",
-  "main": "index.js",
+  "version": "2.4.0",
+  "description": "Web platform for generating 2D unstructured point clouds and geometric contours for mGFD.",
+  "main": "app.py",
   "directories": {
     "doc": "docs",
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:css": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css --minify",
+    "watch:css": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css --watch"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Gerardo Tinoco-Guerrero",
+  "license": "MIT",
   "devDependencies": {
     "autoprefixer": "^10.6.1",
     "postcss": "^8.5.28",

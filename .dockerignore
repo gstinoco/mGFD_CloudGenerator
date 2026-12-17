@@ -4,28 +4,44 @@
 
 # Environment and agents
 .agents
+.env
+.env.*
+!.env.example
 .venv
 venv
 env
 cloudgen_env
+node_modules/
 
-# Python caching
+# Python caching and test artifacts
 __pycache__
 *.pyc
 *.pyo
 *.pyd
 .Python
 env/
+tests/
+.pytest_cache/
+.ruff_cache/
+.coverage
 
 # Editor and IDE configurations
 .vscode
 .idea
 *.swp
+.DS_Store
 
-# Project runtime folders (keep container stateless)
+# Project runtime folders and logs (keep container stateless)
 uploads/
 output/
 logs/
+*.log
+
+# Local manuscript drafts and docs build artifacts
+manuscript/
+docs/
+site/
+mkdocs.yml
 
 # Build artifacts
 build/

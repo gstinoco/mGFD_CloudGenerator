@@ -3,72 +3,250 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mGFD CloudGenerator 2.2\n"
 "Report-Msgid-Bugs-To: gerardo.tinoco@umich.mx\n"
-"POT-Creation-Date: 2026-09-20 11:09-0600\n"
+"POT-Creation-Date: 2026-12-16 17:03-0600\n"
 "PO-Revision-Date: 2026-08-03 21:17-0600\n"
 "Last-Translator: Gerardo Tinoco-Guerrero <gerardo.tinoco@umich.mx>\n"
-"Language-Team: es <gerardo.tinoco@umich.mx>\n"
 "Language: es\n"
+"Language-Team: es <gerardo.tinoco@umich.mx>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: routes/main.py:91
+#: cloudgen/__init__.py:184
+#, python-format
+msgid "File exceeds the maximum allowed size (%(max_mb)d MB)."
+msgstr "El archivo supera el tamaño máximo permitido (%(max_mb)d MB)."
+
+#: cloudgen/routes/cloud.py:72
+msgid "Empty CSV file"
+msgstr "El archivo CSV está vacío"
+
+#: cloudgen/routes/cloud.py:79
+#, python-format
+msgid "CSV file must contain columns: %(cols)s"
+msgstr "El archivo CSV debe contener las columnas: %(cols)s"
+
+#: cloudgen/routes/cloud.py:95 cloudgen/routes/cloud.py:98
+msgid "Columns x and y must contain numeric values"
+msgstr "Las columnas x e y deben contener valores numéricos"
+
+#: cloudgen/routes/cloud.py:115
+msgid "No valid coordinate points found in CSV file"
+msgstr "No se encontraron puntos de coordenadas válidos en el archivo CSV"
+
+#: cloudgen/routes/cloud.py:153
+msgid "Invalid or empty JSON request body"
+msgstr "Cuerpo de solicitud JSON inválido o vacío"
+
+#: cloudgen/routes/cloud.py:157 cloudgen/routes/cloud.py:339
+#: cloudgen/routes/neighbors.py:235 cloudgen/routes/viewer.py:154
+msgid "No CSV file specified"
+msgstr "No se especificó ningún archivo CSV"
+
+#: cloudgen/routes/cloud.py:161 cloudgen/routes/cloud.py:300
+#: cloudgen/routes/cloud.py:349 cloudgen/routes/cloud.py:359
+#: cloudgen/routes/contour.py:113 cloudgen/routes/contour.py:168
+#: cloudgen/routes/contour.py:222 cloudgen/routes/contour.py:279
+#: cloudgen/routes/contour.py:341 cloudgen/routes/contour.py:415
+#: cloudgen/routes/contour.py:471 cloudgen/routes/contour.py:490
+#: cloudgen/routes/contour.py:542 cloudgen/routes/contour.py:570
+#: cloudgen/routes/neighbors.py:205 cloudgen/routes/neighbors.py:257
+#: cloudgen/routes/neighbors.py:268 cloudgen/routes/viewer.py:124
+#: cloudgen/routes/viewer.py:165 cloudgen/routes/viewer.py:172
+msgid "Invalid filename"
+msgstr "Nombre de archivo inválido"
+
+#: cloudgen/routes/cloud.py:164 cloudgen/routes/cloud.py:353
+#: cloudgen/routes/neighbors.py:259 cloudgen/routes/neighbors.py:272
+msgid "CSV file not found"
+msgstr "Archivo CSV no encontrado"
+
+#: cloudgen/routes/cloud.py:170
+msgid "Invalid density multiplier"
+msgstr "Multiplicador de densidad inválido"
+
+#: cloudgen/routes/cloud.py:176
+#, python-format
+msgid "Density multiplier must be between %(min_val)s and %(max_val)s."
+msgstr "El multiplicador de densidad debe estar entre %(min_val)s y %(max_val)s."
+
+#: cloudgen/routes/cloud.py:190 cloudgen/routes/neighbors.py:103
+msgid "Invalid output filename"
+msgstr "Nombre de archivo de salida inválido"
+
+#: cloudgen/routes/cloud.py:209
+msgid "Error in Natural Distribution cloud generation"
+msgstr "Error al generar la nube con Distribución Natural"
+
+#: cloudgen/routes/cloud.py:211
+msgid "Error in cloud generation"
+msgstr "Error en la generación de la nube"
+
+#: cloudgen/routes/cloud.py:231
+msgid "Cloud with Natural Distribution generated successfully"
+msgstr "Nube con Distribución Natural generada con éxito"
+
+#: cloudgen/routes/cloud.py:233
+msgid "Cloud generated successfully"
+msgstr "Nube de puntos generada con éxito"
+
+#: cloudgen/routes/cloud.py:250
+#, python-format
+msgid "Error generating point cloud: %(err)s"
+msgstr "Error al generar la nube de puntos: %(err)s"
+
+#: cloudgen/routes/cloud.py:283 cloudgen/routes/cloud.py:287
+#: cloudgen/routes/contour.py:96 cloudgen/routes/contour.py:100
+#: cloudgen/routes/neighbors.py:178 cloudgen/routes/neighbors.py:182
+#: cloudgen/routes/viewer.py:108 cloudgen/routes/viewer.py:112
+msgid "No file selected"
+msgstr "No se seleccionó ningún archivo"
+
+#: cloudgen/routes/cloud.py:290 cloudgen/routes/cloud.py:343
+#: cloudgen/routes/contour.py:103
+msgid "File type not allowed"
+msgstr "Tipo de archivo no permitido"
+
+#: cloudgen/routes/cloud.py:314
+#, python-format
+msgid "Error processing CSV file: %(err)s"
+msgstr "Error al procesar el archivo CSV: %(err)s"
+
+#: cloudgen/routes/cloud.py:321 cloudgen/routes/cloud.py:369
+#: cloudgen/routes/contour.py:128 cloudgen/routes/contour.py:200
+#: cloudgen/routes/contour.py:257 cloudgen/routes/contour.py:319
+#: cloudgen/routes/contour.py:387 cloudgen/routes/viewer.py:183
+msgid "Internal server error"
+msgstr "Error interno del servidor"
+
+#: cloudgen/routes/cloud.py:416 cloudgen/routes/contour.py:145
+#: cloudgen/routes/contour.py:171 cloudgen/routes/contour.py:225
+#: cloudgen/routes/contour.py:282 cloudgen/routes/contour.py:344
+#: cloudgen/routes/viewer.py:167 cloudgen/routes/viewer.py:175
+msgid "File not found"
+msgstr "Archivo no encontrado"
+
+#: cloudgen/routes/contour.py:164 cloudgen/routes/contour.py:218
+#: cloudgen/routes/contour.py:275 cloudgen/routes/contour.py:337
+msgid "Incomplete data"
+msgstr "Datos incompletos"
+
+#: cloudgen/routes/contour.py:178 cloudgen/routes/contour.py:232
+#: cloudgen/routes/contour.py:288
+msgid "Invalid numeric parameters"
+msgstr "Parámetros numéricos inválidos"
+
+#: cloudgen/routes/contour.py:182 cloudgen/routes/contour.py:236
+#: cloudgen/routes/contour.py:292 cloudgen/routes/contour.py:351
+msgid "Error loading image"
+msgstr "Error al cargar la imagen"
+
+#: cloudgen/routes/contour.py:196
+msgid "Could not detect region"
+msgstr "No se pudo detectar la región"
+
+#: cloudgen/routes/contour.py:253 cloudgen/routes/contour.py:315
+msgid "Could not generate segmentation"
+msgstr "No se pudo generar la segmentación"
+
+#: cloudgen/routes/contour.py:383
+msgid "Could not refine mask"
+msgstr "No se pudo refinar la máscara"
+
+#: cloudgen/routes/contour.py:405
+msgid "No coordinates provided"
+msgstr "No se proporcionaron coordenadas"
+
+#: cloudgen/routes/contour.py:434 cloudgen/routes/contour.py:586
+msgid "Error saving coordinates"
+msgstr "Error al guardar las coordenadas"
+
+#: cloudgen/routes/contour.py:452
+msgid "No contour points provided"
+msgstr "No se proporcionaron puntos de contorno"
+
+#: cloudgen/routes/contour.py:456 templates/tools/contour_creator.html:376
+msgid "No contour points to export"
+msgstr "No hay puntos de frontera para exportar"
+
+#: cloudgen/routes/contour.py:460 cloudgen/routes/contour.py:532
+msgid "Unsupported export format"
+msgstr "Formato de exportación no compatible"
+
+#: cloudgen/routes/contour.py:506
+msgid "Error exporting region"
+msgstr "Error al exportar la región"
+
+#: cloudgen/routes/contour.py:524
+msgid "No regions provided"
+msgstr "No se proporcionaron regiones"
+
+#: cloudgen/routes/contour.py:528 templates/tools/contour_creator.html:380
+msgid "No regions to save"
+msgstr "No hay regiones para guardar"
+
+#: cloudgen/routes/contour.py:559
+msgid "No coordinates to save"
+msgstr "No hay coordenadas para guardar"
+
+#: cloudgen/routes/main.py:120
 msgid "Lake Balkhash"
 msgstr "Lago de Baljash"
 
-#: routes/main.py:92
+#: cloudgen/routes/main.py:121
 msgid ""
 "One of the largest lakes in Asia, located in southeastern Kazakhstan. "
-"Uniquely, its western part is fresh water while the eastern part is saline."
+"Uniquely, its western part is fresh water while the eastern part is "
+"saline."
 msgstr ""
-"Uno de los lagos más grandes de Asia, situado en el sureste de Kazajistán. "
-"De forma singular, su parte occidental es de agua dulce mientras que la "
-"oriental es salina."
+"Uno de los lagos más grandes de Asia, situado en el sureste de "
+"Kazajistán. De forma singular, su parte occidental es de agua dulce "
+"mientras que la oriental es salina."
 
-#: routes/main.py:102
+#: cloudgen/routes/main.py:129
 msgid "Caspian Sea"
 msgstr "Mar Caspio"
 
-#: routes/main.py:103
+#: cloudgen/routes/main.py:130
 msgid ""
 "The world's largest inland body of water, often described as the world's "
 "largest lake or a full-fledged sea. It lies between Europe and Asia."
 msgstr ""
 "La masa de agua interior más grande del mundo, a menudo descrita como el "
-"lago más grande del mundo o un mar en toda regla. Se encuentra entre Europa "
-"y Asia."
+"lago más grande del mundo o un mar en toda regla. Se encuentra entre "
+"Europa y Asia."
 
-#: routes/main.py:113
+#: cloudgen/routes/main.py:138
 msgid "Lake Catemaco"
 msgstr "Lago de Catemaco"
 
-#: routes/main.py:114
+#: cloudgen/routes/main.py:139
 msgid ""
 "A freshwater lake located in south-central Veracruz, Mexico, formed by "
 "natural damming of volcanic origin."
 msgstr ""
-"Un lago de agua dulce situado en el centro-sur de Veracruz, México, formado "
-"por una represa natural de origen volcánico."
+"Un lago de agua dulce situado en el centro-sur de Veracruz, México, "
+"formado por una represa natural de origen volcánico."
 
-#: routes/main.py:124
+#: cloudgen/routes/main.py:147
 msgid "Lake Huron"
 msgstr "Lago Hurón"
 
-#: routes/main.py:125
+#: cloudgen/routes/main.py:148
 msgid ""
-"One of the five Great Lakes of North America, connecting to Lake Michigan by"
-" the Straits of Mackinac."
+"One of the five Great Lakes of North America, connecting to Lake Michigan"
+" by the Straits of Mackinac."
 msgstr ""
-"Uno de los cinco Grandes Lagos de Norteamérica, que se conecta con el lago "
-"Míchigan por el estrecho de Mackinac."
+"Uno de los cinco Grandes Lagos de Norteamérica, que se conecta con el "
+"lago Míchigan por el estrecho de Mackinac."
 
-#: routes/main.py:134
+#: cloudgen/routes/main.py:156
 msgid "Lake Malawi"
 msgstr "Lago Malaui"
 
-#: routes/main.py:135
+#: cloudgen/routes/main.py:157
 msgid ""
 "An African Great Lake and the southernmost lake in the East African Rift "
 "system, located between Malawi, Mozambique and Tanzania."
@@ -76,47 +254,47 @@ msgstr ""
 "Un Gran Lago Africano y el lago más meridional del sistema del Rift de "
 "África Oriental, situado entre Malaui, Mozambique y Tanzania."
 
-#: routes/main.py:145
+#: cloudgen/routes/main.py:165
 msgid "Lake Pátzcuaro"
 msgstr "Lago de Pátzcuaro"
 
-#: routes/main.py:146
+#: cloudgen/routes/main.py:166
 msgid ""
-"A lake in Michoacán, Mexico, famous for its cultural significance, islands, "
-"and traditional fishing."
+"A lake in Michoacán, Mexico, famous for its cultural significance, "
+"islands, and traditional fishing."
 msgstr ""
-"Un lago en Michoacán, México, famoso por su importancia cultural, sus islas "
-"y su pesca tradicional."
+"Un lago en Michoacán, México, famoso por su importancia cultural, sus "
+"islas y su pesca tradicional."
 
-#: routes/main.py:155
+#: cloudgen/routes/main.py:174
 msgid "Lake Poopó"
 msgstr "Lago Poopó"
 
-#: routes/main.py:156
+#: cloudgen/routes/main.py:175
 msgid ""
-"A large saline lake in a shallow depression in the Altiplano Mountains in "
-"Bolivia, known for its fluctuating water levels."
+"A large saline lake in a shallow depression in the Altiplano Mountains in"
+" Bolivia, known for its fluctuating water levels."
 msgstr ""
 "Un gran lago salino en una depresión poco profunda en las montañas del "
 "Altiplano en Bolivia, conocido por sus niveles fluctuantes de agua."
 
-#: routes/main.py:166
+#: cloudgen/routes/main.py:183
 msgid "Santa María del Oro"
 msgstr "Santa María del Oro"
 
-#: routes/main.py:167
+#: cloudgen/routes/main.py:184
 msgid ""
-"A crater lake located in the crater of a volcano in the state of Nayarit, "
-"Mexico."
+"A crater lake located in the crater of a volcano in the state of Nayarit,"
+" Mexico."
 msgstr ""
-"Un lago de cráter ubicado en el cráter de un volcán en el estado de Nayarit,"
-" México."
+"Un lago de cráter ubicado en el cráter de un volcán en el estado de "
+"Nayarit, México."
 
-#: routes/main.py:176
+#: cloudgen/routes/main.py:192
 msgid "Lake Titicaca"
 msgstr "Lago Titicaca"
 
-#: routes/main.py:177
+#: cloudgen/routes/main.py:193
 msgid ""
 "A large, deep, freshwater lake in the Andes on the border of Bolivia and "
 "Peru, often called the highest navigable lake in the world."
@@ -124,11 +302,11 @@ msgstr ""
 "Un lago grande, profundo y de agua dulce en los Andes, en la frontera de "
 "Bolivia y Perú, a menudo llamado el lago navegable más alto del mundo."
 
-#: routes/main.py:187
+#: cloudgen/routes/main.py:201
 msgid "Lake Yuriria"
 msgstr "Lago Yuriria"
 
-#: routes/main.py:188
+#: cloudgen/routes/main.py:202
 msgid ""
 "A man-made lake in Guanajuato, Mexico, constructed in the 16th century, "
 "representing the first hydraulic work of the colonial period in America."
@@ -136,971 +314,1425 @@ msgstr ""
 "Un lago artificial en Guanajuato, México, construido en el siglo XVI, "
 "representando la primera obra hidráulica del período colonial en América."
 
-#: routes/main.py:198
+#: cloudgen/routes/main.py:210
 msgid "Lake Zirahuén"
 msgstr "Lago Zirahuén"
 
-#: routes/main.py:199
+#: cloudgen/routes/main.py:211
 msgid ""
-"A deep, endorheic basin lake in Michoacán, Mexico, known for its clear blue "
-"waters."
+"A deep, endorheic basin lake in Michoacán, Mexico, known for its clear "
+"blue waters."
 msgstr ""
-"Un lago profundo de cuenca endorreica en Michoacán, México, conocido por sus"
-" claras aguas azules."
+"Un lago profundo de cuenca endorreica en Michoacán, México, conocido por "
+"sus claras aguas azules."
 
-#: routes/main.py:208
+#: cloudgen/routes/main.py:219
 msgid "Lake Ladoga"
 msgstr "Lago Ládoga"
 
-#: routes/main.py:209
+#: cloudgen/routes/main.py:220
 msgid ""
-"A freshwater lake located in the Republic of Karelia and Leningrad Oblast in"
-" northwestern Russia."
+"A freshwater lake located in the Republic of Karelia and Leningrad Oblast"
+" in northwestern Russia."
 msgstr ""
 "Un lago de agua dulce ubicado en la República de Carelia y el Óblast de "
 "Leningrado en el noroeste de Rusia."
 
-#: templates/about.html:40 templates/base.html:177
-#: templates/privacy_notice.html:39
-msgid "Information"
-msgstr "Información"
-
-#: templates/about.html:46
-msgid "About the Project"
-msgstr "Acerca del proyecto"
-
-#: templates/about.html:47
+#: cloudgen/routes/neighbors.py:88
 msgid ""
-"mGFD\n"
-"                CloudGenerator"
+"Failed to compute neighbors. Ensure CSV contains x, y, region, and "
+"classification."
 msgstr ""
-"mGFD\n"
-"                CloudGenerator"
+"No se pudieron calcular los vecinos. Asegúrate de que el CSV contenga x, "
+"y, region y classification."
 
-#: templates/about.html:53
+#: cloudgen/routes/neighbors.py:92
+msgid "Failed to read point cloud data"
+msgstr "Error al leer los datos de la nube de puntos"
+
+#: cloudgen/routes/neighbors.py:185 cloudgen/routes/neighbors.py:239
+#: cloudgen/routes/viewer.py:115 cloudgen/routes/viewer.py:159
+msgid "Invalid file type. Please upload a CSV file."
+msgstr "Tipo de archivo inválido. Por favor, sube un archivo CSV."
+
+#: cloudgen/routes/neighbors.py:192 cloudgen/routes/neighbors.py:246
+#, python-format
 msgid ""
-"Meet the team behind mGFD CloudGenerator - A complete platform for generating unstructured point\n"
-"            clouds from images and geometric contours, designed for meshless Generalized Finite Difference Method (mGFD)\n"
-"            applications and numerical simulations."
-msgstr ""
-"Conoce al equipo detrás de mGFD CloudGenerator - Una plataforma completa para la generación de nubes de puntos no estructuradas\n"
-"            a partir de imágenes y contornos geométricos, diseñada para aplicaciones del Método de Diferencias Finitas Generalizadas\n"
-"            (mGFD) y simulaciones numéricas."
-
-#: templates/about.html:69
-msgid "Project Overview"
-msgstr "Descripción general del proyecto"
-
-#: templates/about.html:81 templates/privacy_notice.html:45
-msgid "mGFD CloudGenerator"
-msgstr "mGFD CloudGenerator"
-
-#: templates/about.html:82
-msgid "Advanced Point Cloud Generation for Meshless Methods"
-msgstr "Generación avanzada de nubes de puntos para métodos sin malla"
-
-#: templates/about.html:88
-msgid "Production Ready"
-msgstr "Listo para producción"
-
-#: templates/about.html:92
-msgid "Live Demo"
-msgstr "Demostración en vivo"
-
-#: templates/about.html:102
-msgid "Core Modules"
-msgstr "Módulos principales"
-
-#: templates/about.html:103
-msgid ""
-"A fully integrated suite for point cloud generation and\n"
-"                        preprocessing."
-msgstr ""
-"Una suite totalmente integrada para la generación y\n"
-"                        preprocesamiento de nubes de puntos."
-
-#: templates/about.html:109
-msgid "Open Source"
-msgstr "Código abierto"
-
-#: templates/about.html:110
-msgid ""
-"Proudly MIT licensed to foster open scientific\n"
-"                        collaboration."
-msgstr ""
-"Orgullosamente bajo licencia MIT para fomentar la\n"
-"                        colaboración científica abierta."
-
-#: templates/about.html:115
-msgid "v2.3"
-msgstr "v2.3"
-
-#: templates/about.html:116
-msgid "Latest Version"
-msgstr "Última versión"
-
-#: templates/about.html:117
-msgid ""
-"Packed with enhanced performance and cutting-edge\n"
-"                        features."
-msgstr ""
-"Equipado con rendimiento mejorado y características\n"
-"                        de vanguardia."
-
-#: templates/about.html:127 templates/base.html:162
-msgid "ContourCreator"
-msgstr "ContourCreator"
-
-#: templates/about.html:128
-msgid ""
-"Draw geometries seamlessly. Experience\n"
-"                            interactive contour generation backed by real-time visualization."
-msgstr ""
-"Dibuja geometrías sin interrupciones. Experimenta\n"
-"                            la generación de contornos interactiva respaldada por visualización en tiempo real."
-
-#: templates/about.html:136 templates/base.html:165
-msgid "CloudGenerator"
-msgstr "CloudGenerator"
-
-#: templates/about.html:137
-msgid ""
-"The core engine. Engineered for highly\n"
-"                            optimized point cloud generation specifically tailored for mGFD applications."
-msgstr ""
-"El motor central. Diseñado para una\n"
-"                            generación de nubes de puntos altamente optimizada, adaptada específicamente para aplicaciones mGFD."
-
-#: templates/about.html:145 templates/base.html:169
-msgid "CloudViewer"
-msgstr "CloudViewer"
-
-#: templates/about.html:146
-msgid ""
-"See your data clearly. Render generated\n"
-"                            point clouds instantly with high-quality, interactive 2D plotting."
-msgstr ""
-"Ve tus datos claramente. Renderiza las\n"
-"                            nubes de puntos generadas al instante con trazado 2D interactivo de alta calidad."
-
-#: templates/about.html:154 templates/base.html:172
-msgid "NeighborsCalculator"
-msgstr "NeighborsCalculator"
-
-#: templates/about.html:155
-msgid ""
-"Advanced topology. Instantly calculate\n"
-"                            node connectivity and K-nearest neighbors for complex point distributions."
-msgstr ""
-"Topología avanzada. Calcula al instante\n"
-"                            la conectividad de nodos y los K-vecinos más cercanos para distribuciones de puntos complejas."
-
-#: templates/about.html:163
-msgid "Advanced Analytics"
-msgstr "Análisis avanzado"
-
-#: templates/about.html:164
-msgid ""
-"Deep insights. Unlock comprehensive\n"
-"                            visualization and numerical analysis tools to validate your models."
-msgstr ""
-"Información profunda. Desbloquea herramientas\n"
-"                            completas de visualización y análisis numérico para validar tus modelos."
-
-#: templates/about.html:172
-msgid "Multiple Formats"
-msgstr "Múltiples formatos"
-
-#: templates/about.html:173
-msgid ""
-"Universal compatibility. Export your data\n"
-"                            seamlessly in CSV, PNG, SVG, and other industry-standard formats."
-msgstr ""
-"Compatibilidad universal. Exporta tus datos\n"
-"                            sin problemas en CSV, PNG, SVG y otros formatos estándar de la industria."
-
-#: templates/about.html:180
-msgid "Research Team"
-msgstr "Equipo de investigación"
-
-#: templates/about.html:182
-msgid "Core Researchers"
-msgstr "Investigadores principales"
-
-#: templates/about.html:196
-msgid "Gerardo Tinoco-Guerrero"
-msgstr "Gerardo Tinoco Guerrero"
-
-#: templates/about.html:197 templates/about.html:222 templates/about.html:278
-#: templates/about.html:303
-msgid "Ph.D. in Physical Engineering Sciences"
-msgstr "Doctor en Ciencias en Ingeniería Física"
-
-#: templates/about.html:200 templates/about.html:408
-#: templates/privacy_notice.html:91
-msgid "gerardo.tinoco@umich.mx"
-msgstr "gerardo.tinoco@umich.mx"
-
-#: templates/about.html:221
-msgid "J. Alberto Guzmán-Torres"
-msgstr "J. Alberto Guzmán Torres"
-
-#: templates/about.html:225
-msgid "jose.alberto.guzman@umich.mx"
-msgstr "jose.alberto.guzman@umich.mx"
-
-#: templates/about.html:247
-msgid "Francisco J. Domínguez-Mota"
-msgstr "Francisco J. Domínguez-Mota"
-
-#: templates/about.html:248
-msgid "Ph.D. in Mathematical Sciences"
-msgstr "Doctor en Ciencias Matemáticas"
-
-#: templates/about.html:251
-msgid "francisco.mota@umich.mx"
-msgstr "francisco.mota@umich.mx"
-
-#: templates/about.html:264
-msgid ""
-"Collaborators &\n"
-"            Alumni"
-msgstr ""
-"Colaboradores y\n"
-"            Exalumnos"
-
-#: templates/about.html:277
-msgid "Heriberto Arias-Rojas"
-msgstr "Heriberto Arias Rojas"
-
-#: templates/about.html:281
-msgid "heriberto.arias@umich.mx"
-msgstr "heriberto.arias@umich.mx"
-
-#: templates/about.html:302
-msgid "Gabriela Pedraza-Jimenez"
-msgstr "Gabriela Pedraza Jiménez"
-
-#: templates/about.html:307
-msgid "Students"
-msgstr "Estudiantes"
-
-#: templates/about.html:319
-msgid "Eli Chagolla-Inzunza"
-msgstr "Eli Chagolla-Inzunza"
-
-#: templates/about.html:320
-msgid "Ph.D. candidate"
-msgstr "Candidato a Doctor"
-
-#: templates/about.html:333
-msgid "Jorge L. González-Figueroa"
-msgstr "Jorge L. González-Figueroa"
-
-#: templates/about.html:334 templates/about.html:347
-msgid "M.Sc. student"
-msgstr "Estudiante de Maestría"
-
-#: templates/about.html:346
-msgid "C. Nolan Magaña-Barocio"
-msgstr "C. Nolan Magaña-Barocio"
-
-#: templates/about.html:359
-msgid "Maria Goretti Fraga-Lopez"
-msgstr "María Goretti Fraga-López"
-
-#: templates/about.html:360
-msgid "Undergraduate student"
-msgstr "Estudiante de Licenciatura"
-
-#: templates/about.html:365
-msgid "Citation & References"
-msgstr "Citas y referencias"
-
-#: templates/about.html:370
-msgid "Software Citation"
-msgstr "Citación de software"
-
-#: templates/about.html:373
-msgid ""
-"Tinoco-Guerrero, G., Domínguez-Mota, F. J., Guzmán-Torres, J. A., & Arias-Rojas, H. (2025). mGFD\n"
-"                CloudGenerator 2.3: Web platform for generating 2D unstructured point clouds."
-msgstr ""
-"Tinoco-Guerrero, G., Domínguez-Mota, F. J., Guzmán-Torres, J. A., & Arias-Rojas, H. (2025). mGFD\n"
-"                CloudGenerator 2.3: Web platform for generating 2D unstructured point clouds."
-
-#: templates/about.html:378
-msgid "Copy BibTeX"
-msgstr "Copiar BibTeX"
-
-#: templates/about.html:401
-msgid "Research Collaboration"
-msgstr "Colaboración en investigación"
-
-#: templates/about.html:402
-msgid ""
-"Drive innovation forward. Partner with us to\n"
-"                    explore novel mGFD applications, develop cutting-edge algorithms, and push the boundaries of\n"
-"                    scientific computing."
-msgstr ""
-"Impulsa la innovación. Asóciate con nosotros para\n"
-"                    explorar nuevas aplicaciones mGFD, desarrollar algoritmos de vanguardia y superar los límites de\n"
-"                    la computación científica."
-
-#: templates/about.html:411
-msgid "Academic Partnerships"
-msgstr "Asociaciones Académicas"
-
-#: templates/about.html:418
-msgid "Development"
-msgstr "Desarrollo"
-
-#: templates/about.html:419
-msgid ""
-"Shape the future of CloudGenerator. Join our\n"
-"                    open-source community to contribute code, build new features, and refine the core architecture."
-msgstr ""
-"Da forma al futuro de CloudGenerator. Únete a nuestra\n"
-"                    comunidad de código abierto para contribuir con código, construir nuevas funciones y perfeccionar la arquitectura central."
-
-#: templates/about.html:425
-msgid "GitHub Repository"
-msgstr "Repositorio GitHub"
-
-#: templates/about.html:428
-msgid "Issue Tracking"
-msgstr "Seguimiento de problemas"
-
-#: templates/about.html:435 templates/about.html:443
-msgid "Documentation"
-msgstr "Documentación"
-
-#: templates/about.html:436
-msgid ""
-"Master the platform. Access comprehensive\n"
-"                    guides, share your unique use cases, or connect with our team for dedicated technical support."
-msgstr ""
-"Domina la plataforma. Accede a guías\n"
-"                    completas, comparte tus casos de uso únicos o conéctate con nuestro equipo para obtener soporte técnico dedicado."
-
-#: templates/about.html:441
-msgid "Technical Support"
-msgstr "Apoyo técnico"
-
-#: templates/about.html:451
-msgid "Get in Touch"
-msgstr "Ponte en contacto"
-
-#: templates/about.html:455
-msgid "View on GitHub"
-msgstr "Ver en GitHub"
-
-#: templates/about.html:460
-msgid "Participating Institutions"
-msgstr "Instituciones participantes"
-
-#: templates/base.html:34
-msgid "mGFD: CloudGenerator v2.3"
-msgstr "mGFD: CloudGenerator v2.3"
-
-#: templates/base.html:91 templates/base.html:181
+"Number of neighbors must be an integer between %(min_val)d and "
+"%(max_val)d."
+msgstr "El número de vecinos debe ser un entero entre %(min_val)d y %(max_val)d."
+
+#: cloudgen/routes/neighbors.py:217 cloudgen/routes/neighbors.py:284
+#, python-format
+msgid "Error computing neighbors: %(err)s"
+msgstr "Error al calcular los vecinos: %(err)s"
+
+#: cloudgen/routes/viewer.py:62
+msgid "Failed to load points from CSV or file is empty"
+msgstr "No se pudieron cargar puntos desde el CSV o el archivo está vacío"
+
+#: cloudgen/routes/viewer.py:136
+#, python-format
+msgid "Error loading viewer data: %(err)s"
+msgstr "Error al cargar los datos del visor: %(err)s"
+
+#: templates/base.html:107 templates/base.html:155 templates/base.html:219
 msgid "Examples"
 msgstr "Ejemplos"
 
-#: templates/base.html:97
+#: templates/base.html:113 templates/base.html:156
 msgid "About"
 msgstr "Acerca"
 
-#: templates/base.html:123
+#: templates/base.html:139 templates/base.html:160
 msgid "Start Now"
 msgstr "Comenzar Ahora"
 
-#: templates/base.html:153
+#: templates/base.html:169
+msgid "Processing..."
+msgstr "Procesando..."
+
+#: templates/base.html:196
 msgid ""
-"Built for computational modeling research with Meshless methods. Engineered "
-"at UMSNH."
+"Built for computational modeling research with Meshless methods. "
+"Engineered at UMSNH."
 msgstr ""
 "Construido para investigación de modelado computacional con métodos "
 "Meshless. Diseñado en la UMSNH."
 
-#: templates/base.html:159
+#: templates/base.html:202
 msgid "Tools"
 msgstr "Herramientas"
 
-#: templates/base.html:183
-msgid ""
-"About\n"
-"                                the Project"
-msgstr ""
-"Acerca\n"
-"                                del Proyecto"
+#: templates/base.html:205
+msgid "ContourCreator"
+msgstr "ContourCreator"
 
-#: templates/base.html:187 templates/privacy_notice.html:44
+#: templates/base.html:207
+msgid "CloudGenerator"
+msgstr "CloudGenerator"
+
+#: templates/base.html:209
+msgid "CloudViewer"
+msgstr "CloudViewer"
+
+#: templates/base.html:211
+msgid "NeighborsCalculator"
+msgstr "NeighborsCalculator"
+
+#: templates/base.html:216 templates/pages/about.html:40
+#: templates/pages/privacy_notice.html:39
+msgid "Information"
+msgstr "Información"
+
+#: templates/base.html:221 templates/pages/about.html:46
+msgid "About the Project"
+msgstr "Acerca del proyecto"
+
+#: templates/base.html:223 templates/pages/privacy_notice.html:44
 msgid "Privacy Notice"
 msgstr "Aviso de privacidad"
 
-#: templates/base.html:193
+#: templates/base.html:229
 msgid "Sponsored by"
 msgstr "Financiado por"
 
-#: templates/base.html:216
+#: templates/base.html:252
 msgid "All rights reserved."
 msgstr "Todos los derechos reservados."
 
-#: templates/base.html:220
+#: templates/base.html:255
 msgid "Privacy Policy"
 msgstr "Política de Privacidad"
 
-#: templates/cloud_generator.html:32 templates/contour_creator.html:364
-#: templates/neighbors.html:32 templates/viewer.html:32
+#: templates/pages/about.html:47 templates/pages/about.html:78
+#: templates/pages/privacy_notice.html:45
+msgid "mGFD CloudGenerator"
+msgstr "mGFD CloudGenerator"
+
+#: templates/pages/about.html:52
+msgid ""
+"Meet the team behind mGFD CloudGenerator - A complete platform for "
+"generating unstructured point clouds from images and geometric contours, "
+"designed for meshless Generalized Finite Difference Method (mGFD) "
+"applications and numerical simulations."
+msgstr ""
+"Conoce al equipo detrás de mGFD CloudGenerator, una plataforma para "
+"generar nubes de puntos no estructuradas a partir de imágenes y contornos"
+" geométricos para el Método de Diferencias Finitas Generalizadas (mGFD)."
+
+#: templates/pages/about.html:66
+msgid "Project Overview"
+msgstr "Descripción general del proyecto"
+
+#: templates/pages/about.html:79
+msgid "Advanced Point Cloud Generation for Meshless Methods"
+msgstr "Generación avanzada de nubes de puntos para métodos sin malla"
+
+#: templates/pages/about.html:85
+msgid "Production Ready"
+msgstr "Listo para producción"
+
+#: templates/pages/about.html:89
+msgid "Live Demo"
+msgstr "Demostración en vivo"
+
+#: templates/pages/about.html:99
+msgid "Core Modules"
+msgstr "Módulos principales"
+
+#: templates/pages/about.html:100
+msgid "A fully integrated suite for point cloud generation and preprocessing."
+msgstr ""
+"Un conjunto integrado de herramientas para la generación y el "
+"preprocesamiento de nubes de puntos."
+
+#: templates/pages/about.html:105
+msgid "Open Source"
+msgstr "Código abierto"
+
+#: templates/pages/about.html:106
+msgid "MIT licensed to support open scientific collaboration."
+msgstr "Con licencia MIT para apoyar la colaboración científica abierta."
+
+#: templates/pages/about.html:111
+msgid "Latest Version"
+msgstr "Última versión"
+
+#: templates/pages/about.html:112
+msgid ""
+"Includes multi-format export, interactive inspection, and faster cloud "
+"processing."
+msgstr ""
+"Incluye exportación multiformato, inspección interactiva y procesamiento "
+"más rápido de nubes."
+
+#: templates/pages/about.html:122
+msgid ""
+"Draw geometries directly on images with interactive contour generation "
+"and real-time visualization."
+msgstr ""
+"Dibuja geometrías directamente sobre imágenes con generación interactiva "
+"de contornos y visualización en tiempo real."
+
+#: templates/pages/about.html:130
+msgid ""
+"Core generation engine engineered for point clouds tailored to mGFD "
+"applications."
+msgstr ""
+"Motor principal de generación diseñado para nubes de puntos adaptadas a "
+"aplicaciones mGFD."
+
+#: templates/pages/about.html:138
+msgid ""
+"Render generated point clouds with interactive 2D plotting and spatial "
+"metrics."
+msgstr ""
+"Renderiza nubes de puntos generadas con trazado 2D interactivo y métricas"
+" espaciales."
+
+#: templates/pages/about.html:146
+msgid ""
+"Calculate node connectivity and K-nearest neighbors for complex 2D point "
+"distributions."
+msgstr ""
+"Calcula la conectividad de nodos y los K-vecinos más cercanos para "
+"distribuciones de puntos 2D complejas."
+
+#: templates/pages/about.html:153
+msgid "Advanced Analytics"
+msgstr "Análisis avanzado"
+
+#: templates/pages/about.html:154
+msgid ""
+"Inspect density, area, perimeter, and neighborhood distributions to "
+"validate your models."
+msgstr ""
+"Inspecciona densidad, área, perímetro y distribuciones de vecindad para "
+"validar tus modelos."
+
+#: templates/pages/about.html:161
+msgid "Multiple Formats"
+msgstr "Múltiples formatos"
+
+#: templates/pages/about.html:162
+msgid "Export geometries and clouds in CSV, GeoJSON, SVG, DXF, and PNG formats."
+msgstr "Exporta geometrías y nubes en formatos CSV, GeoJSON, SVG, DXF y PNG."
+
+#: templates/pages/about.html:168
+msgid "Research Team"
+msgstr "Equipo de investigación"
+
+#: templates/pages/about.html:170
+msgid "Core Researchers"
+msgstr "Investigadores principales"
+
+#: templates/pages/about.html:184
+msgid "Gerardo Tinoco-Guerrero"
+msgstr "Gerardo Tinoco Guerrero"
+
+#: templates/pages/about.html:185 templates/pages/about.html:210
+#: templates/pages/about.html:265 templates/pages/about.html:290
+msgid "Ph.D. in Physical Engineering Sciences"
+msgstr "Doctor en Ciencias en Ingeniería Física"
+
+#: templates/pages/about.html:188 templates/pages/about.html:392
+#: templates/pages/privacy_notice.html:91
+msgid "gerardo.tinoco@umich.mx"
+msgstr "gerardo.tinoco@umich.mx"
+
+#: templates/pages/about.html:209
+msgid "J. Alberto Guzmán-Torres"
+msgstr "J. Alberto Guzmán Torres"
+
+#: templates/pages/about.html:213
+msgid "jose.alberto.guzman@umich.mx"
+msgstr "jose.alberto.guzman@umich.mx"
+
+#: templates/pages/about.html:235
+msgid "Francisco J. Domínguez-Mota"
+msgstr "Francisco J. Domínguez-Mota"
+
+#: templates/pages/about.html:236
+msgid "Ph.D. in Mathematical Sciences"
+msgstr "Doctor en Ciencias Matemáticas"
+
+#: templates/pages/about.html:239
+msgid "francisco.mota@umich.mx"
+msgstr "francisco.mota@umich.mx"
+
+#: templates/pages/about.html:252
+msgid "Collaborators & Alumni"
+msgstr "Colaboradores y Exalumnos"
+
+#: templates/pages/about.html:264
+msgid "Heriberto Arias-Rojas"
+msgstr "Heriberto Arias Rojas"
+
+#: templates/pages/about.html:268
+msgid "heriberto.arias@umich.mx"
+msgstr "heriberto.arias@umich.mx"
+
+#: templates/pages/about.html:289
+msgid "Gabriela Pedraza-Jimenez"
+msgstr "Gabriela Pedraza Jiménez"
+
+#: templates/pages/about.html:294
+msgid "Students"
+msgstr "Estudiantes"
+
+#: templates/pages/about.html:306
+msgid "Eli Chagolla-Inzunza"
+msgstr "Eli Chagolla-Inzunza"
+
+#: templates/pages/about.html:307
+msgid "Ph.D. candidate"
+msgstr "Candidato a Doctor"
+
+#: templates/pages/about.html:320
+msgid "Jorge L. González-Figueroa"
+msgstr "Jorge L. González-Figueroa"
+
+#: templates/pages/about.html:321 templates/pages/about.html:334
+msgid "M.Sc. student"
+msgstr "Estudiante de Maestría"
+
+#: templates/pages/about.html:333
+msgid "C. Nolan Magaña-Barocio"
+msgstr "C. Nolan Magaña-Barocio"
+
+#: templates/pages/about.html:346
+msgid "Maria Goretti Fraga-Lopez"
+msgstr "María Goretti Fraga-López"
+
+#: templates/pages/about.html:347
+msgid "Undergraduate student"
+msgstr "Estudiante de Licenciatura"
+
+#: templates/pages/about.html:352
+msgid "Citation & References"
+msgstr "Citas y referencias"
+
+#: templates/pages/about.html:357
+msgid "Software Citation"
+msgstr "Citación de software"
+
+#: templates/pages/about.html:360
+#, python-format
+msgid ""
+"Tinoco-Guerrero, G., Domínguez-Mota, F. J., Guzmán-Torres, J. A., & "
+"Arias-Rojas, H. (%(year)s). mGFD CloudGenerator %(version)s: Web platform"
+" for generating 2D unstructured point clouds."
+msgstr ""
+"Tinoco-Guerrero, G., Domínguez-Mota, F. J., Guzmán-Torres, J. A. y Arias-"
+"Rojas, H. (%(year)s). mGFD CloudGenerator %(version)s: Plataforma web "
+"para generar nubes de puntos 2D no estructuradas."
+
+#: templates/pages/about.html:364
+msgid "Copy BibTeX"
+msgstr "Copiar BibTeX"
+
+#: templates/pages/about.html:387
+msgid "Research Collaboration"
+msgstr "Colaboración en investigación"
+
+#: templates/pages/about.html:388
+msgid ""
+"Partner with us to explore new mGFD applications, develop numerical "
+"algorithms, and support scientific computing projects."
+msgstr ""
+"Colabora con nosotros para explorar nuevas aplicaciones de mGFD, "
+"desarrollar algoritmos numéricos y apoyar proyectos de computación "
+"científica."
+
+#: templates/pages/about.html:394
+msgid "Academic Partnerships"
+msgstr "Asociaciones Académicas"
+
+#: templates/pages/about.html:401
+msgid "Development"
+msgstr "Desarrollo"
+
+#: templates/pages/about.html:402
+msgid ""
+"Join our open-source community to contribute code, build new features, "
+"and refine the core architecture."
+msgstr ""
+"Únete a nuestra comunidad de código abierto para contribuir con código, "
+"desarrollar nuevas funciones y mejorar la arquitectura."
+
+#: templates/pages/about.html:406
+msgid "GitHub Repository"
+msgstr "Repositorio GitHub"
+
+#: templates/pages/about.html:407
+msgid "Issue Tracking"
+msgstr "Seguimiento de problemas"
+
+#: templates/pages/about.html:414 templates/pages/about.html:419
+msgid "Documentation"
+msgstr "Documentación"
+
+#: templates/pages/about.html:415
+msgid ""
+"Access user guides, share your use cases, or contact our team for "
+"technical support."
+msgstr ""
+"Consulta las guías de usuario, comparte tus casos de uso o contacta a "
+"nuestro equipo para recibir soporte técnico."
+
+#: templates/pages/about.html:418
+msgid "Technical Support"
+msgstr "Apoyo técnico"
+
+#: templates/pages/about.html:427
+msgid "Get in Touch"
+msgstr "Ponte en contacto"
+
+#: templates/pages/about.html:431
+msgid "View on GitHub"
+msgstr "Ver en GitHub"
+
+#: templates/pages/about.html:436
+msgid "Participating Institutions"
+msgstr "Instituciones participantes"
+
+#: templates/pages/about.html:465 templates/tools/cloud_generator.html:486
+#: templates/tools/contour_creator.html:408
+msgid "Success"
+msgstr "Éxito"
+
+#: templates/pages/about.html:465 templates/tools/cloud_generator.html:487
+#: templates/tools/contour_creator.html:409
+msgid "Error"
+msgstr "Error"
+
+#: templates/pages/about.html:465
+msgid "BibTeX copied to clipboard"
+msgstr "BibTeX copiado al portapapeles"
+
+#: templates/pages/about.html:465
+msgid "Could not copy BibTeX"
+msgstr "No se pudo copiar el BibTeX"
+
+#: templates/pages/examples.html:40
+msgid "mGFD in Action"
+msgstr "mGFD en Acción"
+
+#: templates/pages/examples.html:45
+msgid "Real-world"
+msgstr "Casos de estudio"
+
+#: templates/pages/examples.html:46
+msgid "case studies."
+msgstr "casos de estudio."
+
+#: templates/pages/examples.html:50
+msgid ""
+"Explore our collection of generated point clouds from diverse "
+"geographical regions. Hover over the examples to reveal the generated "
+"structures and download datasets to validate your research."
+msgstr ""
+"Explora nuestra colección de nubes de puntos generadas a partir de "
+"diversas regiones geográficas. Pasa el cursor sobre los ejemplos para "
+"revelar las estructuras generadas y descarga conjuntos de datos para "
+"validar tu investigación."
+
+#: templates/pages/examples.html:64
+msgid "Explore the Gallery."
+msgstr "Explora la Galería."
+
+#: templates/pages/examples.html:65
+msgid "Real-world comparisons."
+msgstr "Comparaciones del mundo real."
+
+#: templates/pages/examples.html:67
+msgid ""
+"Review real-world test cases comparing satellite imagery against "
+"unstructured point clouds and computational contours."
+msgstr ""
+"Revisa casos de prueba del mundo real comparando imágenes satelitales "
+"contra nubes de puntos no estructuradas y contornos computacionales."
+
+#: templates/pages/examples.html:76
+msgid "Original"
+msgstr "Original"
+
+#: templates/pages/examples.html:77
+msgid "Point Cloud"
+msgstr "Nube de Puntos"
+
+#: templates/pages/examples.html:88
+msgid "View"
+msgstr "Ver"
+
+#: templates/pages/examples.html:93
+msgid "Contours"
+msgstr "Contornos"
+
+#: templates/pages/examples.html:98
+msgid "Cloud"
+msgstr "Nube"
+
+#: templates/pages/home.html:41
+#, python-format
+msgid "mGFD CloudGenerator %(version)s is now available"
+msgstr "mGFD CloudGenerator %(version)s ya está disponible"
+
+#: templates/pages/home.html:47 templates/tools/cloud_generator.html:59
+msgid "Generate point clouds."
+msgstr "Genera nubes de puntos."
+
+#: templates/pages/home.html:49
+msgid "Mathematically perfect."
+msgstr "Matemáticamente perfectas."
+
+#: templates/pages/home.html:54
+msgid ""
+"Professional tools for generating unstructured point clouds and creating "
+"geometric contours from images. Built exclusively for scientific "
+"computing and meshless research."
+msgstr ""
+"Herramientas profesionales para generar nubes de puntos no estructuradas "
+"y crear contornos geométricos a partir de imágenes. Construidas "
+"exclusivamente para computación científica e investigación sin malla."
+
+#: templates/pages/home.html:62
+msgid "Start with ContourCreator"
+msgstr "Comienza con ContourCreator"
+
+#: templates/pages/home.html:66
+msgid "Explore Features"
+msgstr "Explorar Características"
+
+#: templates/pages/home.html:81
+msgid "Everything you need."
+msgstr "Todo lo que necesitas."
+
+#: templates/pages/home.html:82
+msgid "Nothing you don't."
+msgstr "Nada que no necesites."
+
+#: templates/pages/home.html:84
+msgid ""
+"A complete suite of precision tools built for mGFD computational "
+"workflows."
+msgstr ""
+"Un conjunto completo de herramientas de precisión diseñado para flujos "
+"computacionales de mGFD."
+
+#: templates/pages/home.html:101
+msgid ""
+"Extract perfect geometric boundaries from any image using advanced flood-"
+"fill and OpenCV edge detection algorithms."
+msgstr ""
+"Extrae fronteras geométricas exactas de cualquier imagen usando relleno "
+"por inundación y detección de bordes con OpenCV."
+
+#: templates/pages/home.html:106
+msgid "Try ContourCreator"
+msgstr "Pruebe ContourCreator"
+
+#: templates/pages/home.html:129
+msgid "Generate uniform point clouds with adaptive density."
+msgstr "Genera nubes de puntos uniformes con densidad adaptativa."
+
+#: templates/pages/home.html:134
+msgid "Generate"
+msgstr "Generar"
+
+#: templates/pages/home.html:154
+msgid "Interactive SVG rendering and node inspection."
+msgstr "Renderizado interactivo en SVG e inspección de nodos."
+
+#: templates/pages/home.html:159
+msgid "Inspect"
+msgstr "Inspeccionar"
+
+#: templates/pages/home.html:177
+msgid ""
+"Compute K-nearest neighbor relationships needed to build local stars in "
+"mGFD solvers."
+msgstr ""
+"Calcula los K vecinos más cercanos necesarios para formar estrellas "
+"locales en solucionadores mGFD."
+
+#: templates/pages/home.html:182 templates/tools/viewer.html:291
+msgid "Calculate Neighbors"
+msgstr "Calcular Vecinos"
+
+#: templates/pages/home.html:217
+msgid "Research Driven."
+msgstr "Impulsado por investigación."
+
+#: templates/pages/home.html:220
+msgid ""
+"CloudGenerator wasn't just built to look good. It was engineered from the"
+" ground up by researchers at UMSNH to solve real mathematical challenges "
+"in Meshless Generalized Finite Difference methods."
+msgstr ""
+"CloudGenerator fue diseñado desde cero por investigadores de la UMSNH "
+"para resolver problemas matemáticos reales en los métodos de Diferencias "
+"Finitas Generalizadas Sin Malla (mGFD)."
+
+#: templates/pages/home.html:224
+msgid "Mathematically rigorous boundaries"
+msgstr "Fronteras matemáticamente rigurosas"
+
+#: templates/pages/home.html:227
+msgid "Adaptive node generation"
+msgstr "Generación adaptativa de nodos"
+
+#: templates/pages/home.html:230
+msgid "Publication-ready SVG exports"
+msgstr "Exportaciones SVG listas para publicación"
+
+#: templates/pages/home.html:235
+msgid "Read about our methodology"
+msgstr "Lee acerca de nuestra metodología"
+
+#: templates/pages/home.html:265
+msgid "Ready to generate?"
+msgstr "¿Listo para generar?"
+
+#: templates/pages/home.html:266
+msgid "Start creating mathematically perfect contours today."
+msgstr "Comienza a crear contornos matemáticamente perfectos hoy."
+
+#: templates/pages/home.html:270
+msgid "Get Started"
+msgstr "Iniciar"
+
+#: templates/pages/privacy_notice.html:49
+msgid ""
+"This notice explains how mGFD CloudGenerator collects, processes, and "
+"safeguards your personal information and uploaded datasets under GDPR and"
+" the Mexican Federal Law on Protection of Personal Data (LFPDPPP)."
+msgstr ""
+"Este aviso explica cómo mGFD CloudGenerator recopila, procesa y "
+"resguarda tus datos personales y archivos cargados conforme al GDPR y a "
+"la Ley Federal de Protección de Datos Personales en Posesión de los "
+"Particulares (LFPDPPP)."
+
+#: templates/pages/privacy_notice.html:67
+msgid "Data Controller Information"
+msgstr "Información del controlador de datos"
+
+#: templates/pages/privacy_notice.html:68
+msgid "Who is responsible for your personal data"
+msgstr "Quién es el responsable de sus datos personales"
+
+#: templates/pages/privacy_notice.html:75
+msgid "Institution"
+msgstr "Institución"
+
+#: templates/pages/privacy_notice.html:76
+msgid ""
+"Universidad Michoacana de San Nicolás de Hidalgo (UMSNH), Faculty of "
+"Physical-Mathematical Sciences"
+msgstr ""
+"Universidad Michoacana de San Nicolás de Hidalgo (UMSNH), Facultad de "
+"Ciencias Físico-Matemáticas"
+
+#: templates/pages/privacy_notice.html:82
+msgid "Responsible Person"
+msgstr "Persona Responsable"
+
+#: templates/pages/privacy_notice.html:83
+msgid "Dr. Gerardo Tinoco-Guerrero, Principal Researcher and Project Coordinator"
+msgstr "Dr. Gerardo Tinoco-Guerrero, Investigador Principal y Responsable del Proyecto"
+
+#: templates/pages/privacy_notice.html:89
+msgid "Contact Information"
+msgstr "Información del contacto"
+
+#: templates/pages/privacy_notice.html:91
+msgid "Email:"
+msgstr "Correo electrónico:"
+
+#: templates/pages/privacy_notice.html:92
+msgid "Address: Morelia, Michoacán, México"
+msgstr "Dirección: Morelia, Michoacán, México"
+
+#: templates/pages/privacy_notice.html:101
+msgid "Data We Collect"
+msgstr "Datos que recopilamos"
+
+#: templates/pages/privacy_notice.html:102
+msgid "Information collected when you use our platform"
+msgstr "Información recopilada cuando utiliza nuestra plataforma"
+
+#: templates/pages/privacy_notice.html:109
+msgid "1. Technical Data"
+msgstr "1. Datos técnicos"
+
+#: templates/pages/privacy_notice.html:110
+msgid ""
+"We collect IP address, browser type, device information, and usage "
+"patterns for system performance tuning and security. This information "
+"helps us maintain the stability and security of our services."
+msgstr ""
+"Recopilamos dirección IP, tipo de navegador, información del dispositivo "
+"y patrones de uso para ajustar el rendimiento del sistema y resguardar su "
+"seguridad. Esta información nos ayuda a mantener la estabilidad y "
+"seguridad de nuestros servicios."
+
+#: templates/pages/privacy_notice.html:116
+msgid "2. Uploaded Files"
+msgstr "2. Archivos cargados"
+
+#: templates/pages/privacy_notice.html:117
+msgid ""
+"Images, contours, and point cloud files you upload are used only to run "
+"the calculations you request. Uploaded inputs and generated outputs are "
+"stored temporarily on disk while you work and are removed automatically "
+"after 60 minutes by a background cleanup process. We do not use your "
+"files to train third-party AI models or share them with outside "
+"organizations."
+msgstr ""
+"Las imágenes, contornos y archivos de nubes de puntos que subes se usan "
+"únicamente para ejecutar los cálculos solicitados. Los archivos subidos y"
+" las salidas generadas se guardan temporalmente en disco mientras "
+"trabajas y un proceso en segundo plano los elimina automáticamente "
+"después de 60 minutos. No usamos tus archivos para entrenar modelos de IA"
+" de terceros ni los compartimos con organizaciones externas."
+
+#: templates/pages/privacy_notice.html:123
+msgid "3. Usage Analytics"
+msgstr "3. Análisis de uso"
+
+#: templates/pages/privacy_notice.html:124
+msgid ""
+"We collect anonymous usage statistics to improve our services and "
+"understand user behavior patterns. This data is aggregated and cannot be "
+"used to identify individual users."
+msgstr ""
+"Recopilamos estadísticas de uso anónimas para mejorar nuestros servicios "
+"y entender los patrones de comportamiento de los usuarios. Estos datos "
+"están agregados y no pueden usarse para identificar usuarios "
+"individuales."
+
+#: templates/pages/privacy_notice.html:132
+msgid "Data Security & Retention"
+msgstr "Seguridad y retención de datos"
+
+#: templates/pages/privacy_notice.html:133
+msgid "How we protect and manage your information"
+msgstr "Cómo protegemos y gestionamos su información"
+
+#: templates/pages/privacy_notice.html:140
+msgid "Encryption and Security"
+msgstr "Cifrado y seguridad"
+
+#: templates/pages/privacy_notice.html:141
+msgid ""
+"All data transmissions are encrypted using industry-standard SSL/TLS "
+"protocols to ensure secure communication. Our servers are protected by "
+"firewalls and regular security updates."
+msgstr ""
+"Todas las transmisiones de datos están encriptadas usando protocolos "
+"estándar de la industria SSL/TLS para asegurar una comunicación segura. "
+"Nuestros servidores están protegidos por cortafuegos y actualizaciones de"
+" seguridad regulares."
+
+#: templates/pages/privacy_notice.html:147
+msgid "Data Retention"
+msgstr "Retención de datos"
+
+#: templates/pages/privacy_notice.html:148
+msgid ""
+"Uploaded images, contours, and generated output files remain on the "
+"server only during active processing and are deleted automatically 60 "
+"minutes after creation. System technical logs are kept for up to 90 days "
+"for debugging and security audits, while anonymous aggregate usage counts"
+" may be kept for academic reporting."
+msgstr ""
+"Las imágenes, los contornos y los archivos de salida permanecen en el "
+"servidor solo durante el procesamiento activo y se eliminan de forma "
+"automática 60 minutos después de su creación. Los registros técnicos del "
+"sistema se conservan hasta por 90 días para depuración y auditorías de "
+"seguridad, mientras que los conteos agregados y anónimos pueden "
+"conservarse para reportes académicos."
+
+#: templates/pages/privacy_notice.html:154
+msgid "Access Control"
+msgstr "Control de acceso"
+
+#: templates/pages/privacy_notice.html:155
+msgid ""
+"Access to personal data is restricted to authorized personnel only and is"
+" granted on a need-to-know basis for legitimate business purposes."
+msgstr ""
+"El acceso a datos personales está restringido solo al personal autorizado"
+" y se concede según la necesidad para propósitos comerciales legítimos."
+
+#: templates/pages/privacy_notice.html:168
+msgid "How We Use Your Data"
+msgstr "Cómo utilizamos sus datos"
+
+#: templates/pages/privacy_notice.html:169
+msgid "Legitimate purposes for data processing"
+msgstr "Fines legítimos del tratamiento de datos"
+
+#: templates/pages/privacy_notice.html:176
+msgid "Service Provision"
+msgstr "Prestación de servicios"
+
+#: templates/pages/privacy_notice.html:177
+msgid ""
+"We use your data to provide cloud generation and contour creation "
+"services as requested by users. This includes processing uploaded files "
+"and generating the requested outputs."
+msgstr ""
+"Usamos tus datos para proporcionar servicios de generación de nubes y "
+"creación de contornos como lo solicitan los usuarios. Esto incluye "
+"procesar los archivos subidos y generar las salidas solicitadas."
+
+#: templates/pages/privacy_notice.html:183
+msgid "Service Improvement"
+msgstr "Mejora del servicio"
+
+#: templates/pages/privacy_notice.html:184
+msgid ""
+"We analyze usage patterns to improve the speed and reliability of our "
+"tools. This helps us detect bottlenecks and refine the user interface."
+msgstr ""
+"Analizamos patrones de uso para mejorar la velocidad y confiabilidad de "
+"nuestras herramientas. Esto nos permite detectar cuellos de botella y "
+"ajustar la interfaz de usuario."
+
+#: templates/pages/privacy_notice.html:190
+msgid "Security & Compliance"
+msgstr "Seguridad y cumplimiento"
+
+#: templates/pages/privacy_notice.html:191
+msgid ""
+"We process data to ensure system security, prevent abuse, and comply with"
+" legal obligations. This includes monitoring for suspicious activities "
+"and maintaining audit logs."
+msgstr ""
+"Procesamos datos para garantizar la seguridad del sistema, prevenir el "
+"abuso y cumplir con las obligaciones legales. Esto incluye monitorear "
+"actividades sospechosas y mantener registros de auditoría."
+
+#: templates/pages/privacy_notice.html:197
+msgid "Research Purposes"
+msgstr "Propósitos de la investigación"
+
+#: templates/pages/privacy_notice.html:198
+msgid ""
+"With explicit consent, we may use anonymous data for academic research "
+"and scientific publications. Individual users cannot be identified from "
+"this research data."
+msgstr ""
+"Con consentimiento explícito, podemos usar datos anónimos para "
+"investigación académica y publicaciones científicas. Los usuarios "
+"individuales no pueden ser identificados de estos datos de investigación."
+
+#: templates/pages/privacy_notice.html:206
+msgid "Your Privacy Rights"
+msgstr "Sus derechos de privacidad"
+
+#: templates/pages/privacy_notice.html:207
+msgid "Rights you have regarding your personal data"
+msgstr "Derechos que tienes respecto a tus datos personales"
+
+#: templates/pages/privacy_notice.html:214
+msgid "Right of Access"
+msgstr "Derecho de acceso"
+
+#: templates/pages/privacy_notice.html:215
+msgid ""
+"You have the right to know what personal data we have about you and how "
+"it's being used. You can request a copy of your personal data at any "
+"time."
+msgstr ""
+"Tienes derecho a saber qué datos personales tenemos sobre ti y cómo se "
+"están utilizando. Puedes solicitar una copia de tus datos personales en "
+"cualquier momento."
+
+#: templates/pages/privacy_notice.html:221
+msgid "Right of Rectification"
+msgstr "Derecho de Rectificación"
+
+#: templates/pages/privacy_notice.html:222
+msgid ""
+"You have the right to correct or update any inaccurate or incomplete "
+"personal data we hold about you."
+msgstr ""
+"Tienes derecho a corregir o actualizar cualquier dato personal inexacto o"
+" incompleto que tengamos sobre ti."
+
+#: templates/pages/privacy_notice.html:228
+msgid "Right of Cancellation"
+msgstr "Derecho de Cancelación"
+
+#: templates/pages/privacy_notice.html:229
+msgid ""
+"You have the right to request permanent deletion of your personal data "
+"logs when they are no longer necessary for the purposes for which they "
+"were collected."
+msgstr ""
+"Tienes derecho a solicitar la eliminación permanente de los registros de "
+"tus datos personales cuando ya no sean necesarios para los fines para los"
+" que fueron recopilados."
+
+#: templates/pages/privacy_notice.html:235
+msgid "Right of Opposition"
+msgstr "Derecho de oposición"
+
+#: templates/pages/privacy_notice.html:236
+msgid ""
+"You have the right to object to certain types of data processing for "
+"legitimate reasons, particularly for direct marketing purposes."
+msgstr ""
+"Tienes derecho a oponerte a ciertos tipos de procesamiento de datos por "
+"razones legítimas, particularmente para fines de marketing directo."
+
+#: templates/pages/privacy_notice.html:240
+msgid "Exercising Your Rights"
+msgstr "Ejercicio de sus derechos"
+
+#: templates/pages/privacy_notice.html:241
+msgid ""
+"To exercise any of these rights, please contact us at <a "
+"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark"
+":text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 "
+"hover:underline transition-colors\">gerardo.tinoco@umich.mx</a>. We will "
+"respond to your request within 30 days."
+msgstr ""
+"Para ejercer cualquiera de estos derechos, contáctenos en <a "
+"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark"
+":text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 "
+"hover:underline transition-colors\">gerardo.tinoco@umich.mx</a>. "
+"Responderemos a su solicitud en un plazo de 30 días."
+
+#: templates/tools/cloud_generator.html:53
+msgid "CloudGenerator Module"
+msgstr "Módulo CloudGenerator"
+
+#: templates/tools/cloud_generator.html:61
+msgid "With absolute control."
+msgstr "Con control absoluto."
+
+#: templates/tools/cloud_generator.html:66
+msgid ""
+"Generate unstructured point clouds from CSV files with contour "
+"coordinates for mGFD applications. Transform your geometric data into "
+"computational point clouds ready for scientific simulations."
+msgstr ""
+"Genera nubes de puntos no estructuradas a partir de archivos CSV con "
+"coordenadas de contorno para aplicaciones mGFD. Transforma tus datos "
+"geométricos en nubes de puntos computacionales listas para simulaciones "
+"científicas."
+
+#: templates/tools/cloud_generator.html:74
+msgid "Adjustable Density"
+msgstr "Densidad Ajustable"
+
+#: templates/tools/cloud_generator.html:78
+msgid "Distribution Modes"
+msgstr "Modos de Distribución"
+
+#: templates/tools/cloud_generator.html:82
+msgid "Instant Preview"
+msgstr "Vista Previa Instantánea"
+
+#: templates/tools/cloud_generator.html:100
+#: templates/tools/cloud_generator.html:174
+msgid "Upload Data"
+msgstr "Subir Datos"
+
+#: templates/tools/cloud_generator.html:101
+msgid ""
+"Select a CSV file to generate your point cloud, or use our reference "
+"example."
+msgstr ""
+"Selecciona un archivo CSV para generar tu nube de puntos o usa nuestro "
+"ejemplo de referencia."
+
+#: templates/tools/cloud_generator.html:117
+#: templates/tools/cloud_generator.html:477
+#: templates/tools/cloud_generator.html:480 templates/tools/neighbors.html:95
+#: templates/tools/neighbors.html:294 templates/tools/neighbors.html:296
+#: templates/tools/viewer.html:95 templates/tools/viewer.html:306
+#: templates/tools/viewer.html:308
+msgid "Drop your CSV file here"
+msgstr "Suelta tu archivo CSV aquí"
+
+#: templates/tools/cloud_generator.html:118
+#: templates/tools/cloud_generator.html:479
+#: templates/tools/contour_creator.html:119
+#: templates/tools/contour_creator.html:402 templates/tools/neighbors.html:96
+#: templates/tools/neighbors.html:297 templates/tools/viewer.html:96
+#: templates/tools/viewer.html:309
+msgid "or click to browse files"
+msgstr "o haga clic para buscar archivos"
+
+#: templates/tools/cloud_generator.html:123
+#: templates/tools/contour_creator.html:129 templates/tools/neighbors.html:99
+#: templates/tools/viewer.html:99
+#, python-format
+msgid "Max %(max_mb)dMB"
+msgstr "Máx. %(max_mb)d MB"
+
+#: templates/tools/cloud_generator.html:144
+msgid "Analyzing data..."
+msgstr "Analizando datos..."
+
+#: templates/tools/cloud_generator.html:154
+msgid "Analysis Complete!"
+msgstr "¡Análisis Completado!"
+
+#: templates/tools/cloud_generator.html:155 templates/tools/viewer.html:125
+msgid "Data loaded successfully"
+msgstr "Datos cargados exitosamente"
+
+#: templates/tools/cloud_generator.html:165
+#: templates/tools/cloud_generator.html:484
+#: templates/tools/contour_creator.html:164
+msgid "Upload Error"
+msgstr "Error de carga"
+
+#: templates/tools/cloud_generator.html:166
+#: templates/tools/contour_creator.html:165 templates/tools/neighbors.html:134
+#: templates/tools/neighbors.html:306 templates/tools/viewer.html:134
+#: templates/tools/viewer.html:314
+msgid "Please try again"
+msgstr "Por favor inténtalo de nuevo"
+
+#: templates/tools/cloud_generator.html:170
+#: templates/tools/contour_creator.html:169 templates/tools/neighbors.html:135
+#: templates/tools/viewer.html:135
+msgid "Try Again"
+msgstr "Intentar otra vez"
+
+#: templates/tools/cloud_generator.html:188
+msgid "Required Format"
+msgstr "Formato Requerido"
+
+#: templates/tools/cloud_generator.html:189
+msgid "Structure your CSV data"
+msgstr "Estructura tus datos CSV"
+
+#: templates/tools/cloud_generator.html:220
+msgid "Copy to clipboard"
+msgstr "Copiar al portapapeles"
+
+#: templates/tools/cloud_generator.html:243
+msgid "Use files exported by ContourCreator for direct compatibility."
+msgstr "Usa archivos exportados por ContourCreator para compatibilidad directa."
+
+#: templates/tools/cloud_generator.html:247
+msgid "Download Reference Example"
+msgstr "Descargar Ejemplo de Referencia"
+
+#: templates/tools/cloud_generator.html:272
+msgid "Cloud Generator Workspace"
+msgstr "Espacio de Trabajo CloudGenerator"
+
+#: templates/tools/cloud_generator.html:280
+msgid "Start Over"
+msgstr "Empezar de nuevo"
+
+#: templates/tools/cloud_generator.html:293
+msgid "Data Analysis"
+msgstr "Análisis de Datos"
+
+#: templates/tools/cloud_generator.html:296
+msgid "Download Chart"
+msgstr "Descargar gráfico"
+
+#: templates/tools/cloud_generator.html:307 templates/tools/neighbors.html:307
+msgid "Total Points"
+msgstr "Puntos Totales"
+
+#: templates/tools/cloud_generator.html:320
+#: templates/tools/contour_creator.html:313
+msgid "Detected Regions"
+msgstr "Regiones detectadas"
+
+#: templates/tools/cloud_generator.html:352
+msgid "Configuration"
+msgstr "Configuración"
+
+#: templates/tools/cloud_generator.html:361
+msgid "Generation Method"
+msgstr "Método de generación"
+
+#: templates/tools/cloud_generator.html:370
+msgid "Regular"
+msgstr "Regular"
+
+#: templates/tools/cloud_generator.html:371
+msgid "Regular Distribution"
+msgstr "Distribución regular"
+
+#: templates/tools/cloud_generator.html:380
+msgid "Natural"
+msgstr "Natural"
+
+#: templates/tools/cloud_generator.html:381
+msgid "Natural Distribution"
+msgstr "Distribución Natural"
+
+#: templates/tools/cloud_generator.html:393
+msgid "Node Density"
+msgstr "Densidad de nodos"
+
+#: templates/tools/cloud_generator.html:398
+msgid "0.1x (Lowest Density)"
+msgstr "0,1x (densidad más baja)"
+
+#: templates/tools/cloud_generator.html:399
+msgid "0.25x (Lower Density)"
+msgstr "0,25x (menor densidad)"
+
+#: templates/tools/cloud_generator.html:400
+msgid "0.5x (Lower Density)"
+msgstr "0,5x (menor densidad)"
+
+#: templates/tools/cloud_generator.html:401
+msgid "1.0x (Normal Density)"
+msgstr "1,0x (densidad normal)"
+
+#: templates/tools/cloud_generator.html:402
+msgid "1.5x (Higher Density)"
+msgstr "1,5x (mayor densidad)"
+
+#: templates/tools/cloud_generator.html:403
+msgid "2.0x (Higher Density)"
+msgstr "2,0x (mayor densidad)"
+
+#: templates/tools/cloud_generator.html:404
+msgid "3.0x (Extreme Density)"
+msgstr "3,0x (densidad extrema)"
+
+#: templates/tools/cloud_generator.html:414
+msgid "Interior Point Clouds"
+msgstr "Nubes de puntos interiores"
+
+#: templates/tools/cloud_generator.html:425
+msgid ""
+"Generate point clouds inside internal regions (holes). Recommended for "
+"complex geometries."
+msgstr ""
+"Genera nubes de puntos dentro de regiones internas (agujeros). "
+"Recomendado para geometrías complejas."
+
+#: templates/tools/cloud_generator.html:437
+#: templates/tools/cloud_generator.html:493
+msgid "Generate Point Cloud"
+msgstr "Generar nube de puntos"
+
+#: templates/tools/cloud_generator.html:444
+msgid "Generation Complete!"
+msgstr "¡Generación Completa!"
+
+#: templates/tools/cloud_generator.html:453
+msgid "Inspect in CloudViewer"
+msgstr "Inspeccionar en CloudViewer"
+
+#: templates/tools/cloud_generator.html:458
+msgid "Continue to Neighbors"
+msgstr "Continuar a Neighbors"
+
+#: templates/tools/cloud_generator.html:475
+#: templates/tools/contour_creator.html:398 templates/tools/neighbors.html:314
+#: templates/tools/viewer.html:317
 #, python-brace-format
 msgid "Uploading {filename}..."
 msgstr "Subiendo {filename}..."
 
-#: templates/cloud_generator.html:33 templates/contour_creator.html:365
+#: templates/tools/cloud_generator.html:476
+#: templates/tools/contour_creator.html:399
 msgid "File uploaded successfully!"
 msgstr "¡Archivo subido exitosamente!"
 
-#: templates/cloud_generator.html:34 templates/cloud_generator.html:37
-#: templates/neighbors.html:100 templates/neighbors.html:345
-#: templates/neighbors.html:347 templates/viewer.html:33
-#: templates/viewer.html:102 templates/viewer.html:356
-#: templates/viewer.html:358
-msgid "Drop your CSV file here"
-msgstr "Suelta tu archivo CSV aquí"
-
-#: templates/cloud_generator.html:35 templates/contour_creator.html:367
-#: templates/neighbors.html:346 templates/viewer.html:357
+#: templates/tools/cloud_generator.html:478
+#: templates/tools/contour_creator.html:401 templates/tools/neighbors.html:295
+#: templates/tools/viewer.html:307
 msgid "We will process your file immediately"
 msgstr "Procesaremos tu archivo de inmediato"
 
-#: templates/cloud_generator.html:36 templates/cloud_generator.html:164
-#: templates/contour_creator.html:120 templates/contour_creator.html:368
-#: templates/neighbors.html:101 templates/neighbors.html:348
-#: templates/viewer.html:34 templates/viewer.html:103
-#: templates/viewer.html:359
-msgid "or click to browse files"
-msgstr "o haga clic para buscar archivos"
-
-#: templates/cloud_generator.html:38
+#: templates/tools/cloud_generator.html:481
 msgid "Please select a CSV file"
 msgstr "Por favor, selecciona un archivo CSV"
 
-#: templates/cloud_generator.html:39
+#: templates/tools/cloud_generator.html:482
 msgid "Invalid file type. Please select a CSV file."
 msgstr "Tipo de archivo inválido. Por favor, selecciona un archivo CSV."
 
-#: templates/cloud_generator.html:40
+#: templates/tools/cloud_generator.html:483 templates/tools/neighbors.html:313
+#: templates/tools/viewer.html:316
 #, python-brace-format
 msgid "File must be smaller than {size}."
 msgstr "El archivo debe ser menor a {size}."
 
-#: templates/cloud_generator.html:41 templates/cloud_generator.html:213
-#: templates/contour_creator.html:166
-msgid "Upload Error"
-msgstr "Error de carga"
-
-#: templates/cloud_generator.html:42 templates/neighbors.html:351
-#: templates/viewer.html:362
+#: templates/tools/cloud_generator.html:485
+#: templates/tools/contour_creator.html:407 templates/tools/neighbors.html:300
+#: templates/tools/viewer.html:312
 msgid "File too large"
 msgstr "Archivo demasiado grande"
 
-#: templates/cloud_generator.html:43 templates/contour_creator.html:372
-msgid "Success"
-msgstr "Éxito"
-
-#: templates/cloud_generator.html:44 templates/contour_creator.html:373
-msgid "Error"
-msgstr "Error"
-
-#: templates/cloud_generator.html:45 templates/contour_creator.html:374
+#: templates/tools/cloud_generator.html:488
+#: templates/tools/contour_creator.html:411
 msgid "Notification"
 msgstr "Notificación"
 
-#: templates/cloud_generator.html:46
+#: templates/tools/cloud_generator.html:489
 msgid "CSV uploaded successfully"
 msgstr "CSV cargado exitosamente"
 
-#: templates/cloud_generator.html:47
-msgid "Nodes"
-msgstr "Nodos"
+#: templates/tools/cloud_generator.html:490
+#: templates/tools/contour_creator.html:405
+msgid "Error uploading file:"
+msgstr "Error al subir el archivo:"
 
-#: templates/cloud_generator.html:48
-msgid "Regions"
-msgstr "Regiones"
-
-#: templates/cloud_generator.html:49
-msgid "Nodes per Region"
-msgstr "Nodos por Región"
-
-#: templates/cloud_generator.html:50
+#: templates/tools/cloud_generator.html:491
 msgid "Could not load chart visualization"
 msgstr "No se pudo cargar la visualización del gráfico"
 
-#: templates/cloud_generator.html:51
-msgid "Data Statistics"
-msgstr "Estadísticas de datos"
+#: templates/tools/cloud_generator.html:492
+msgid "Generating Cloud..."
+msgstr "Generando nube..."
 
-#: templates/cloud_generator.html:52
-msgid "Data Visualization"
-msgstr "Visualización de datos"
+#: templates/tools/cloud_generator.html:494
+msgid "Error generating point cloud"
+msgstr "Error al generar la nube de puntos"
 
-#: templates/cloud_generator.html:53 templates/contour_creator.html:157
-#: templates/neighbors.html:355 templates/viewer.html:132
-msgid "Upload Successful!"
-msgstr "¡Carga Exitosa!"
-
-#: templates/cloud_generator.html:54
-msgid "Processing Data"
-msgstr "Procesamiento de datos"
-
-#: templates/cloud_generator.html:55
-msgid "Generating Points"
-msgstr "Generando puntos"
-
-#: templates/cloud_generator.html:56
-msgid "Finalizing"
-msgstr "Finalizando"
-
-#: templates/cloud_generator.html:57
-msgid "Generating Point Cloud"
-msgstr "Generando nube de puntos"
-
-#: templates/cloud_generator.html:58
-msgid "Generation Complete"
-msgstr "Generación completa"
-
-#: templates/cloud_generator.html:59
-msgid "Point cloud generated successfully"
-msgstr "Nube de puntos generada con éxito"
-
-#: templates/cloud_generator.html:60
-msgid "Processing Time"
-msgstr "Tiempo de procesamiento"
-
-#: templates/cloud_generator.html:61
-msgid "Points Generated"
-msgstr "Puntos Generados"
-
-#: templates/cloud_generator.html:62
-msgid "Output Files"
-msgstr "Archivos de salida"
-
-#: templates/cloud_generator.html:63
-msgid "seconds"
-msgstr "segundos"
-
-#: templates/cloud_generator.html:64
-msgid "points"
-msgstr "puntos"
-
-#: templates/cloud_generator.html:65
-msgid "files"
-msgstr "archivos"
-
-#: templates/cloud_generator.html:66
-msgid "Generating Cloud"
-msgstr "Generando Nube"
-
-#: templates/cloud_generator.html:67
-msgid "Complete!"
-msgstr "¡Completado!"
-
-#: templates/cloud_generator.html:68
-msgid "Download"
-msgstr "Descargar"
-
-#: templates/cloud_generator.html:69
+#: templates/tools/cloud_generator.html:495
 msgid "Chart downloaded successfully"
 msgstr "Gráfico descargado exitosamente"
 
-#: templates/cloud_generator.html:70
+#: templates/tools/cloud_generator.html:496
 msgid "Error downloading chart"
 msgstr "Error al descargar el gráfico"
 
-#: templates/cloud_generator.html:95
-msgid "CloudGenerator Module"
-msgstr "Módulo CloudGenerator"
+#: templates/tools/cloud_generator.html:497
+msgid "CSV Data"
+msgstr "Datos CSV"
 
-#: templates/cloud_generator.html:101 templates/home.html:47
-msgid "Generate point clouds."
-msgstr "Genera nubes de puntos."
+#: templates/tools/cloud_generator.html:498
+msgid "PNG Image"
+msgstr "Imagen PNG"
 
-#: templates/cloud_generator.html:103
-msgid "With absolute control."
-msgstr "Con control absoluto."
+#: templates/tools/cloud_generator.html:499
+msgid "SVG Vector"
+msgstr "Vector SVG"
 
-#: templates/cloud_generator.html:108
-msgid ""
-"Generate unstructured point clouds from CSV files with contour coordinates for mGFD applications.\n"
-"            Transform your geometric data into computational point clouds ready for scientific simulations."
-msgstr ""
-"Genera nubes de puntos no estructuradas a partir de archivos CSV con coordenadas de contorno para aplicaciones mGFD.\n"
-"Transforma tus datos geométricos en nubes de puntos computacionales listas para simulaciones científicas."
+#: templates/tools/cloud_generator.html:500
+msgid "Copied to clipboard"
+msgstr "Copiado al portapapeles"
 
-#: templates/cloud_generator.html:117
-msgid "Adjustable Density"
-msgstr "Densidad Ajustable"
+#: templates/tools/cloud_generator.html:501
+msgid "Loading contour dataset..."
+msgstr "Cargando conjunto de contornos..."
 
-#: templates/cloud_generator.html:121
-msgid "Distribution Modes"
-msgstr "Modos de Distribución"
+#: templates/tools/cloud_generator.html:502
+#: templates/tools/contour_creator.html:394
+msgid "Region"
+msgstr "Región"
 
-#: templates/cloud_generator.html:125
-msgid "Instant Preview"
-msgstr "Vista Previa Instantánea"
-
-#: templates/cloud_generator.html:144
-msgid "Upload Data"
-msgstr "Subir Datos"
-
-#: templates/cloud_generator.html:145
-msgid ""
-"Select a CSV file to generate your point cloud, or use our reference\n"
-"                    example."
-msgstr ""
-"Selecciona un archivo CSV para generar tu nube de puntos, o usa nuestro "
-"ejemplo de referencia."
-
-#: templates/cloud_generator.html:162
-msgid ""
-"Drop your CSV\n"
-"                                file here"
-msgstr "Suelta tu archivo CSV aquí"
-
-#: templates/cloud_generator.html:169 templates/neighbors.html:103
-#: templates/viewer.html:105
-msgid "CSV"
-msgstr "CSV"
-
-#: templates/cloud_generator.html:172 templates/contour_creator.html:131
-#: templates/neighbors.html:104 templates/viewer.html:106
-msgid "Max 10MB"
-msgstr "Máx 10MB"
-
-#: templates/cloud_generator.html:193
-msgid "Analyzing data..."
-msgstr "Analizando datos..."
-
-#: templates/cloud_generator.html:203
-msgid "Analysis Complete!"
-msgstr "¡Análisis Completado!"
-
-#: templates/cloud_generator.html:204 templates/viewer.html:133
-msgid "Data loaded successfully"
-msgstr "Datos cargados exitosamente"
-
-#: templates/cloud_generator.html:214 templates/contour_creator.html:167
-#: templates/neighbors.html:139 templates/neighbors.html:358
-#: templates/viewer.html:141 templates/viewer.html:364
-msgid "Please try again"
-msgstr "Por favor inténtalo de nuevo"
-
-#: templates/cloud_generator.html:218 templates/contour_creator.html:171
-#: templates/neighbors.html:140 templates/viewer.html:142
-msgid "Try Again"
-msgstr "Intentar otra vez"
-
-#: templates/cloud_generator.html:236 templates/viewer.html:152
-msgid "Required Format"
-msgstr "Formato Requerido"
-
-#: templates/cloud_generator.html:237
-msgid "Structure your CSV data"
-msgstr "Estructura tus datos CSV"
-
-#: templates/cloud_generator.html:243
-msgid "x"
-msgstr "x"
-
-#: templates/cloud_generator.html:244 templates/cloud_generator.html:248
-msgid "float"
-msgstr "decimal"
-
-#: templates/cloud_generator.html:247
-msgid "y"
-msgstr "y"
-
-#: templates/cloud_generator.html:251
-msgid "region"
-msgstr "región"
-
-#: templates/cloud_generator.html:252
-msgid "int"
-msgstr "entero"
-
-#: templates/cloud_generator.html:260
-msgid "example.csv"
-msgstr "example.csv"
-
-#: templates/cloud_generator.html:264
-msgid "Copy to clipboard"
-msgstr "Copiar al portapapeles"
-
-#: templates/cloud_generator.html:274
-msgid "x,y,region"
-msgstr "x,y,region"
-
-#: templates/cloud_generator.html:287
-msgid ""
-"Use files generated by ContourCreator for\n"
-"                                    seamless integration."
-msgstr ""
-"Usa archivos generados por ContourCreator para una integración perfecta."
-
-#: templates/cloud_generator.html:292
-msgid "Download Reference Example"
-msgstr "Descargar Ejemplo de Referencia"
-
-#: templates/cloud_generator.html:316
-msgid "Cloud Generator Workspace"
-msgstr "Espacio de Trabajo CloudGenerator"
-
-#: templates/cloud_generator.html:324
-msgid "Start Over"
-msgstr "Empezar de nuevo"
-
-#: templates/cloud_generator.html:336
-msgid "Data Analysis"
-msgstr "Análisis de Datos"
-
-#: templates/cloud_generator.html:345
-msgid "Total Points"
-msgstr "Puntos Totales"
-
-#: templates/cloud_generator.html:357 templates/contour_creator.html:292
-msgid "Detected Regions"
-msgstr "Regiones detectadas"
-
-#: templates/cloud_generator.html:388
-msgid "Configuration"
-msgstr "Configuración"
-
-#: templates/cloud_generator.html:396
-msgid "Generation Method"
-msgstr "Método de generación"
-
-#: templates/cloud_generator.html:406
-msgid "Regular"
-msgstr "Regular"
-
-#: templates/cloud_generator.html:407
-msgid "Regular Distribution"
-msgstr "Distribución regular"
-
-#: templates/cloud_generator.html:418
-msgid "Natural"
-msgstr "Natural"
-
-#: templates/cloud_generator.html:419
-msgid "Natural Distribution"
-msgstr "Distribución Natural"
-
-#: templates/cloud_generator.html:430
-msgid "Node Density"
-msgstr "Densidad de nodos"
-
-#: templates/cloud_generator.html:435
-msgid "0.1x (Lowest Density)"
-msgstr "0,1x (densidad más baja)"
-
-#: templates/cloud_generator.html:436
-msgid "0.25x (Lower Density)"
-msgstr "0,25x (menor densidad)"
-
-#: templates/cloud_generator.html:437
-msgid "0.5x (Lower Density)"
-msgstr "0,5x (menor densidad)"
-
-#: templates/cloud_generator.html:438
-msgid "1.0x (Normal Density)"
-msgstr "1,0x (densidad normal)"
-
-#: templates/cloud_generator.html:440
-msgid "1.5x (Higher Density)"
-msgstr "1,5x (mayor densidad)"
-
-#: templates/cloud_generator.html:441
-msgid "2.0x (Higher Density)"
-msgstr "2,0x (mayor densidad)"
-
-#: templates/cloud_generator.html:442
-msgid "3.0x (Extreme Density)"
-msgstr "3,0x (densidad extrema)"
-
-#: templates/cloud_generator.html:451
-msgid "Interior Point Clouds"
-msgstr "Nubes de puntos interiores"
-
-#: templates/cloud_generator.html:464
-msgid ""
-"Generate point clouds inside internal regions (holes). Recommended for complex\n"
-"                                    geometries."
-msgstr ""
-"Genera nubes de puntos dentro de regiones internas (agujeros). Recomendado "
-"para geometrías complejas."
-
-#: templates/cloud_generator.html:477
-msgid "Generate Point Cloud"
-msgstr "Generar nube de puntos"
-
-#: templates/cloud_generator.html:485
-msgid "Generation Complete!"
-msgstr "¡Generación Completa!"
-
-#: templates/cloud_generator.html:493
-msgid "Continue to Neighbors"
-msgstr "Continuar a Neighbors"
-
-#: templates/contour_creator.html:50
+#: templates/tools/contour_creator.html:52
 msgid "ContourCreator Module"
 msgstr "Módulo ContourCreator"
 
-#: templates/contour_creator.html:56
+#: templates/tools/contour_creator.html:58
 msgid "Extract contours."
 msgstr "Extrae contornos."
 
-#: templates/contour_creator.html:57
-msgid ""
-"With\n"
-"                absolute precision."
-msgstr ""
-"Con\n"
-"                absoluta precisión."
+#: templates/tools/contour_creator.html:59
+msgid "With absolute precision."
+msgstr "Con precisión absoluta."
 
-#: templates/contour_creator.html:62
+#: templates/tools/contour_creator.html:63
 msgid ""
-"Transform images into precise geometric boundaries using advanced automatic segmentation algorithms.\n"
-"            Built exclusively for computational modeling and meshless workflows."
+"Transform images into precise geometric boundaries using advanced "
+"automatic segmentation algorithms. Built exclusively for computational "
+"modeling and meshless workflows."
 msgstr ""
-"Transforma imágenes en fronteras geométricas precisas utilizando algoritmos avanzados de segmentación automática.\n"
-"            Construido exclusivamente para modelado computacional y flujos de trabajo sin malla."
+"Transforma imágenes en fronteras geométricas precisas utilizando "
+"algoritmos automáticos de segmentación. Diseñado para modelado "
+"computacional y flujos de trabajo sin malla."
 
-#: templates/contour_creator.html:70
+#: templates/tools/contour_creator.html:70
 msgid "Auto-Segmentation"
 msgstr "Auto-Segmentación"
 
-#: templates/contour_creator.html:74
+#: templates/tools/contour_creator.html:74
 msgid "Node Generation"
 msgstr "Generación de Nodos"
 
-#: templates/contour_creator.html:78
+#: templates/tools/contour_creator.html:78
 msgid "Export Ready"
 msgstr "Listo para Exportar"
 
-#: templates/contour_creator.html:104
+#: templates/tools/contour_creator.html:104
 msgid "Upload Image"
 msgstr "Subir imagen"
 
-#: templates/contour_creator.html:105
+#: templates/tools/contour_creator.html:105
 msgid "Drag and drop your image or click to browse"
 msgstr "Arrastra y suelta tu imagen o haz clic para explorar"
 
-#: templates/contour_creator.html:118 templates/contour_creator.html:366
+#: templates/tools/contour_creator.html:118
+#: templates/tools/contour_creator.html:400
 msgid "Drop your image here"
 msgstr "Deja tu imagen aquí"
 
-#: templates/contour_creator.html:125
-msgid "JPG"
-msgstr "JPG"
-
-#: templates/contour_creator.html:128
-msgid "PNG"
-msgstr "PNG"
-
-#: templates/contour_creator.html:149
+#: templates/tools/contour_creator.html:147
 msgid "Uploading image..."
 msgstr "Subiendo imagen..."
 
-#: templates/contour_creator.html:158 templates/contour_creator.html:370
+#: templates/tools/contour_creator.html:155 templates/tools/neighbors.html:303
+#: templates/tools/viewer.html:124
+msgid "Upload Successful!"
+msgstr "¡Carga Exitosa!"
+
+#: templates/tools/contour_creator.html:156
+#: templates/tools/contour_creator.html:404
 msgid "Image uploaded successfully"
 msgstr "Imagen cargada exitosamente"
 
-#: templates/contour_creator.html:183
+#: templates/tools/contour_creator.html:181
 msgid "Clear Image"
 msgstr "Limpiar Imagen"
 
-#: templates/contour_creator.html:205
+#: templates/tools/contour_creator.html:202
 msgid "Add Region"
 msgstr "Agregar región"
 
-#: templates/contour_creator.html:210 templates/contour_creator.html:331
+#: templates/tools/contour_creator.html:207
+#: templates/tools/contour_creator.html:363
 msgid "Refine Selection"
 msgstr "Refinar Selección"
 
-#: templates/contour_creator.html:215
+#: templates/tools/contour_creator.html:212
 msgid "Clear All"
 msgstr "Limpiar Todo"
 
-#: templates/contour_creator.html:222
+#: templates/tools/contour_creator.html:217
+msgid "Tolerance"
+msgstr "Tolerancia"
+
+#: templates/tools/contour_creator.html:228
+msgid "Save Project"
+msgstr "Guardar proyecto"
+
+#: templates/tools/contour_creator.html:232
+msgid "Load Project"
+msgstr "Cargar proyecto"
+
+#: templates/tools/contour_creator.html:236
+msgid "Upload New Image"
+msgstr "Subir nueva imagen"
+
+#: templates/tools/contour_creator.html:243
 msgid "Zoom Out"
 msgstr "Alejar"
 
-#: templates/contour_creator.html:228
+#: templates/tools/contour_creator.html:249
 msgid "Zoom In"
 msgstr "Acercar"
 
-#: templates/contour_creator.html:233
+#: templates/tools/contour_creator.html:254
 msgid "Reset Zoom"
 msgstr "Restablecer Zoom"
 
-#: templates/contour_creator.html:243
-msgid ""
-"Click to add areas (+) or hold Shift to\n"
-"                        remove (-)"
-msgstr ""
-"Haz clic para añadir áreas (+) o mantén presionado Shift para\n"
-"                        eliminar (-)"
+#: templates/tools/contour_creator.html:265
+msgid "Click to add areas (+) or hold Shift to remove (-)"
+msgstr "Haz clic para añadir áreas (+) o mantén presionado Shift para eliminar (-)"
 
-#: templates/contour_creator.html:252
-msgid "10"
-msgstr "10"
-
-#: templates/contour_creator.html:258
+#: templates/tools/contour_creator.html:279
 msgid "Undo"
 msgstr "Deshacer"
 
-#: templates/contour_creator.html:263
+#: templates/tools/contour_creator.html:284
 msgid "Clear"
 msgstr "Limpiar"
 
-#: templates/contour_creator.html:269
+#: templates/tools/contour_creator.html:290
 msgid "Apply"
 msgstr "Aplicar"
 
-#: templates/contour_creator.html:274
+#: templates/tools/contour_creator.html:295
 msgid "Exit"
 msgstr "Salir"
 
-#: templates/contour_creator.html:294
+#: templates/tools/contour_creator.html:315
 msgid "Review and manage your contours"
 msgstr "Revisa y gestiona tus contornos"
 
-#: templates/contour_creator.html:307
-msgid ""
-"Normalize\n"
-"                            Results"
-msgstr ""
-"Normalizar\n"
-"                            Resultados"
+#: templates/tools/contour_creator.html:326
+msgid "Normalize Results"
+msgstr "Normalizar resultados"
 
-#: templates/contour_creator.html:314
+#: templates/tools/contour_creator.html:330
+msgid "Format"
+msgstr "Formato"
+
+#: templates/tools/contour_creator.html:343
 msgid "Export All"
 msgstr "Exportar todo"
 
-#: templates/contour_creator.html:332
+#: templates/tools/contour_creator.html:349
+msgid "Send to CloudGenerator"
+msgstr "Enviar a CloudGenerator"
+
+#: templates/tools/contour_creator.html:364
 msgid "Exit Refinement"
 msgstr "Salir del Refinamiento"
 
-#: templates/contour_creator.html:333
+#: templates/tools/contour_creator.html:365
 msgid ""
-"Click to add areas (+) or hold Shift to remove (-). Use Ctrl+Wheel for zoom "
-"and Ctrl+Drag to move the image."
+"Click to add areas (+) or hold Shift to remove (-). Use Ctrl+Wheel for "
+"zoom and Ctrl+Drag to move the image."
 msgstr ""
-"Haz clic para añadir áreas (+) o mantén pulsado Shift para eliminar (-). Usa"
-" Ctrl+Rueda para acercar/alejar y Ctrl+Arrastrar para mover la imagen."
+"Haz clic para añadir áreas (+) o mantén pulsado Shift para eliminar (-). "
+"Usa Ctrl+Rueda para acercar/alejar y Ctrl+Arrastrar para mover la imagen."
 
-#: templates/contour_creator.html:334
+#: templates/tools/contour_creator.html:366
 msgid ""
 "Refinement mode activated. Click and drag to add/remove areas. Use "
 "Ctrl+Wheel for zoom and Ctrl+Drag to move the image."
@@ -1109,939 +1741,819 @@ msgstr ""
 "áreas. Usa Ctrl+Rueda para acercar/alejar y Ctrl+Arrastrar para mover la "
 "imagen."
 
-#: templates/contour_creator.html:335
+#: templates/tools/contour_creator.html:367
 msgid "Refinement mode deactivated."
 msgstr "Modo de refinamiento desactivado."
 
-#: templates/contour_creator.html:336
+#: templates/tools/contour_creator.html:368
 msgid "Detecting regions..."
 msgstr "Detectando regiones..."
 
-#: templates/contour_creator.html:337
+#: templates/tools/contour_creator.html:369
 msgid "Region detected! Click \"Add Region\" to confirm."
 msgstr "¡Región detectada! Haz clic en \"Agregar Región\" para confirmar."
 
-#: templates/contour_creator.html:338
+#: templates/tools/contour_creator.html:370
 msgid "Error detecting region:"
 msgstr "Error al detectar la región:"
 
-#: templates/contour_creator.html:339
+#: templates/tools/contour_creator.html:371
 #, python-brace-format
 msgid ""
-"Region \"{name}\" added successfully! Exited refinement mode to detect new "
-"regions."
+"Region \"{name}\" added successfully! Exited refinement mode to detect "
+"new regions."
 msgstr ""
-"¡Región \"{name}\" agregada exitosamente! Se salió del modo de refinamiento "
-"para detectar nuevas regiones."
+"¡Región \"{name}\" agregada exitosamente! Se salió del modo de "
+"refinamiento para detectar nuevas regiones."
 
-#: templates/contour_creator.html:340
+#: templates/tools/contour_creator.html:372
 #, python-brace-format
 msgid "Region \"{name}\" added successfully!"
 msgstr "¡Región \"{name}\" agregada exitosamente!"
 
-#: templates/contour_creator.html:341
+#: templates/tools/contour_creator.html:373
 #, python-brace-format
 msgid "Region \"{name}\" deleted."
 msgstr "Región \"{name}\" eliminada."
 
-#: templates/contour_creator.html:342
+#: templates/tools/contour_creator.html:374
 msgid "All regions have been cleared."
 msgstr "Todas las regiones han sido eliminadas."
 
-#: templates/contour_creator.html:343
+#: templates/tools/contour_creator.html:375
 msgid "Invalid region index"
 msgstr "Índice de región no válido"
 
-#: templates/contour_creator.html:344
-msgid "No contour points to export"
-msgstr "No hay puntos de frontera para exportar"
-
-#: templates/contour_creator.html:345
+#: templates/tools/contour_creator.html:377
 msgid "Exporting region..."
 msgstr "Exportando región..."
 
-#: templates/contour_creator.html:346
+#: templates/tools/contour_creator.html:378
 #, python-brace-format
 msgid "Region \"{name}\" exported successfully!"
 msgstr "¡Región \"{name}\" exportada exitosamente!"
 
-#: templates/contour_creator.html:347
+#: templates/tools/contour_creator.html:379
 msgid "Error exporting region:"
 msgstr "Error al exportar la región:"
 
-#: templates/contour_creator.html:348
-msgid "No regions to save"
-msgstr "No hay regiones para guardar"
-
-#: templates/contour_creator.html:349
+#: templates/tools/contour_creator.html:381
 msgid "Saving all regions..."
 msgstr "Guardando todas las regiones..."
 
-#: templates/contour_creator.html:350
+#: templates/tools/contour_creator.html:382
 #, python-brace-format
 msgid "All regions saved successfully! ({count} regions)"
 msgstr "¡Todas las regiones guardadas exitosamente! ({count} regiones)"
 
-#: templates/contour_creator.html:351
+#: templates/tools/contour_creator.html:383
 msgid "Error saving regions:"
 msgstr "Error al guardar las regiones:"
 
-#: templates/contour_creator.html:352
+#: templates/tools/contour_creator.html:384
 msgid "Last stroke undone."
 msgstr "Último trazo deshecho."
 
-#: templates/contour_creator.html:353
+#: templates/tools/contour_creator.html:385
 msgid "All refinements cleared."
 msgstr "Todos los refinamientos limpiados."
 
-#: templates/contour_creator.html:354
+#: templates/tools/contour_creator.html:386
 msgid "No refinements to apply."
 msgstr "No hay refinamientos para aplicar."
 
-#: templates/contour_creator.html:355 templates/contour_creator.html:377
+#: templates/tools/contour_creator.html:387
 msgid "Node Retention"
 msgstr "Retención de Nodos"
 
-#: templates/contour_creator.html:356 templates/contour_creator.html:378
+#: templates/tools/contour_creator.html:388
 msgid "nodes"
 msgstr "nodos"
 
-#: templates/contour_creator.html:357
+#: templates/tools/contour_creator.html:389
 msgid "Refinement applied successfully."
 msgstr "Refinamiento aplicado exitosamente."
 
-#: templates/contour_creator.html:358
+#: templates/tools/contour_creator.html:390
 msgid "Error applying refinement."
 msgstr "Error al aplicar el refinamiento."
 
-#: templates/contour_creator.html:359
+#: templates/tools/contour_creator.html:391
+msgid "Applying brush refinement..."
+msgstr "Aplicando refinamiento con pincel..."
+
+#: templates/tools/contour_creator.html:392
 msgid "No regions detected"
 msgstr "No se detectaron regiones"
 
-#: templates/contour_creator.html:360
+#: templates/tools/contour_creator.html:393
 msgid "Click on the image to detect and add contour regions"
 msgstr "Haz clic en la imagen para detectar y agregar regiones de frontera"
 
-#: templates/contour_creator.html:361
-msgid "Region"
-msgstr "Región"
-
-#: templates/contour_creator.html:362
+#: templates/tools/contour_creator.html:395
 #, python-brace-format
 msgid ""
 "Temporary region detected with {count} points. Click \"Add Region\" to "
 "confirm."
 msgstr ""
-"Región temporal detectada con {count} puntos. Haz clic en \"Agregar Región\""
-" para confirmar."
+"Región temporal detectada con {count} puntos. Haz clic en \"Agregar "
+"Región\" para confirmar."
 
-#: templates/contour_creator.html:363
+#: templates/tools/contour_creator.html:396
 msgid "Area added."
 msgstr "Área agregada."
 
-#: templates/contour_creator.html:369
-msgid "Please select a file"
-msgstr "Por favor, selecciona un archivo"
-
-#: templates/contour_creator.html:371
-msgid "Error uploading file:"
-msgstr "Error al subir el archivo:"
-
-#: templates/contour_creator.html:375
+#: templates/tools/contour_creator.html:397
 msgid "Area removed."
 msgstr "Área eliminada."
 
-#: templates/contour_creator.html:376
-msgid " Applying..."
-msgstr " Aplicando..."
+#: templates/tools/contour_creator.html:403
+msgid "Please select a file"
+msgstr "Por favor, selecciona un archivo"
 
-#: templates/examples.html:40
-msgid "mGFD in Action"
-msgstr "mGFD en Acción"
+#: templates/tools/contour_creator.html:406
+msgid "Unsupported file format"
+msgstr "Formato de archivo no compatible"
 
-#: templates/examples.html:45
-msgid "Real-world"
-msgstr "Casos de estudio"
+#: templates/tools/contour_creator.html:410
+msgid "Warning"
+msgstr "Advertencia"
 
-#: templates/examples.html:46
-msgid ""
-"case\n"
-"                studies."
-msgstr ""
-"casos\n"
-"                de estudio."
+#: templates/tools/contour_creator.html:412
+msgid "Applying..."
+msgstr "Aplicando..."
 
-#: templates/examples.html:51
-msgid ""
-"Explore our collection of generated point clouds from diverse geographical regions. Hover over the\n"
-"            examples to reveal the generated structures and download datasets to validate your research."
-msgstr ""
-"Explora nuestra colección de nubes de puntos generadas a partir de diversas "
-"regiones geográficas. Pasa el cursor sobre los ejemplos para revelar las "
-"estructuras generadas y descarga conjuntos de datos para validar tu "
-"investigación."
+#: templates/tools/contour_creator.html:413
+msgid "Area"
+msgstr "Área"
 
-#: templates/examples.html:66
-msgid "Explore the Gallery."
-msgstr "Explora la Galería."
+#: templates/tools/contour_creator.html:414
+msgid "Perimeter"
+msgstr "Perímetro"
 
-#: templates/examples.html:67
-msgid "Real-world comparisons."
-msgstr "Comparaciones del mundo real."
+#: templates/tools/contour_creator.html:415
+msgid "Centroid"
+msgstr "Centroide"
 
-#: templates/examples.html:69
-msgid ""
-"Review real-world test cases comparing satellite imagery against\n"
-"                unstructured point clouds and computational contours."
-msgstr ""
-"Revisa casos de prueba del mundo real comparando imágenes satelitales contra"
-" nubes de puntos no estructuradas y contornos computacionales."
+#: templates/tools/contour_creator.html:416
+msgid "Hide region"
+msgstr "Ocultar región"
 
-#: templates/examples.html:79
-msgid "Original"
-msgstr "Original"
+#: templates/tools/contour_creator.html:417
+msgid "Show region"
+msgstr "Mostrar región"
 
-#: templates/examples.html:81
-msgid "Point Cloud"
-msgstr "Nube de Puntos"
+#: templates/tools/contour_creator.html:418
+msgid "Export region"
+msgstr "Exportar región"
 
-#: templates/examples.html:94
-msgid "Contours"
-msgstr "Contornos"
+#: templates/tools/contour_creator.html:419
+msgid "Delete region"
+msgstr "Eliminar región"
 
-#: templates/examples.html:99
-msgid "Cloud"
-msgstr "Nube"
+#: templates/tools/contour_creator.html:420
+msgid "Project exported successfully."
+msgstr "Proyecto exportado con éxito."
 
-#: templates/home.html:41
-msgid "mGFD CloudGenerator 2.3 is now available"
-msgstr "mGFD CloudGenerator 2.3 ya está disponible"
+#: templates/tools/contour_creator.html:421
+#, python-brace-format
+msgid "Project loaded ({count} regions)."
+msgstr "Proyecto cargado ({count} regiones)."
 
-#: templates/home.html:50
-msgid "Mathematically perfect."
-msgstr "Matemáticamente perfectas."
+#: templates/tools/contour_creator.html:422
+msgid "Invalid project file format."
+msgstr "Formato de archivo de proyecto inválido."
 
-#: templates/home.html:55
-msgid ""
-"Professional tools for generating unstructured point clouds and creating geometric contours from\n"
-"            images. Built exclusively for scientific computing and meshless research."
-msgstr ""
-"Herramientas profesionales para generar nubes de puntos no estructuradas y "
-"crear contornos geométricos a partir de imágenes. Construidas exclusivamente"
-" para computación científica e investigación sin malla."
+#: templates/tools/contour_creator.html:423
+msgid "Preparing contour for CloudGenerator..."
+msgstr "Preparando contorno para CloudGenerator..."
 
-#: templates/home.html:64
-msgid "Start with ContourCreator"
-msgstr "Comienza con ContourCreator"
-
-#: templates/home.html:68
-msgid "Explore Features"
-msgstr "Explorar Características"
-
-#: templates/home.html:83
-msgid ""
-"Everything\n"
-"                you need."
-msgstr ""
-"Todo lo que\n"
-"                necesitas."
-
-#: templates/home.html:85
-msgid "Nothing you don't."
-msgstr "Nada que no necesites."
-
-#: templates/home.html:87
-msgid ""
-"A complete suite of precision tools engineered to\n"
-"                streamline your\n"
-"                mGFD computational workflows."
-msgstr ""
-"Una suite completa de herramientas de precisión diseñadas para optimizar tus"
-" flujos de trabajo computacionales mGFD."
-
-#: templates/home.html:106
-msgid ""
-"Extract perfect geometric\n"
-"                        boundaries from any\n"
-"                        image using advanced flood-fill and OpenCV edge detection algorithms."
-msgstr ""
-"Extrae fronteras geométricas perfectas de cualquier imagen utilizando "
-"algoritmos avanzados de relleno por inundación y detección de bordes de "
-"OpenCV."
-
-#: templates/home.html:113
-msgid "Try ContourCreator"
-msgstr "Pruebe ContourCreator"
-
-#: templates/home.html:136
-msgid ""
-"Generate uniform point clouds with\n"
-"                        adaptive\n"
-"                        density."
-msgstr "Genera nubes de puntos uniformes con densidad adaptativa."
-
-#: templates/home.html:143
-msgid "Generate"
-msgstr "Generar"
-
-#: templates/home.html:163
-msgid ""
-"Interactive SVG rendering and node\n"
-"                        inspection."
-msgstr "Renderizado interactivo en SVG e inspección de nodos."
-
-#: templates/home.html:170
-msgid "Inspect"
-msgstr "Inspeccionar"
-
-#: templates/home.html:188
-msgid ""
-"Compute K-nearest\n"
-"                            neighbor\n"
-"                            relationships. Crucial for establishing star formations in mGFD solvers."
-msgstr ""
-"Calcula relaciones de vecinos más cercanos (K-NN). Crucial para establecer "
-"formaciones estrella en solucionadores mGFD."
-
-#: templates/home.html:195
-msgid "Calculate Neighbors"
-msgstr "Calcular Vecinos"
-
-#: templates/home.html:230
-msgid ""
-"Research\n"
-"                    Driven."
-msgstr ""
-"Impulsado por la\n"
-"                    Investigación."
-
-#: templates/home.html:234
-msgid ""
-"CloudGenerator wasn't just built to look good. It was engineered from the ground up by\n"
-"                    researchers at UMSNH to solve real mathematical challenges in Meshless Generalized Finite Difference\n"
-"                    methods."
-msgstr ""
-"CloudGenerator no solo se construyó para verse bien. Fue diseñado desde cero por\n"
-"                    investigadores de la UMSNH para resolver desafíos matemáticos reales en los métodos de\n"
-"                    Diferencias Finitas Generalizadas Sin Malla (mGFD)."
-
-#: templates/home.html:240
-msgid "Mathematically rigorous boundaries"
-msgstr "Fronteras matemáticamente rigurosas"
-
-#: templates/home.html:243
-msgid "Adaptive node generation"
-msgstr "Generación adaptativa de nodos"
-
-#: templates/home.html:246
-msgid "Publication-ready SVG exports"
-msgstr "Exportaciones SVG listas para publicación"
-
-#: templates/home.html:251
-msgid "Read about our methodology"
-msgstr "Lee acerca de nuestra metodología"
-
-#: templates/home.html:281
-msgid "Ready to generate?"
-msgstr "¿Listo para generar?"
-
-#: templates/home.html:282
-msgid ""
-"Start creating mathematically perfect\n"
-"                    contours today."
-msgstr "Comienza a crear contornos matemáticamente perfectos hoy."
-
-#: templates/home.html:287
-msgid "Get Started"
-msgstr "Iniciar"
-
-#: templates/neighbors.html:49
+#: templates/tools/neighbors.html:44
 msgid "NeighborsCalculator Module"
 msgstr "Módulo NeighborsCalculator"
 
-#: templates/neighbors.html:54
+#: templates/tools/neighbors.html:49
 msgid "Connect nodes."
 msgstr "Conecta nodos."
 
-#: templates/neighbors.html:55
+#: templates/tools/neighbors.html:50
 msgid "Define topologies."
 msgstr "Define topologías."
 
-#: templates/neighbors.html:59
+#: templates/tools/neighbors.html:54
 msgid ""
 "Calculate neighbors for your point clouds with strict region isolation. "
 "Upload CSV files to generate neighbor lists and visualize the results."
 msgstr ""
 "Calcula vecinos para tus nubes de puntos con aislamiento estricto de "
-"regiones. Sube archivos CSV para generar listas de vecinos y visualizar los "
-"resultados."
+"regiones. Sube archivos CSV para generar listas de vecinos y visualizar "
+"los resultados."
 
-#: templates/neighbors.html:65
+#: templates/tools/neighbors.html:60
 msgid "Topology Map"
 msgstr "Mapa de Topología"
 
-#: templates/neighbors.html:68
+#: templates/tools/neighbors.html:63
 msgid "Distances Computation"
 msgstr "Cálculo de Distancias"
 
-#: templates/neighbors.html:71 templates/viewer.html:73
+#: templates/tools/neighbors.html:66 templates/tools/viewer.html:66
 msgid "Data Export"
 msgstr "Exportación de Datos"
 
-#: templates/neighbors.html:87
+#: templates/tools/neighbors.html:82
 msgid "Neighborhood Settings"
 msgstr "Configuración del vecindario"
 
-#: templates/neighbors.html:88
+#: templates/tools/neighbors.html:83
 msgid "Configure connections and upload your dataset"
 msgstr "Configura las conexiones y sube tu conjunto de datos"
 
-#: templates/neighbors.html:123 templates/neighbors.html:352
+#: templates/tools/neighbors.html:116 templates/tools/neighbors.html:301
 msgid "Calculating Neighbors..."
 msgstr "Calculando vecinos..."
 
-#: templates/neighbors.html:130 templates/neighbors.html:356
+#: templates/tools/neighbors.html:124 templates/tools/neighbors.html:304
 msgid "Calculation Complete!"
 msgstr "¡Cálculo Completo!"
 
-#: templates/neighbors.html:131 templates/neighbors.html:357
+#: templates/tools/neighbors.html:125 templates/tools/neighbors.html:305
 msgid "Results generated successfully"
 msgstr "Resultados generados exitosamente"
 
-#: templates/neighbors.html:138 templates/neighbors.html:354
+#: templates/tools/neighbors.html:133 templates/tools/neighbors.html:302
 msgid "Calculation Failed"
 msgstr "Cargar archivo de datos"
 
-#: templates/neighbors.html:152
+#: templates/tools/neighbors.html:147
 msgid "Nearest Neighbors"
 msgstr "Vecinos Más Cercanos"
 
-#: templates/neighbors.html:153
+#: templates/tools/neighbors.html:148
 msgid "Connections per node"
 msgstr "Conexiones por nodo"
 
-#: templates/neighbors.html:163
+#: templates/tools/neighbors.html:158
 msgid "Mathematical Foundations"
 msgstr "Fundamentos matemáticos"
 
-#: templates/neighbors.html:164
+#: templates/tools/neighbors.html:159
 msgid ""
-"The meshless Generalized Finite Difference (mGFD) method relies on a Taylor "
-"polynomial expansion to approximate derivatives over a cloud of points. To "
-"ensure that the resulting system of equations is algebraically determined, "
-"it is crucial to select a sufficient number of nearest neighbors based on "
-"the chosen polynomial degree."
+"The meshless Generalized Finite Difference (mGFD) method relies on a "
+"Taylor polynomial expansion to approximate derivatives over a cloud of "
+"points. To keep the resulting linear system algebraically determined, you"
+" must select enough nearest neighbors for the chosen polynomial degree."
 msgstr ""
-"El método de Diferencias Finitas Generalizadas sin malla (mGFD) se basa en "
-"una expansión polinómica de Taylor para aproximar derivadas sobre una nube "
-"de puntos. Para asegurar que el sistema de ecuaciones resultante sea "
-"algebraicamente determinado, es crucial seleccionar un número suficiente de "
-"vecinos más cercanos basándose en el grado del polinomio elegido."
+"El método de Diferencias Finitas Generalizadas sin Malla (mGFD) se apoya "
+"en una expansión polinómica de Taylor para aproximar derivadas sobre una "
+"nube de puntos. Para que el sistema lineal resultante quede algebraicamente"
+" determinado, debes elegir suficientes vecinos cercanos según el grado del"
+" polinomio."
 
-#: templates/neighbors.html:168
+#: templates/tools/neighbors.html:163
 msgid "Minimum recommended:"
 msgstr "Mínimo recomendado:"
 
-#: templates/neighbors.html:173
+#: templates/tools/neighbors.html:168
 msgid "where m = polynomial degree"
 msgstr "donde m = grado del polinomio"
 
-#: templates/neighbors.html:179
+#: templates/tools/neighbors.html:174
 msgid "At least n = 6 neighbors"
 msgstr "Al menos n = 6 vecinos"
 
-#: templates/neighbors.html:183
+#: templates/tools/neighbors.html:178
 msgid "At least n = 10 neighbors"
 msgstr "Al menos n = 10 vecinos"
 
-#: templates/neighbors.html:206
+#: templates/tools/neighbors.html:201
 msgid "Neighbors Visualization"
 msgstr "Visualización de Vecinos"
 
-#: templates/neighbors.html:208 templates/viewer.html:217
+#: templates/tools/neighbors.html:212
+msgid "Recalculate"
+msgstr "Recalcular"
+
+#: templates/tools/neighbors.html:216 templates/tools/viewer.html:223
+msgid "Upload New File"
+msgstr "Subir nuevo archivo"
+
+#: templates/tools/neighbors.html:218 templates/tools/viewer.html:225
 msgid "Reset View"
 msgstr "Restablecer vista"
 
-#: templates/neighbors.html:219
+#: templates/tools/neighbors.html:228 templates/tools/neighbors.html:308
+msgid "Regions"
+msgstr "Regiones"
+
+#: templates/tools/neighbors.html:236
 msgid "Central Node:"
 msgstr "Nodo Central:"
 
-#: templates/neighbors.html:220
+#: templates/tools/neighbors.html:237 templates/tools/neighbors.html:311
 msgid "None"
 msgstr "Ninguno"
 
-#: templates/neighbors.html:223
+#: templates/tools/neighbors.html:240
 msgid "Region:"
 msgstr "Región:"
 
-#: templates/neighbors.html:227
+#: templates/tools/neighbors.html:247
 msgid "Neighbors:"
 msgstr "Vecinos:"
 
-#: templates/neighbors.html:232 templates/viewer.html:241
+#: templates/tools/neighbors.html:252 templates/tools/viewer.html:250
 msgid "Cursor:"
 msgstr "Cursor:"
 
-#: templates/neighbors.html:233 templates/viewer.html:242
-msgid "X: 0.00, Y: 0.00"
-msgstr "X: 0,00, Y: 0,00"
+#: templates/tools/neighbors.html:267 templates/tools/viewer.html:273
+msgid "Colors"
+msgstr "Colores"
 
-#: templates/neighbors.html:244
+#: templates/tools/neighbors.html:274
 msgid "Download Neighbors CSV"
 msgstr "Descargar Vecinos CSV"
 
-#: templates/neighbors.html:349 templates/viewer.html:360
+#: templates/tools/neighbors.html:277
+msgid "Download PNG"
+msgstr "Descargar PNG"
+
+#: templates/tools/neighbors.html:280
+msgid "Download SVG"
+msgstr "Descargar SVG"
+
+#: templates/tools/neighbors.html:298 templates/tools/viewer.html:310
 msgid "Invalid File"
 msgstr "Archivo Inválido"
 
-#: templates/neighbors.html:350 templates/viewer.html:361
+#: templates/tools/neighbors.html:299 templates/tools/viewer.html:311
 msgid "Please select a CSV file."
 msgstr "Por favor, selecciona un archivo CSV."
 
-#: templates/neighbors.html:353
-msgid "Processing regions and computing distances"
-msgstr "Procesamiento de regiones y cálculo de distancias..."
+#: templates/tools/neighbors.html:309
+msgid "Avg Neighbors"
+msgstr "Vecinos promedio"
 
-#: templates/neighbors.html:359 templates/viewer.html:366
-msgid "File must be smaller than"
-msgstr "El archivo debe ser menor a"
+#: templates/tools/neighbors.html:310
+msgid "Max Neighbors"
+msgstr "Máx. vecinos"
 
-#: templates/neighbors.html:360 templates/viewer.html:367
-msgid "Uploading"
-msgstr "Cargando"
+#: templates/tools/neighbors.html:312
+msgid "Please enter a valid number of neighbors (1 to 100)."
+msgstr "Por favor, ingresa un número válido de vecinos (1 a 100)."
 
-#: templates/privacy_notice.html:49
-msgid ""
-"Your privacy and intellectual property are our highest priorities. This "
-"notice explains how mGFD CloudGenerator securely collects, processes, and "
-"protects your personal information and uploaded datasets in compliance with "
-"international standards (such as GDPR) and the Mexican Federal Law on "
-"Protection of Personal Data (LFPDPPP)."
-msgstr ""
-"Tu privacidad y propiedad intelectual son nuestras mayores prioridades. Este"
-" aviso explica cómo mGFD CloudGenerator recopila, procesa y protege de forma"
-" segura tu información personal y los conjuntos de datos subidos en estricto"
-" cumplimiento con estándares internacionales (como el GDPR) y la Ley Federal"
-" de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)"
-" de México."
-
-#: templates/privacy_notice.html:67
-msgid "Data Controller Information"
-msgstr "Información del controlador de datos"
-
-#: templates/privacy_notice.html:68
-msgid "Who is responsible for your personal data"
-msgstr "Quién es el responsable de sus datos personales"
-
-#: templates/privacy_notice.html:75
-msgid "Institution"
-msgstr "Institución"
-
-#: templates/privacy_notice.html:76
-msgid ""
-"Universidad Michoacana de San Nicolás de Hidalgo (UMSNH), Faculty of "
-"Physical-Mathematical Sciences"
-msgstr ""
-"Universidad Michoacana de San Nicolás de Hidalgo (UMSNH), Facultad de "
-"Ciencias Físico-Matemáticas"
-
-#: templates/privacy_notice.html:82
-msgid "Responsible Person"
-msgstr "Persona Responsable"
-
-#: templates/privacy_notice.html:83
-msgid "Dr. Gerardo Tinoco-Guerrero, Principal Researcher and Project Lead"
-msgstr ""
-"Dr. Gerardo Tinoco-Guerrero, Investigador Principal y Líder del Proyecto"
-
-#: templates/privacy_notice.html:89
-msgid "Contact Information"
-msgstr "Información del contacto"
-
-#: templates/privacy_notice.html:91
-msgid "Email:"
-msgstr "Correo electrónico:"
-
-#: templates/privacy_notice.html:92
-msgid "Address: Morelia, Michoacán, México"
-msgstr "Dirección: Morelia, Michoacán, México"
-
-#: templates/privacy_notice.html:101
-msgid "Data We Collect"
-msgstr "Datos que recopilamos"
-
-#: templates/privacy_notice.html:102
-msgid "Information collected when you use our platform"
-msgstr "Información recopilada cuando utiliza nuestra plataforma"
-
-#: templates/privacy_notice.html:109
-msgid "1. Technical Data"
-msgstr "1. Datos técnicos"
-
-#: templates/privacy_notice.html:110
-msgid ""
-"We collect IP address, browser type, device information, and usage patterns "
-"for system optimization and security purposes. This information helps us "
-"maintain the stability and security of our services."
-msgstr ""
-"Recopilamos la dirección IP, el tipo de navegador, información del "
-"dispositivo y patrones de uso para la optimización del sistema y por razones"
-" de seguridad. Esta información nos ayuda a mantener la estabilidad y "
-"seguridad de nuestros servicios."
-
-#: templates/privacy_notice.html:116
-msgid "2. Uploaded Files"
-msgstr "2. Archivos cargados"
-
-#: templates/privacy_notice.html:117
-msgid ""
-"Images, geometries, and data files you upload are strictly used for the "
-"execution of your requested algorithms. These files are processed in "
-"volatile memory or temporarily stored, and are automatically and permanently"
-" deleted immediately after processing is complete. We do not use your "
-"proprietary data to train third-party AI models, nor do we share it with "
-"external entities."
-msgstr ""
-"Las imágenes, geometrías y archivos de datos que subes se utilizan "
-"estrictamente para la ejecución de los algoritmos que solicitas. Estos "
-"archivos se procesan en memoria volátil o se almacenan temporalmente, y son "
-"eliminados automática y permanentemente de inmediato tras completarse el "
-"procesamiento. No utilizamos tus datos privados para entrenar modelos de IA "
-"de terceros, ni los compartimos con entidades externas."
-
-#: templates/privacy_notice.html:123
-msgid "3. Usage Analytics"
-msgstr "3. Análisis de uso"
-
-#: templates/privacy_notice.html:124
-msgid ""
-"We collect anonymous usage statistics to improve our services and understand"
-" user behavior patterns. This data is aggregated and cannot be used to "
-"identify individual users."
-msgstr ""
-"Recopilamos estadísticas de uso anónimas para mejorar nuestros servicios y "
-"entender los patrones de comportamiento de los usuarios. Estos datos están "
-"agregados y no pueden usarse para identificar usuarios individuales."
-
-#: templates/privacy_notice.html:132
-msgid "Data Security & Retention"
-msgstr "Seguridad y retención de datos"
-
-#: templates/privacy_notice.html:133
-msgid "How we protect and manage your information"
-msgstr "Cómo protegemos y gestionamos su información"
-
-#: templates/privacy_notice.html:140
-msgid "Encryption and Security"
-msgstr "Cifrado y seguridad"
-
-#: templates/privacy_notice.html:141
-msgid ""
-"All data transmissions are encrypted using industry-standard SSL/TLS "
-"protocols to ensure secure communication. Our servers are protected by "
-"firewalls and regular security updates."
-msgstr ""
-"Todas las transmisiones de datos están encriptadas usando protocolos "
-"estándar de la industria SSL/TLS para asegurar una comunicación segura. "
-"Nuestros servidores están protegidos por cortafuegos y actualizaciones de "
-"seguridad regulares."
-
-#: templates/privacy_notice.html:147
-msgid "Data Retention"
-msgstr "Retención de datos"
-
-#: templates/privacy_notice.html:148
-msgid ""
-"Uploaded structural and image files are destroyed post-processing. System "
-"technical logs are retained for 90 days exclusively for security audits and "
-"bug fixing. Aggregated, fully anonymized usage statistics may be kept "
-"indefinitely for academic reporting and research justifications."
-msgstr ""
-"Los archivos estructurales y de imágenes subidos son destruidos tras su "
-"procesamiento. Los registros técnicos del sistema se conservan por 90 días "
-"exclusivamente para auditorías de seguridad y corrección de errores. Las "
-"estadísticas de uso agregadas y totalmente anonimizadas pueden conservarse "
-"indefinidamente para informes académicos y justificaciones de investigación."
-
-#: templates/privacy_notice.html:154
-msgid "Access Control"
-msgstr "Control de acceso"
-
-#: templates/privacy_notice.html:155
-msgid ""
-"Access to personal data is restricted to authorized personnel only and is "
-"granted on a need-to-know basis for legitimate business purposes."
-msgstr ""
-"El acceso a datos personales está restringido solo al personal autorizado y "
-"se concede según la necesidad para propósitos comerciales legítimos."
-
-#: templates/privacy_notice.html:168
-msgid "How We Use Your Data"
-msgstr "Cómo utilizamos sus datos"
-
-#: templates/privacy_notice.html:169
-msgid "Legitimate purposes for data processing"
-msgstr "Fines legítimos del tratamiento de datos"
-
-#: templates/privacy_notice.html:176
-msgid "Service Provision"
-msgstr "Prestación de servicios"
-
-#: templates/privacy_notice.html:177
-msgid ""
-"We use your data to provide cloud generation and contour creation services "
-"as requested by users. This includes processing uploaded files and "
-"generating the requested outputs."
-msgstr ""
-"Usamos tus datos para proporcionar servicios de generación de nubes y "
-"creación de contornos como lo solicitan los usuarios. Esto incluye procesar "
-"los archivos subidos y generar las salidas solicitadas."
-
-#: templates/privacy_notice.html:183
-msgid "Service Improvement"
-msgstr "Mejora del servicio"
-
-#: templates/privacy_notice.html:184
-msgid ""
-"We analyze usage patterns to improve the performance and functionality of "
-"our tools. This helps us identify areas for enhancement and optimize user "
-"experience."
-msgstr ""
-"Analizamos los patrones de uso para mejorar el rendimiento y funcionalidad "
-"de nuestras herramientas. Esto nos ayuda a identificar áreas de mejora y "
-"optimizar la experiencia del usuario."
-
-#: templates/privacy_notice.html:190
-msgid "Security & Compliance"
-msgstr "Seguridad y cumplimiento"
-
-#: templates/privacy_notice.html:191
-msgid ""
-"We process data to ensure system security, prevent abuse, and comply with "
-"legal obligations. This includes monitoring for suspicious activities and "
-"maintaining audit logs."
-msgstr ""
-"Procesamos datos para garantizar la seguridad del sistema, prevenir el abuso"
-" y cumplir con las obligaciones legales. Esto incluye monitorear actividades"
-" sospechosas y mantener registros de auditoría."
-
-#: templates/privacy_notice.html:197
-msgid "Research Purposes"
-msgstr "Propósitos de la investigación"
-
-#: templates/privacy_notice.html:198
-msgid ""
-"With explicit consent, we may use anonymous data for academic research and "
-"scientific publications. Individual users cannot be identified from this "
-"research data."
-msgstr ""
-"Con consentimiento explícito, podemos usar datos anónimos para investigación"
-" académica y publicaciones científicas. Los usuarios individuales no pueden "
-"ser identificados de estos datos de investigación."
-
-#: templates/privacy_notice.html:206
-msgid "Your Privacy Rights"
-msgstr "Sus derechos de privacidad"
-
-#: templates/privacy_notice.html:207
-msgid "Rights you have regarding your personal data"
-msgstr "Derechos que tienes respecto a tus datos personales"
-
-#: templates/privacy_notice.html:214
-msgid "Right of Access"
-msgstr "Derecho de acceso"
-
-#: templates/privacy_notice.html:215
-msgid ""
-"You have the right to know what personal data we have about you and how it's"
-" being used. You can request a copy of your personal data at any time."
-msgstr ""
-"Tienes derecho a saber qué datos personales tenemos sobre ti y cómo se están"
-" utilizando. Puedes solicitar una copia de tus datos personales en cualquier"
-" momento."
-
-#: templates/privacy_notice.html:221
-msgid "Right of Rectification"
-msgstr "Derecho de Rectificación"
-
-#: templates/privacy_notice.html:222
-msgid ""
-"You have the right to correct or update any inaccurate or incomplete "
-"personal data we hold about you."
-msgstr ""
-"Tienes derecho a corregir o actualizar cualquier dato personal inexacto o "
-"incompleto que tengamos sobre ti."
-
-#: templates/privacy_notice.html:228
-msgid "Right of Cancellation"
-msgstr "Derecho de Cancelación"
-
-#: templates/privacy_notice.html:229
-msgid ""
-"You have the right to request permanent deletion of your personal data logs "
-"when they are no longer necessary for the purposes for which they were "
-"collected."
-msgstr ""
-"Tienes derecho a solicitar la eliminación permanente de los registros de tus"
-" datos personales cuando ya no sean necesarios para los fines para los que "
-"fueron recopilados."
-
-#: templates/privacy_notice.html:235
-msgid "Right of Opposition"
-msgstr "Derecho de oposición"
-
-#: templates/privacy_notice.html:236
-msgid ""
-"You have the right to object to certain types of data processing for "
-"legitimate reasons, particularly for direct marketing purposes."
-msgstr ""
-"Tienes derecho a oponerte a ciertos tipos de procesamiento de datos por "
-"razones legítimas, particularmente para fines de marketing directo."
-
-#: templates/privacy_notice.html:240
-msgid "Exercising Your Rights"
-msgstr "Ejercicio de sus derechos"
-
-#: templates/privacy_notice.html:241
-msgid ""
-"To exercise any of these rights, please contact us at <a "
-"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark:text-"
-"indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 hover:underline "
-"transition-colors\">gerardo.tinoco@umich.mx</a>. We will respond to your "
-"request within 30 days."
-msgstr ""
-"Para ejercer cualquiera de estos derechos, contáctenos en <a "
-"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark:text-"
-"indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 hover:underline "
-"transition-colors\">gerardo.tinoco@umich.mx</a>. Responderemos a su "
-"solicitud en un plazo de 30 días."
-
-#: templates/viewer.html:51
+#: templates/tools/viewer.html:44
 msgid "CloudViewer Module"
 msgstr "Módulo CloudViewer"
 
-#: templates/viewer.html:56
+#: templates/tools/viewer.html:49
 msgid "Instantly visualize."
 msgstr "Visualiza instantáneamente."
 
-#: templates/viewer.html:57
+#: templates/tools/viewer.html:50
 msgid "Inspect geometries."
 msgstr "Inspecciona geometrías."
 
-#: templates/viewer.html:61
+#: templates/tools/viewer.html:54
 msgid ""
-"Instantly visualize your point clouds and contour data. Upload CSV files to "
-"inspect geometries and verify distributions before simulation."
+"Instantly visualize your point clouds and contour data. Upload CSV files "
+"to inspect geometries and verify distributions before simulation."
 msgstr ""
 "Visualiza instantáneamente tus nubes de puntos y datos de contorno. Sube "
-"archivos CSV para inspeccionar geometrías y verificar distribuciones antes "
-"de la simulación."
+"archivos CSV para inspeccionar geometrías y verificar distribuciones "
+"antes de la simulación."
 
-#: templates/viewer.html:67
+#: templates/tools/viewer.html:60
 msgid "Interactive Zoom"
 msgstr "Zoom Interactivo"
 
-#: templates/viewer.html:70
+#: templates/tools/viewer.html:63
 msgid "Node Inspection"
 msgstr "Inspección de Nodos"
 
-#: templates/viewer.html:89
+#: templates/tools/viewer.html:82
 msgid "Upload Data File"
 msgstr "Cargar archivo de datos"
 
-#: templates/viewer.html:90
+#: templates/tools/viewer.html:83
 msgid "Select a CSV file containing point cloud or contour data"
-msgstr ""
-"Seleccione un archivo CSV que contenga nube de puntos o datos de contorno"
+msgstr "Seleccione un archivo CSV que contenga nube de puntos o datos de contorno"
 
-#: templates/viewer.html:125
+#: templates/tools/viewer.html:116
 msgid "Uploading..."
 msgstr "Subiendo..."
 
-#: templates/viewer.html:140 templates/viewer.html:363
+#: templates/tools/viewer.html:133 templates/tools/viewer.html:313
 msgid "Upload Failed"
 msgstr "Cargar archivo de datos"
 
-#: templates/viewer.html:159
-msgid "Headers"
-msgstr "Encabezados"
+#: templates/tools/viewer.html:145
+msgid "Supported Formats"
+msgstr "Formatos compatibles"
 
-#: templates/viewer.html:160
-msgid "x,y,classification,region"
-msgstr "x,y,clasificación,región"
+#: templates/tools/viewer.html:152
+msgid "Contour CSV"
+msgstr "CSV de contornos"
 
-#: templates/viewer.html:168
+#: templates/tools/viewer.html:163
+msgid "Point Cloud CSV"
+msgstr "CSV de nube de puntos"
+
+#: templates/tools/viewer.html:172
 msgid "Description"
 msgstr "Descripción"
 
-#: templates/viewer.html:169
+#: templates/tools/viewer.html:173
 msgid ""
 "Use a valid CSV format with standard headers. Both coordinates must be "
 "numerical values."
 msgstr ""
-"Usa un formato CSV válido con encabezados estándar. Ambas coordenadas deben "
-"ser valores numéricos."
+"Usa un formato CSV válido con encabezados estándar. Ambas coordenadas "
+"deben ser valores numéricos."
 
-#: templates/viewer.html:183
+#: templates/tools/viewer.html:187
 msgid "Generating Visualization"
 msgstr "Generando visualización"
 
-#: templates/viewer.html:184
+#: templates/tools/viewer.html:188
 msgid "Processing your data points..."
 msgstr "Procesando sus puntos de datos..."
 
-#: templates/viewer.html:197
+#: templates/tools/viewer.html:201
 msgid "Pan (Click and drag)"
 msgstr "Panorámica (hacer clic y arrastrar)"
 
-#: templates/viewer.html:200
+#: templates/tools/viewer.html:204
 msgid "Move Point (Click point and drag)"
 msgstr "Mover punto (haga clic en señalar y arrastre)"
 
-#: templates/viewer.html:203
+#: templates/tools/viewer.html:207
 msgid "Add Point (Click empty space)"
 msgstr "Agregar punto (haga clic en el espacio vacío)"
 
-#: templates/viewer.html:206
+#: templates/tools/viewer.html:210
 msgid "Delete Point (Click point)"
 msgstr "Eliminar punto (hacer clic en el punto)"
 
-#: templates/viewer.html:210
+#: templates/tools/viewer.html:214
 msgid "Undo (Ctrl+Z)"
 msgstr "Deshacer (Ctrl+Z)"
 
-#: templates/viewer.html:213
+#: templates/tools/viewer.html:217
 msgid "Redo (Ctrl+Y)"
 msgstr "Rehacer (Ctrl+Y)"
 
-#: templates/viewer.html:228
+#: templates/tools/viewer.html:237
 msgid "Total Points:"
 msgstr "Puntos totales:"
 
-#: templates/viewer.html:232
+#: templates/tools/viewer.html:241
 msgid "Min Dist:"
 msgstr "Dist mínima:"
 
-#: templates/viewer.html:236
+#: templates/tools/viewer.html:245
 msgid "Avg Dist:"
 msgstr "Dist promedio:"
 
-#: templates/viewer.html:258
+#: templates/tools/viewer.html:267
 msgid "Print Mode"
 msgstr "Modo de impresión"
 
-#: templates/viewer.html:264
-msgid "Colors"
-msgstr "Colores"
-
-#: templates/viewer.html:271
+#: templates/tools/viewer.html:280
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
-#: templates/viewer.html:274
+#: templates/tools/viewer.html:283
+msgid "Export SVG"
+msgstr "Exportar SVG"
+
+#: templates/tools/viewer.html:286
 msgid "Export PNG"
 msgstr "Exportar PNG"
 
-#: templates/viewer.html:365
+#: templates/tools/viewer.html:315
 msgid "Reg"
 msgstr "Región"
+
+#~ msgid ""
+#~ "mGFD\n"
+#~ "                CloudGenerator"
+#~ msgstr ""
+#~ "mGFD\n"
+#~ "                CloudGenerator"
+
+#~ msgid "v2.3"
+#~ msgstr "v2.3"
+
+#~ msgid ""
+#~ "Packed with enhanced performance and cutting-edge\n"
+#~ "                        features."
+#~ msgstr ""
+#~ "Equipado con rendimiento mejorado y características\n"
+#~ "                        de vanguardia."
+
+#~ msgid ""
+#~ "See your data clearly. Render generated\n"
+#~ "                            point clouds instantly"
+#~ " with high-quality, interactive 2D "
+#~ "plotting."
+#~ msgstr ""
+#~ "Ve tus datos claramente. Renderiza las\n"
+#~ "                            nubes de puntos "
+#~ "generadas al instante con trazado 2D "
+#~ "interactivo de alta calidad."
+
+#~ msgid ""
+#~ "Deep insights. Unlock comprehensive\n"
+#~ "                            visualization and "
+#~ "numerical analysis tools to validate "
+#~ "your models."
+#~ msgstr ""
+#~ "Información profunda. Desbloquea herramientas\n"
+#~ "                            completas de "
+#~ "visualización y análisis numérico para "
+#~ "validar tus modelos."
+
+#~ msgid ""
+#~ "Universal compatibility. Export your data\n"
+#~ "                            seamlessly in CSV, "
+#~ "PNG, SVG, and other industry-standard"
+#~ " formats."
+#~ msgstr ""
+#~ "Compatibilidad universal. Exporta tus datos\n"
+#~ "                            sin problemas en "
+#~ "CSV, PNG, SVG y otros formatos "
+#~ "estándar de la industria."
+
+#~ msgid "mGFD: CloudGenerator v2.3"
+#~ msgstr "mGFD: CloudGenerator v2.3"
+
+#~ msgid ""
+#~ "About\n"
+#~ "                                the Project"
+#~ msgstr ""
+#~ "Acerca\n"
+#~ "                                del Proyecto"
+
+#~ msgid "Nodes"
+#~ msgstr "Nodos"
+
+#~ msgid "Nodes per Region"
+#~ msgstr "Nodos por Región"
+
+#~ msgid "Data Statistics"
+#~ msgstr "Estadísticas de datos"
+
+#~ msgid "Data Visualization"
+#~ msgstr "Visualización de datos"
+
+#~ msgid "Generating Points"
+#~ msgstr "Generando puntos"
+
+#~ msgid "Finalizing"
+#~ msgstr "Finalizando"
+
+#~ msgid "Generation Complete"
+#~ msgstr "Generación completa"
+
+#~ msgid "Points Generated"
+#~ msgstr "Puntos Generados"
+
+#~ msgid "Output Files"
+#~ msgstr "Archivos de salida"
+
+#~ msgid "seconds"
+#~ msgstr "segundos"
+
+#~ msgid "points"
+#~ msgstr "puntos"
+
+#~ msgid "files"
+#~ msgstr "archivos"
+
+#~ msgid ""
+#~ "Drop your CSV\n"
+#~ "                                file here"
+#~ msgstr "Suelta tu archivo CSV aquí"
+
+#~ msgid "CSV"
+#~ msgstr "CSV"
+
+#~ msgid "Max 10MB"
+#~ msgstr "Máx 10MB"
+
+#~ msgid "x"
+#~ msgstr "x"
+
+#~ msgid "y"
+#~ msgstr "y"
+
+#~ msgid "region"
+#~ msgstr "región"
+
+#~ msgid "int"
+#~ msgstr "entero"
+
+#~ msgid "example.csv"
+#~ msgstr "example.csv"
+
+#~ msgid "x,y,region"
+#~ msgstr "x,y,region"
+
+#~ msgid ""
+#~ "With\n"
+#~ "                absolute precision."
+#~ msgstr ""
+#~ "Con\n"
+#~ "                absoluta precisión."
+
+#~ msgid "JPG"
+#~ msgstr "JPG"
+
+#~ msgid "PNG"
+#~ msgstr "PNG"
+
+#~ msgid "10"
+#~ msgstr "10"
+
+#~ msgid ""
+#~ "Normalize\n"
+#~ "                            Results"
+#~ msgstr ""
+#~ "Normalizar\n"
+#~ "                            Resultados"
+
+#~ msgid ""
+#~ "Research\n"
+#~ "                    Driven."
+#~ msgstr ""
+#~ "Impulsado por la\n"
+#~ "                    Investigación."
+
+#~ msgid "X: 0.00, Y: 0.00"
+#~ msgstr "X: 0,00, Y: 0,00"
+
+#~ msgid "Processing regions and computing distances"
+#~ msgstr "Procesamiento de regiones y cálculo de distancias..."
+
+#~ msgid "File must be smaller than"
+#~ msgstr "El archivo debe ser menor a"
+
+#~ msgid "Uploading"
+#~ msgstr "Cargando"
+
+#~ msgid ""
+#~ "Images, geometries, and data files you"
+#~ " upload are strictly used for the "
+#~ "execution of your requested algorithms. "
+#~ "These files are processed in volatile"
+#~ " memory or temporarily stored, and "
+#~ "are automatically and permanently deleted "
+#~ "immediately after processing is complete. "
+#~ "We do not use your proprietary "
+#~ "data to train third-party AI "
+#~ "models, nor do we share it with"
+#~ " external entities."
+#~ msgstr ""
+#~ "Las imágenes, geometrías y archivos de"
+#~ " datos que subes se utilizan "
+#~ "estrictamente para la ejecución de los"
+#~ " algoritmos que solicitas. Estos archivos"
+#~ " se procesan en memoria volátil o "
+#~ "se almacenan temporalmente, y son "
+#~ "eliminados automática y permanentemente de "
+#~ "inmediato tras completarse el procesamiento."
+#~ " No utilizamos tus datos privados "
+#~ "para entrenar modelos de IA de "
+#~ "terceros, ni los compartimos con "
+#~ "entidades externas."
+
+#~ msgid ""
+#~ "Uploaded structural and image files are"
+#~ " destroyed post-processing. System "
+#~ "technical logs are retained for 90 "
+#~ "days exclusively for security audits and"
+#~ " bug fixing. Aggregated, fully anonymized"
+#~ " usage statistics may be kept "
+#~ "indefinitely for academic reporting and "
+#~ "research justifications."
+#~ msgstr ""
+#~ "Los archivos estructurales y de imágenes"
+#~ " subidos son destruidos tras su "
+#~ "procesamiento. Los registros técnicos del "
+#~ "sistema se conservan por 90 días "
+#~ "exclusivamente para auditorías de seguridad"
+#~ " y corrección de errores. Las "
+#~ "estadísticas de uso agregadas y "
+#~ "totalmente anonimizadas pueden conservarse "
+#~ "indefinidamente para informes académicos y "
+#~ "justificaciones de investigación."
+
+#~ msgid "Headers"
+#~ msgstr "Encabezados"
+
+#~ msgid "x,y,classification,region"
+#~ msgstr "x,y,clasificación,región"
+
+#~ msgid ""
+#~ "A complete suite of precision tools "
+#~ "engineered to streamline your mGFD "
+#~ "computational workflows."
+#~ msgstr ""
+#~ "Una suite completa de herramientas de"
+#~ " precisión diseñadas para facilitar tus "
+#~ "flujos de trabajo computacionales mGFD."
+
+#~ msgid ""
+#~ "Compute K-nearest neighbor relationships. "
+#~ "Crucial for establishing star formations "
+#~ "in mGFD solvers."
+#~ msgstr ""
+#~ "Calcula relaciones de K-vecinos más "
+#~ "cercanos para construir las estrellas en"
+#~ " solucionadores mGFD."
+
+#~ msgid ""
+#~ "Your privacy and intellectual property "
+#~ "are our highest priorities. This notice"
+#~ " explains how mGFD CloudGenerator securely"
+#~ " collects, processes, and protects your "
+#~ "personal information and uploaded datasets "
+#~ "in compliance with international standards "
+#~ "(such as GDPR) and the Mexican "
+#~ "Federal Law on Protection of Personal"
+#~ " Data (LFPDPPP)."
+#~ msgstr ""
+#~ "Tu privacidad y propiedad intelectual "
+#~ "son nuestras mayores prioridades. Este "
+#~ "aviso explica cómo mGFD CloudGenerator "
+#~ "recopila, procesa y protege de forma "
+#~ "segura tu información personal y los "
+#~ "conjuntos de datos subidos en estricto"
+#~ " cumplimiento con estándares internacionales "
+#~ "(como el GDPR) y la Ley Federal"
+#~ " de Protección de Datos Personales en"
+#~ " Posesión de los Particulares (LFPDPPP) "
+#~ "de México."
+
+#~ msgid "Dr. Gerardo Tinoco-Guerrero, Principal Researcher and Project Lead"
+#~ msgstr ""
+#~ "Dr. Gerardo Tinoco-Guerrero, Investigador "
+#~ "Principal y Líder del Proyecto"
+
+#~ msgid ""
+#~ "We collect IP address, browser type, "
+#~ "device information, and usage patterns "
+#~ "for system optimization and security "
+#~ "purposes. This information helps us "
+#~ "maintain the stability and security of"
+#~ " our services."
+#~ msgstr ""
+#~ "Recopilamos la dirección IP, el tipo "
+#~ "de navegador, información del dispositivo "
+#~ "y patrones de uso para la "
+#~ "optimización del sistema y por razones"
+#~ " de seguridad. Esta información nos "
+#~ "ayuda a mantener la estabilidad y "
+#~ "seguridad de nuestros servicios."
+
+#~ msgid ""
+#~ "We analyze usage patterns to improve "
+#~ "the performance and functionality of our"
+#~ " tools. This helps us identify areas"
+#~ " for enhancement and optimize user "
+#~ "experience."
+#~ msgstr ""
+#~ "Analizamos los patrones de uso para "
+#~ "mejorar el rendimiento y funcionalidad "
+#~ "de nuestras herramientas. Esto nos ayuda"
+#~ " a identificar áreas de mejora y "
+#~ "optimizar la experiencia del usuario."
+
+#~ msgid "Use files generated by ContourCreator for seamless integration."
+#~ msgstr ""
+#~ "Usa archivos generados por ContourCreator "
+#~ "para integrarlos directamente."
+
+#~ msgid ""
+#~ "The meshless Generalized Finite Difference "
+#~ "(mGFD) method relies on a Taylor "
+#~ "polynomial expansion to approximate "
+#~ "derivatives over a cloud of points. "
+#~ "To ensure that the resulting system "
+#~ "of equations is algebraically determined, "
+#~ "it is crucial to select a "
+#~ "sufficient number of nearest neighbors "
+#~ "based on the chosen polynomial degree."
+#~ msgstr ""
+#~ "El método de Diferencias Finitas "
+#~ "Generalizadas sin malla (mGFD) se basa"
+#~ " en una expansión polinómica de "
+#~ "Taylor para aproximar derivadas sobre "
+#~ "una nube de puntos. Para asegurar "
+#~ "que el sistema de ecuaciones resultante"
+#~ " sea algebraicamente determinado, es "
+#~ "crucial seleccionar un número suficiente "
+#~ "de vecinos más cercanos basándose en "
+#~ "el grado del polinomio elegido."
+

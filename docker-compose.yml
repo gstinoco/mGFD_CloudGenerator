@@ -6,10 +6,18 @@ services:
     ports:
       - "8000:5000"
     volumes:
-      - ./logs:/app/logs
-      - ./uploads:/app/uploads
-      - ./output:/app/output
+      - logs_data:/app/logs
+      - uploads_data:/app/uploads
+      - output_data:/app/output
     environment:
       - FLASK_ENV=production
       - PYTHONUNBUFFERED=1
-      - SCRIPT_NAME=/CloudGenerator
+      - SCRIPT_NAME=${SCRIPT_NAME:-}
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - FILE_CLEANUP_INTERVAL=${FILE_CLEANUP_INTERVAL:-1800}
+      - FILE_MAX_AGE=${FILE_MAX_AGE:-3600}
+
+volumes:
+  logs_data:
+  uploads_data:
+  output_data:

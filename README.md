@@ -1,143 +1,137 @@
-# mGFD CloudGenerator 2.3 :cloud:
+# mGFD CloudGenerator 2.4
 
 <div align="center">
 
-<img src="docs/logo/logo.png" alt="mGFD CloudGenerator logo" width="680" style="margin: 20px 0;">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/images/logo-dark.svg">
+  <img src="static/images/logo-light.svg" alt="mGFD CloudGenerator logo" width="520" style="margin: 20px 0;">
+</picture>
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black.svg?style=for-the-badge&logo=github)](https://github.com/gstinoco/mGFD_CloudGenerator) [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/) [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/) [![Flask](https://img.shields.io/badge/Flask-3.1.3-000000.svg?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/) [![OpenCV](https://img.shields.io/badge/OpenCV-5.0.0-red.svg?style=for-the-badge&logo=opencv)](https://opencv.org/) [![NumPy](https://img.shields.io/badge/NumPy-2.5.3-013243.svg?style=for-the-badge&logo=numpy)](https://numpy.org/) [![SciPy](https://img.shields.io/badge/SciPy-1.18.1-8CAAE6.svg?style=for-the-badge&logo=scipy)](https://scipy.org/) [![mGFD](https://img.shields.io/badge/mGFD-0.12.1-8A2BE2.svg?style=for-the-badge)](https://pypi.org/project/mGFD/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black.svg?style=for-the-badge&logo=github)](https://github.com/gstinoco/mGFD_CloudGenerator) [![Documentation](https://img.shields.io/badge/Docs-GitHub_Pages-0284C7?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://gstinoco.github.io/mGFD_CloudGenerator/) [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/) [![Python](https://img.shields.io/badge/Python-3.12+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/) [![Flask](https://img.shields.io/badge/Flask-3.1.3-000000.svg?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/) [![OpenCV](https://img.shields.io/badge/OpenCV-5.1.0-red.svg?style=for-the-badge&logo=opencv)](https://opencv.org/) [![NumPy](https://img.shields.io/badge/NumPy-2.5.5-013243.svg?style=for-the-badge&logo=numpy)](https://numpy.org/) [![SciPy](https://img.shields.io/badge/SciPy-1.18.1-8CAAE6.svg?style=for-the-badge&logo=scipy)](https://scipy.org/) [![mGFD](https://img.shields.io/badge/mGFD-0.13.3-8A2BE2.svg?style=for-the-badge)](https://pypi.org/project/mGFD/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 **Web platform for generating 2D unstructured point clouds for meshless mGFD workflows**
 
-*From images to contours to classified point clouds — with visualization and neighbor analysis*
+*From images to contours to classified point clouds, with visualization and neighbor analysis*
 
-<!-- <img src="docs/logo/app_demo.gif" alt="mGFD CloudGenerator Demo" width="800" style="margin: 20px 0; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"> -->
-
-> :tada: **New in v2.3**: Completely redesigned with a premium **Tailwind CSS** aesthetic, native **Light/Dark mode**, fully responsive UI, seamless **English/Spanish** localization (i18n), and fully **Dockerized** for instant deployment.
+> **New in v2.4**: Pipeline handoffs between modules (`ContourCreator` -> `CloudGenerator` -> `CloudViewer` -> `NeighborsCalculator`), multi-format contour export (`CSV`, `GeoJSON`, `SVG`, `DXF`), interactive `CloudViewer` with density metrics and SVG download, JSON project save/load in `ContourCreator`, WebP image support, path-traversal and JSON hardening, `/health` endpoint, and an automated `pytest` suite.
 
 </div>
 
-### :link: Quick Navigation
+## Quick Navigation
 
 <div align="center">
-  <a href="https://malla.umich.mx/CloudGenerator/"><img src="https://img.shields.io/badge/🌐_Live_Demo-brightgreen?style=for-the-badge" alt="Live Demo" style="margin: 4px;"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/📝_Changelog-gray?style=for-the-badge" alt="Changelog" style="margin: 4px;"></a>
-  <a href="#rocket-quick-start--usage-workflows"><img src="https://img.shields.io/badge/🚀_Quick_Start-green?style=for-the-badge" alt="Quick Start" style="margin: 4px;"></a>
-  <a href="#package-installation--setup"><img src="https://img.shields.io/badge/📦_Install-blue?style=for-the-badge" alt="Install" style="margin: 4px;"></a>
-  <a href="#open_file_folder-project-architecture--data-storage"><img src="https://img.shields.io/badge/🗂️_Architecture_&_Data-blue?style=for-the-badge" alt="Architecture" style="margin: 4px;"></a>
-  <a href="#books-mathematical-model"><img src="https://img.shields.io/badge/🧮_Mathematical_Model-purple?style=for-the-badge" alt="Model" style="margin: 4px;"></a>
-  <a href="#chart_with_upwards_trend-performance-benchmarks"><img src="https://img.shields.io/badge/📈_Benchmarks-purple?style=for-the-badge" alt="Benchmarks" style="margin: 4px;"></a>
-  <a href="#movie_camera-visualizations"><img src="https://img.shields.io/badge/🎬_Visualizations-purple?style=for-the-badge" alt="Visualizations" style="margin: 4px;"></a>
+  <a href="https://malla.umich.mx/CloudGenerator/"><img src="https://img.shields.io/badge/Live_Demo-brightgreen?style=for-the-badge" alt="Live Demo" style="margin: 4px;"></a>
+  <a href="https://gstinoco.github.io/mGFD_CloudGenerator/"><img src="https://img.shields.io/badge/Documentation-0284C7?style=for-the-badge" alt="Documentation" style="margin: 4px;"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-gray?style=for-the-badge" alt="Changelog" style="margin: 4px;"></a>
+  <a href="#quick-start--usage-workflows"><img src="https://img.shields.io/badge/Quick_Start-green?style=for-the-badge" alt="Quick Start" style="margin: 4px;"></a>
+  <a href="#installation--setup"><img src="https://img.shields.io/badge/Install-blue?style=for-the-badge" alt="Install" style="margin: 4px;"></a>
+  <a href="#project-architecture--data-storage"><img src="https://img.shields.io/badge/Architecture_&_Data-blue?style=for-the-badge" alt="Architecture" style="margin: 4px;"></a>
+  <a href="#mathematical-model"><img src="https://img.shields.io/badge/Mathematical_Model-purple?style=for-the-badge" alt="Model" style="margin: 4px;"></a>
+  <a href="#performance-benchmarks"><img src="https://img.shields.io/badge/Benchmarks-purple?style=for-the-badge" alt="Benchmarks" style="margin: 4px;"></a>
+  <a href="#visualizations"><img src="https://img.shields.io/badge/Visualizations-purple?style=for-the-badge" alt="Visualizations" style="margin: 4px;"></a>
 </div>
 
----
+## Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+- [Installation & Setup](#installation--setup)
+- [Quick Start & Usage Workflows](#quick-start--usage-workflows)
+- [Visualizations](#visualizations)
+- [API Documentation](#api-documentation)
+- [Data Formats](#data-formats)
+- [Project Architecture & Data Storage](#project-architecture--data-storage)
+- [Mathematical Model](#mathematical-model)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Contributing](#contributing)
+- [Research Team](#research-team)
+- [Institutional Partners & Acknowledgments](#institutional-partners--acknowledgments)
+- [Scientific References](#scientific-references)
+- [Citation & License](#citation--license)
+- [Contact & Support](#contact--support)
+- [FAQ](#faq)
 
-## :clipboard: Table of Contents
-- [Overview](#star2-overview)
-- [Features](#sparkles-features)
-- [Installation & Setup](#package-installation--setup)
-- [Quick Start & Usage Workflows](#rocket-quick-start--usage-workflows)
-- [Visualizations](#movie_camera-visualizations)
-- [API Documentation](#gear-api-documentation)
-- [Data Formats](#file_cabinet-data-formats)
-- [Project Architecture & Data Storage](#open_file_folder-project-architecture--data-storage)
-- [Mathematical Model](#books-mathematical-model)
-- [Performance Benchmarks](#chart_with_upwards_trend-performance-benchmarks)
-- [Contributing](#handshake-contributing)
-- [Research Team](#scientist-research-team)
-- [Institutional Partners & Acknowledgments](#handshake-institutional-partners--acknowledgments)
-- [Scientific References](#books-scientific-references)
-- [Citation & License](#memo-citation--license)
-- [Contact & Support](#email-contact--support)
-- [FAQ](#speech_balloon-faq)
+## Overview
 
----
+**mGFD CloudGenerator 2.4** is a Flask-based web platform that converts **images -> contours -> classified point clouds** designed for **meshless Generalized Finite Differences (mGFD)** workflows. It supports Light/Dark themes, English/Spanish localization, contour extraction, multi-region management, point cloud generation, interactive node inspection, and neighbor analysis.
 
-## :star2: Overview
+> **Live demo:** **https://malla.umich.mx/CloudGenerator/**
 
-**mGFD CloudGenerator 2.3** is a Flask-based web platform that converts **images → contours → classified point clouds** designed for **meshless Generalized Finite Differences (mGFD)** workflows. Completely redesigned with a premium, modern minimalist **Tailwind CSS** aesthetic, it features full Native Light/Dark mode support, 100% English/Spanish localization, and robust tools for contour extraction, multi-region management, and cloud generation.
+### Key Capabilities
+- **ContourCreator**: Single-click region detection (Flood Fill), interactive refinement, brush editing, and optional GrabCut.
+- **CloudGenerator**: Regular (grid-like) and Natural (Poisson disk sampling) distributions, adaptive density multiplier, and multi-region hole support.
+- **CloudViewer**: Upload a CSV (contours or clouds) or open generated datasets directly, inspect spatial density metrics, and download SVG plots or CSV exports.
+- **NeighborsCalculator**: Compute k-nearest neighbors constrained by region boundaries (cKDTree-based).
+- **Export & Reproducibility**: Standardized CSV formats + verification on export for integrity.
+- **UI & UX**: Native Light/Dark Mode toggle, asynchronous Toast notifications, Cache-Busting mechanism, and global loading overlays.
+- **Production-Ready**: Fully Dockerized to ensure consistent execution environments and bypass complex OS-level scientific dependencies.
 
-> :globe_with_meridians: **Try it now!** Live demo: **https://malla.umich.mx/CloudGenerator/**
-
-### :wrench: Key Capabilities
-- **:art: ContourCreator**: Single-click region detection (Flood Fill), interactive refinement, brush editing, and optional GrabCut.
-- **:cloud: CloudGenerator**: Regular (grid-like) and Natural (Poisson disk sampling) distributions, optional contour reduction, multi-region support.
-- **:eye: CloudViewer**: Upload a CSV (contours or clouds) and instantly generate PNG/SVG visualizations with smooth glassmorphic UI.
-- **:users: NeighborsCalculator**: Compute k-nearest neighbors constrained by region boundaries (cKDTree-based).
-- **:floppy_disk: Export & Reproducibility**: Standardized CSV formats + verification on export for integrity.
-- **:nail_care: UI & UX**: Native Light/Dark Mode toggle, asynchronous Toast notifications, Cache-Busting mechanism, and global loading overlays.
-- **:whale: Production-Ready**: Fully Dockerized to ensure consistent execution environments and bypass complex OS-level scientific dependencies.
-
-### :microscope: Typical Applications
+### Typical Applications
 
 | Field | Application | Use Case |
 |-------|-------------|----------|
-| **Computational Fluid Dynamics** :ocean: | Irregular domains | Node generation for complex geometries |
-| **Structural Engineering** :building_construction: | Stress analysis | Point sets for meshless discretization |
-| **Heat Transfer** :fire: | Interface problems | Multi-region clouds with internal boundaries |
-| **Environmental Modeling** :herb: | Geography-driven domains | Contour-driven discretization from maps |
-| **Biomedical Engineering** :microscope: | Organ shapes | Point cloud generation from silhouettes |
+| **Computational Fluid Dynamics** | Irregular domains | Node generation for complex geometries |
+| **Structural Engineering** | Stress analysis | Point sets for meshless discretization |
+| **Heat Transfer** | Interface problems | Multi-region clouds with internal boundaries |
+| **Environmental Modeling** | Geography-driven domains | Contour-driven discretization from maps |
+| **Biomedical Engineering** | Organ shapes | Point cloud generation from silhouettes |
 
----
+## Features
 
-## :sparkles: Features
-
-### :art: ContourCreator
+### ContourCreator
 - **One-click region detection** based on `cv2.floodFill` (fast and interactive).
-- **Adaptive tolerance** using local texture statistics for robust segmentation.
+- **Adaptive tolerance** using local texture statistics for consistent segmentation.
 - **Positive/negative seed refinement** for add/subtract workflows.
 - **Brush editing** to manually correct masks and boundaries.
-- **Equidistant Contour Sampling**: advanced node retention algorithm ensuring mathematically uniform spacing along complex boundaries.
-- **Export single or multi-region contours** as normalized CSV coordinates.
+- **Equidistant Contour Sampling**: Uniform node spacing along complex boundaries with real-time area, perimeter, and centroid metrics.
+- **Project save/load & Multi-format Export**: Save/reload `.mgfd` JSON projects and export single or multi-region contours as CSV, GeoJSON, SVG, or DXF.
 
-### :cloud: CloudGenerator
+### CloudGenerator
 - **Regular Distribution**: uniform grid-style generation inside polygonal regions.
 - **Natural Distribution**: Poisson disk sampling for organic point spacing.
-- **Adaptive Density**: dynamic bounding-box scaling to guarantee appropriate grid spacing for narrow or intricate subregions.
+- **Adaptive Density**: dynamic bounding-box scaling with bounded density multiplier (`0.05`–`5.0`).
 - **Topological Fallbacks**: guaranteed interior node placement via representative points to prevent mathematically empty sub-domains.
-- **Contour reduction** to simplify boundaries before generation (optional).
+- **Pipeline Handoff**: load contour outputs directly from `ContourCreator`, inspect clouds in `CloudViewer`, or jump straight to `NeighborsCalculator`.
 - **Multi-region support**: main region + interior regions (holes) handled explicitly.
 - **Node classification** written to CSV (`boundary`, `interior`, and region-aware classes).
 
-### :eye: CloudViewer
-- **CSV upload** and automatic rendering to PNG and SVG.
-- **Compatibility** with the standardized CSV formats described below.
+### CloudViewer
+- **Contour & Cloud CSVs**: Supports both contour (`x,y` / `x,y,region`) and classified cloud CSVs, plus direct inspection from gallery examples and `CloudGenerator`.
+- **Interactive Canvas & Spatial Metrics**: Zoom, pan, node inspection, SVG export, and $O(N \log N)$ nearest-neighbor density metrics.
 
-### :users: NeighborsCalculator
+### NeighborsCalculator
 - **Region-constrained neighbor search** (no cross-region connections).
 - **Efficient KD-tree implementation** via `scipy.spatial.cKDTree`.
 
----
+## Installation & Setup
 
-## :package: Installation & Setup
-
-### :computer: System Requirements
+### System Requirements
 
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
-| **Python** | 3.9+ | 3.10+ |
+| **Python** | 3.12+ | 3.13+ |
 | **RAM** | 4 GB | 8 GB+ |
 | **CPU** | 2 cores | 4+ cores |
 | **Storage** | 1 GB | 5 GB+ (if generating large datasets) |
 | **OS** | Windows/Linux/macOS | Linux (recommended for deployments) |
 
-### :clipboard: Dependencies
+### Dependencies
 
 ```python
 # Web framework
 Flask==3.1.3
-Werkzeug==3.1.8
+Werkzeug==3.1.9
 
 # Computer vision / geometry
-opencv-python-headless==5.0.0.93
-shapely==2.1.1
+opencv-python-headless==5.1.0.95
+shapely==2.2.0
 
 # Scientific computing
-numpy==2.5.3
+numpy==2.5.5
 scipy==1.18.1
 matplotlib==3.11.2
 
 # Mathematical algorithms for generating clouds
-mGFD==0.12.1
+mGFD==0.13.3
 ```
 
 ### Quick Installation
@@ -154,7 +148,7 @@ source cloudgen_env/bin/activate  # On Windows: cloudgen_env\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 🐳 Docker Deployment (Production)
+### Docker Deployment (Production)
 
 For a production-ready environment avoiding OS-level dependency conflicts (especially with OpenCV and PyVista/VTK), use Docker:
 
@@ -170,19 +164,24 @@ docker compose up -d --build
 # To stop the application: docker compose down
 ```
 
-### :white_check_mark: Installation Verification
+### Installation Verification & Tests
 
 ```bash
-python -c "import flask, cv2, numpy, scipy, shapely, matplotlib; print(':white_check_mark: Installation successful!')"
+python -c "import flask, cv2, numpy, scipy, shapely, matplotlib; print('Installation OK')"
 python app.py
+
+# Run automated test suite
+pip install pytest
+pytest -v
 ```
+
+Configuration environment variables:
+- `PORT` (default `5000`), `SECRET_KEY`, `FLASK_DEBUG`, `SCRIPT_NAME` (subpath deployments), `FILE_CLEANUP_INTERVAL`, `FILE_MAX_AGE`.
 
 Local server default:
 - `http://127.0.0.1:5000/`
 
----
-
-## :rocket: Quick Start & Usage Workflows
+## Quick Start & Usage Workflows
 
 <div align="center">
 
@@ -190,38 +189,36 @@ Local server default:
 
 </div>
 
-### :zap: Getting Started
+### Getting Started
 1. **Run the server**: 
    - **Local**: `python app.py` (opens at `http://127.0.0.1:5000/`)
-   - **Docker** :whale:: `docker compose up -d` (opens at `http://localhost:8000/`)
-2. **General Workflow**: **ContourCreator** → export contours CSV → **CloudGenerator** → export cloud CSV + PNG/SVG → optional **NeighborsCalculator**.
+   - **Docker**: `docker compose up -d` (opens at `http://localhost:8000/`)
+2. **General Workflow**: **ContourCreator** -> export contours CSV -> **CloudGenerator** -> export cloud CSV + PNG/SVG -> optional **NeighborsCalculator**.
 
-### :art: ContourCreator (Image → Contours)
-- **1) Upload**: Upload an image (PNG/JPG/JPEG/GIF/BMP). Max request size is **16 MB**.
-- **2) Detect**: Click inside a region to extract it with Flood Fill (adaptive tolerance).
+### ContourCreator (Image -> Contours)
+- **1) Upload**: Upload an image (`PNG`, `JPG`, `JPEG`, `GIF`, `BMP`, `WebP`). Max request size is **16 MB**.
+- **2) Detect**: Click inside a region to extract it with Flood Fill (adjustable tolerance slider).
 - **3) Refine**: Use positive/negative seeds and brush tools to add/remove pixels from the mask.
-- **4) Export**: Export a **single region** or **all regions** to CSV with normalized coordinates.
+- **4) Export or Continue**: Save `.mgfd` projects, export to CSV/GeoJSON/SVG/DXF, or send contours straight to **CloudGenerator**.
 
-### :cloud: CloudGenerator (Contours CSV → Classified Cloud)
-- **1) Upload CSV**: Upload a contour CSV (`x,y,region` recommended for multi-region).
-- **2) Choose method**: **Regular** (grid-like) or **Natural** (Poisson disk sampling).
-- **3) Options**: Enable **contour reduction** and/or generate points inside interior regions (holes).
-- **4) Outputs**: Download **CSV** (`x,y,region,classification`) and **Images** (`.png` and `.svg`).
+### CloudGenerator (Contours CSV -> Classified Cloud)
+- **1) Upload CSV**: Upload a contour CSV (`x,y,region` recommended for multi-region) or continue from ContourCreator.
+- **2) Choose method**: **Regular** (grid-like) or **Natural** (Poisson disk sampling) with adjustable density multiplier.
+- **3) Options**: Toggle interior point generation inside internal regions (holes).
+- **4) Outputs**: Download **CSV** (`x,y,region,classification`), **Images** (`.png` and `.svg`), or open in **CloudViewer** / **NeighborsCalculator**.
 
-### :eye: CloudViewer (CSV → Visualization)
-- **1) Upload CSV**: Upload a contour or cloud CSV.
-- **2) Inspect**: Get PNG/SVG renderings and point counts for fast validation.
+### CloudViewer (CSV -> Visualization)
+- **1) Upload CSV**: Upload a contour or cloud CSV, or open one from **Examples** or **CloudGenerator**.
+- **2) Inspect**: View point counts, spatial density metrics, and download SVG/CSV exports.
 
-### :users: NeighborsCalculator (Cloud CSV → Neighbors)
-- **1) Upload Cloud CSV**: Upload a cloud CSV containing `x,y,region,classification`.
-- **2) Set k**: Select the number of neighbors (`nvec`, default is 9).
-- **3) Compute**: Neighbors are computed within each region only (no cross-region links).
+### NeighborsCalculator (Cloud CSV -> Neighbors)
+- **1) Upload Cloud CSV**: Upload a cloud CSV containing `x,y,region,classification` or continue from **CloudGenerator**.
+- **2) Set k**: Select the number of neighbors (`nvec`, `1`–`100`, default `9`) and recalculate interactively.
+- **3) Compute**: Neighbors are computed within each region only (no cross-region links), producing CSV, PNG, and SVG outputs.
 
----
+## Visualizations
 
-## :movie_camera: Visualizations
-
-### :framed_picture: Examples Gallery
+### Examples Gallery
 
 The repository includes sample inputs and outputs under [static/examples/](static/examples/).
 
@@ -250,33 +247,33 @@ The repository includes sample inputs and outputs under [static/examples/](stati
 
 > Tip: Use these CSV files in CloudViewer/CloudGenerator to reproduce the example outputs.
 
----
-
-## :gear: API Documentation
+## API Documentation
 
 The application exposes REST endpoints used by the web UI. All endpoints return JSON (except file downloads).
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
-| `/upload` | POST | Upload an image for ContourCreator |
+| `/health` | GET | Healthcheck status (`status`, `version`) |
+| `/upload` | POST | Upload an image (`PNG/JPG/GIF/BMP/WebP`) for ContourCreator |
 | `/detect_region` | POST | One-click region detection (Flood Fill) |
 | `/interactive_segmentation` | POST | Multi-seed segmentation (add/subtract) |
 | `/grabcut_segmentation` | POST | Optional GrabCut segmentation |
 | `/refine_with_brush` | POST | Apply brush strokes to refine the mask |
-| `/export_single_region` | POST | Export one region to CSV (`x,y,region`) |
-| `/save_all_coordinates` | POST | Export multiple regions to a single CSV (`x,y,region`) |
+| `/export_single_region` | POST | Export one region (`csv`, `geojson`, `svg`, or `dxf`) |
+| `/save_all_coordinates` | POST | Export multiple regions (`csv`, `geojson`, `svg`, or `dxf`) |
 | `/upload_csv` | POST | Upload contour CSV for CloudGenerator |
+| `/load_existing_csv` | POST | Load a generated contour CSV into CloudGenerator |
 | `/generate_cloud` | POST | Generate cloud (Regular distribution) |
 | `/generate_cloud_natural` | POST | Generate cloud (Natural distribution) |
-| `/upload_viewer` | POST | Upload CSV for rendering in CloudViewer |
-| `/upload_neighbors` | POST | Upload cloud CSV and compute neighbors |
+| `/upload_viewer` | POST | Upload contour or cloud CSV for CloudViewer |
+| `/load_viewer_file` | POST | Load an output or gallery example CSV in CloudViewer |
+| `/upload_neighbors` | POST | Upload cloud CSV and compute neighbors (`CSV`, `PNG`, `SVG`) |
+| `/recalculate_neighbors` | POST | Recompute neighbors on an uploaded cloud with a new `nvec` |
 | `/download/<filename>` | GET | Download generated files from the output folder |
 
----
+## Data Formats
 
-## :file_cabinet: Data Formats
-
-### :triangular_flag_on_post: Contours CSV (exported by ContourCreator)
+### Contours CSV (exported by ContourCreator)
 
 Minimal format (single region):
 
@@ -298,7 +295,7 @@ x,y,region
 
 All coordinates are normalized to the `[0,1] × [0,1]` range (with Y-axis inversion from image coordinates to Cartesian coordinates).
 
-### :cloud: Cloud CSV (exported by CloudGenerator)
+### Cloud CSV (exported by CloudGenerator)
 
 ```csv
 x,y,region,classification
@@ -307,26 +304,29 @@ x,y,region,classification
 ...
 ```
 
----
-
-## :open_file_folder: Project Architecture & Data Storage
+## Project Architecture & Data Storage
 
 ```
-:package: mGFD_CloudGenerator/
-├── app.py                                  # Flask app + API routes
-├── requirements.txt                        # Python dependencies
+mGFD_CloudGenerator/
+├── app.py                                  # Thin WSGI/CLI entrypoint (create_app)
+├── pyproject.toml                          # Project metadata, pytest & ruff config
+├── requirements.txt                        # Python runtime dependencies
+├── .env.example                            # Environment variable template
 │
-├── contour_modules/                        # ContourCreator (segmentation + contour extraction)
-├── analysis_modules/                       # Post-processing tools (NeighborsCalculator)
+├── cloudgen/                               # Core Flask application package
+│   ├── __init__.py                         # Application Factory (create_app)
+│   ├── config.py                           # Runtime config & parameter bounds
+│   ├── routes/                             # Modular HTTP Blueprints
+│   ├── services/                           # Detection, geometry, export, neighbors, security
+│   └── tasks/                              # Background upload/output cleanup scheduler
 │
-├── templates/                              # Web UI (Jinja2)
-├── static/                                 # Frontend assets + examples gallery
-│
-├── logs/                                   # local rotating logs
-└── docs/                                   # Project branding + team images
+├── templates/                              # Jinja2 HTML (base.html, pages/, tools/)
+├── static/                                 # Tailwind CSS, js/{core,pages}, images/, examples/
+├── translations/                           # Flask-Babel i18n catalogs (en/es)
+└── tests/                                  # Automated pytest test suite
 ```
 
-### :open_file_folder: Runtime Directories (Local Mode)
+### Runtime Directories (Local Mode)
 
 The server automatically creates these folders to manage data during operation:
 - `uploads/`: Temporary uploaded images and CSV files.
@@ -338,13 +338,11 @@ The server automatically creates these folders to manage data during operation:
 
 > **Note**: The server periodically runs automatic cleanup on `uploads/` and `output/` to prevent disk growth.
 
----
-
-## :books: Mathematical Model
+## Mathematical Model
 
 mGFD CloudGenerator is a preprocessing tool, but several steps are driven by simple, explicit mathematical mappings and geometric algorithms.
 
-### :triangular_ruler: Coordinate System & Normalization
+### Coordinate System & Normalization
 
 ContourCreator works in **normalized coordinates** and exports points to the Cartesian-like convention used by mGFD workflows.
 
@@ -366,7 +364,7 @@ Where $(s_x, s_y)$ are scaling factors derived from the source image size:
 | stretch | $1$ | $1$ | Stretches to fill the unit square |
 | custom | user-defined | user-defined | Direct overrides |
 
-### :cloud: Point-Cloud Generation (Regular vs Natural)
+### Point-Cloud Generation (Regular vs Natural)
 
 Given a set of polygonal contours (optionally multiple regions), CloudGenerator produces boundary and interior nodes:
 
@@ -379,17 +377,17 @@ Nodes are exported with metadata:
 - `region`: integer region ID (Region 1 is the outer domain; Regions 2+ are interior holes when enabled).
 - `classification`: `boundary` or `interior` (used by downstream mGFD pipelines).
 
-### :compass: Neighbor Model (Region-Constrained kNN)
+### Neighbor Model (Region-Constrained kNN)
 
 Neighbor computation is performed **per region** using a KD-tree search. This prevents cross-region connectivity that would be invalid for disconnected domains or holes.
 
 
 
-## :chart_with_upwards_trend: Performance Benchmarks
+## Performance Benchmarks
 
 The application is designed for interactive workloads and scales well for typical mGFD preprocessing sizes. Exact runtimes depend on hardware, point counts, and geometry complexity.
 
-### :stopwatch: Scaling Overview
+### Scaling Overview
 
 | Stage | Core operation | Typical scaling |
 |-------|----------------|-----------------|
@@ -399,13 +397,11 @@ The application is designed for interactive workloads and scales well for typica
 | Neighbors | KD-tree kNN per region | ~ $O(n \log n)$ per region |
 | Visualization/Export | CSV + PNG/SVG | ~ proportional to points |
 
----
-
-## :handshake: Contributing
+## Contributing
 
 <div align="center">
 
-### :star2: Contribute to the Project
+### Contribute to the Project
 *Bug reports, feature requests, and pull requests are welcome*
 
 [![Issues](https://img.shields.io/github/issues/gstinoco/mGFD_CloudGenerator?style=flat-square)](https://github.com/gstinoco/mGFD_CloudGenerator/issues)
@@ -413,17 +409,17 @@ The application is designed for interactive workloads and scales well for typica
 
 </div>
 
-### :bug: Bug Reports
+### Bug Reports
 1. **Search existing issues**: Check if the bug has already been reported
 2. **Create a detailed report**: Include steps to reproduce and expected vs actual behavior
 3. **Provide context**: Operating system, Python version, browser, and relevant parameters (image size, regions, method)
 
-### :bulb: Feature Requests
+### Feature Requests
 1. **Describe the feature**: Clear and concise description of the proposed functionality
 2. **Justify the need**: Explain how it benefits research, reproducibility, or usability
 3. **Provide examples**: Use cases, expected inputs/outputs, and acceptance criteria
 
-### :computer: Code Contributions
+### Code Contributions
 
 ```bash
 git clone https://github.com/gstinoco/mGFD_CloudGenerator.git
@@ -436,20 +432,18 @@ pip install -r requirements.txt
 git checkout -b feature/your-feature-name
 ```
 
----
-
-## :scientist: Research Team
+## Research Team
 
 <div align="center">
 
-### :star2: Meet the Team
+### Meet the Team
 *Researchers, students, and collaborators advancing meshless computational methods*
 
 <br>
 
 </div>
 
-### :busts_in_silhouette: Core Researchers
+### Core Researchers
 
 <table align="center" width="100%" cellspacing="0" cellpadding="8">
   <thead>
@@ -463,54 +457,54 @@ git checkout -b feature/your-feature-name
   <tbody>
     <tr>
       <td align="center" width="140">
-        <img src="docs/team/gtinoco.webp" alt="Dr. Gerardo Tinoco-Guerrero" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
+        <img src="static/images/team/gtinoco.webp" alt="Dr. Gerardo Tinoco-Guerrero" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
       </td>
       <td>
-        <b>Dr. Gerardo Tinoco-Guerrero</b> :mexico:<br/>
+        <b>Dr. Gerardo Tinoco-Guerrero</b><br/>
         <sub>Ph.D. in Physical Engineering Sciences</sub>
       </td>
       <td>
-        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/🏢_SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
-        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/🎓_UMSNH-1A3A6B?style=for-the-badge"></a>
+        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
+        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/UMSNH-1A3A6B?style=for-the-badge"></a>
       </td>
       <td>
-        <a href="mailto:gerardo.tinoco@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a><br/>
+        <a href="mailto:gerardo.tinoco@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a><br/>
         <a href="https://orcid.org/0000-0003-3119-770X"><img alt="ORCID" src="https://img.shields.io/badge/ORCID-0000--0003--3119--770X-green?style=for-the-badge&logo=orcid"></a><br/>
         <a href="https://www.researchgate.net/profile/Gerardo-Tinoco-Guerrero"><img alt="ResearchGate" src="https://img.shields.io/badge/ResearchGate-teal?style=for-the-badge&logo=researchgate"></a>
       </td>
     </tr>
     <tr>
       <td align="center" width="140">
-        <img src="docs/team/jagt.webp" alt="Dr. J. Alberto Guzmán-Torres" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
+        <img src="static/images/team/jagt.webp" alt="Dr. J. Alberto Guzmán-Torres" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
       </td>
       <td>
-        <b>Dr. J. Alberto Guzmán-Torres</b> :mexico:<br/>
+        <b>Dr. J. Alberto Guzmán-Torres</b><br/>
         <sub>Ph.D. in Physical Engineering Sciences</sub>
       </td>
       <td>
-        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/🏢_SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
-        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/🎓_UMSNH-1A3A6B?style=for-the-badge"></a>
+        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
+        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/UMSNH-1A3A6B?style=for-the-badge"></a>
       </td>
       <td>
-        <a href="mailto:jose.alberto.guzman@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a><br/>
+        <a href="mailto:jose.alberto.guzman@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a><br/>
         <a href="https://orcid.org/0000-0002-9309-9390"><img alt="ORCID" src="https://img.shields.io/badge/ORCID-0000--0002--9309--9390-green?style=for-the-badge&logo=orcid"></a><br/>
         <a href="https://www.researchgate.net/profile/Jose-Guzman-Torres"><img alt="ResearchGate" src="https://img.shields.io/badge/ResearchGate-teal?style=for-the-badge&logo=researchgate"></a>
       </td>
     </tr>
     <tr>
       <td align="center" width="140">
-        <img src="docs/team/dmota.webp" alt="Dr. Francisco J. Domínguez-Mota" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
+        <img src="static/images/team/dmota.webp" alt="Dr. Francisco J. Domínguez-Mota" width="100" height="100" style="border-radius: 50%; border: 3px solid #38B2AC;">
       </td>
       <td>
-        <b>Dr. Francisco J. Domínguez-Mota</b> :mexico:<br/>
+        <b>Dr. Francisco J. Domínguez-Mota</b><br/>
         <sub>Ph.D. in Mathematical Sciences</sub>
       </td>
       <td>
-        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/🏢_SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
-        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/🎓_UMSNH-1A3A6B?style=for-the-badge"></a>
+        <a href="http://www.siiia.com.mx"><img alt="SIIIA MATH" src="https://img.shields.io/badge/SIIIA_MATH-0B1B3A?style=for-the-badge"></a><br/>
+        <a href="http://www.umich.mx"><img alt="UMSNH" src="https://img.shields.io/badge/UMSNH-1A3A6B?style=for-the-badge"></a>
       </td>
       <td>
-        <a href="mailto:francisco.mota@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a><br/>
+        <a href="mailto:francisco.mota@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a><br/>
         <a href="https://orcid.org/0000-0001-6837-172X"><img alt="ORCID" src="https://img.shields.io/badge/ORCID-0000--0001--6837--172X-green?style=for-the-badge&logo=orcid"></a><br/>
         <a href="https://www.researchgate.net/profile/Francisco-Dominguez-Mota"><img alt="ResearchGate" src="https://img.shields.io/badge/ResearchGate-teal?style=for-the-badge&logo=researchgate"></a>
       </td>
@@ -518,7 +512,7 @@ git checkout -b feature/your-feature-name
   </tbody>
 </table>
 
-### :handshake: Collaborators & Alumni
+### Collaborators & Alumni
 
 <table align="center" width="100%" cellspacing="0" cellpadding="8">
   <thead>
@@ -531,37 +525,37 @@ git checkout -b feature/your-feature-name
   <tbody>
     <tr>
       <td align="center" width="140">
-        <img src="docs/team/harias.webp" alt="Dr. Heriberto Arias-Rojas" width="100" height="100" style="border-radius: 50%; border: 3px solid #CA6702;">
+        <img src="static/images/team/harias.webp" alt="Dr. Heriberto Arias-Rojas" width="100" height="100" style="border-radius: 50%; border: 3px solid #CA6702;">
       </td>
       <td>
-        <b>Dr. Heriberto Arias-Rojas</b> :mexico:<br/>
+        <b>Dr. Heriberto Arias-Rojas</b><br/>
         <sub>Ph.D. in Physical Engineering Sciences</sub><br/>
         <br/>
-        <img alt="Collaborator" src="https://img.shields.io/badge/🤝_Collaborator-CA6702?style=for-the-badge">
+        <img alt="Collaborator" src="https://img.shields.io/badge/Collaborator-CA6702?style=for-the-badge">
       </td>
       <td>
-        <a href="mailto:heriberto.arias@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a><br/>
+        <a href="mailto:heriberto.arias@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a><br/>
         <a href="https://orcid.org/0000-0002-7641-8310"><img alt="ORCID" src="https://img.shields.io/badge/ORCID-0000--0002--7641--8310-green?style=for-the-badge&logo=orcid"></a>
       </td>
     </tr>
     <tr>
       <td align="center" width="140">
-        <img src="docs/team/gpj.webp" alt="Gabriela Pedraza-Jimenez" width="100" height="100" style="border-radius: 50%; border: 3px solid #2E8B57;">
+        <img src="static/images/team/gpj.webp" alt="Gabriela Pedraza-Jimenez" width="100" height="100" style="border-radius: 50%; border: 3px solid #2E8B57;">
       </td>
       <td>
         <b>Gabriela Pedraza-Jimenez</b><br/>
         <sub>Ph.D. in Physical Engineering Sciences</sub><br/>
         <br/>
-        <img alt="Alumni" src="https://img.shields.io/badge/🎓_Alumni-2E8B57?style=for-the-badge">
+        <img alt="Alumni" src="https://img.shields.io/badge/Alumni-2E8B57?style=for-the-badge">
       </td>
       <td>
-        <a href="mailto:2220157h@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a>
+        <a href="mailto:2220157h@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a>
       </td>
     </tr>
   </tbody>
 </table>
 
-### :mortar_board: Students
+### Students
 
 <table align="center" width="100%" cellspacing="0" cellpadding="8">
   <thead>
@@ -575,42 +569,40 @@ git checkout -b feature/your-feature-name
   <tbody>
     <tr>
       <td align="center" width="120">
-        <img src="docs/team/eci.webp" alt="Eli Chagolla-Inzunza" width="80" height="80" style="border-radius: 50%; border: 2px solid #8CAAE6;">
+        <img src="static/images/team/eci.webp" alt="Eli Chagolla-Inzunza" width="80" height="80" style="border-radius: 50%; border: 2px solid #8CAAE6;">
       </td>
       <td><b>Eli Chagolla-Inzunza</b></td>
       <td><img alt="Ph.D. Candidate" src="https://img.shields.io/badge/Ph.D._Candidate-8CAAE6?style=for-the-badge"></td>
-      <td><a href="mailto:1137626b@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a></td>
+      <td><a href="mailto:1137626b@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a></td>
     </tr>
     <tr>
       <td align="center" width="120">
-        <img src="docs/team/jlgf.webp" alt="Jorge L. González-Figueroa" width="80" height="80" style="border-radius: 50%; border: 2px solid #38B2AC;">
+        <img src="static/images/team/jlgf.webp" alt="Jorge L. González-Figueroa" width="80" height="80" style="border-radius: 50%; border: 2px solid #38B2AC;">
       </td>
       <td><b>Jorge L. González-Figueroa</b></td>
       <td><img alt="M.Sc. Student" src="https://img.shields.io/badge/M.Sc._Student-38B2AC?style=for-the-badge"></td>
-      <td><a href="mailto:1718717h@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a></td>
+      <td><a href="mailto:1718717h@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a></td>
     </tr>
     <tr>
       <td align="center" width="120">
-        <img src="docs/team/cnmb.webp" alt="C. Nolan Magaña-Barocio" width="80" height="80" style="border-radius: 50%; border: 2px solid #38B2AC;">
+        <img src="static/images/team/cnmb.webp" alt="C. Nolan Magaña-Barocio" width="80" height="80" style="border-radius: 50%; border: 2px solid #38B2AC;">
       </td>
       <td><b>C. Nolan Magaña-Barocio</b></td>
       <td><img alt="M.Sc. Student" src="https://img.shields.io/badge/M.Sc._Student-38B2AC?style=for-the-badge"></td>
-      <td><a href="mailto:1339846k@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a></td>
+      <td><a href="mailto:1339846k@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a></td>
     </tr>
     <tr>
       <td align="center" width="120">
-        <img src="docs/team/mgfl.webp" alt="Maria Goretti Fraga-Lopez" width="80" height="80" style="border-radius: 50%; border: 2px solid #2E8B57;">
+        <img src="static/images/team/mgfl.webp" alt="Maria Goretti Fraga-Lopez" width="80" height="80" style="border-radius: 50%; border: 2px solid #2E8B57;">
       </td>
       <td><b>Maria Goretti Fraga-Lopez</b></td>
       <td><img alt="Undergraduate" src="https://img.shields.io/badge/Undergraduate-2E8B57?style=for-the-badge"></td>
-      <td><a href="mailto:1702174b@umich.mx"><img alt="Email" src="https://img.shields.io/badge/📧_Email-blue?style=for-the-badge"></a></td>
+      <td><a href="mailto:1702174b@umich.mx"><img alt="Email" src="https://img.shields.io/badge/Email-blue?style=for-the-badge"></a></td>
     </tr>
   </tbody>
 </table>
 
----
-
-## :handshake: Institutional Partners & Acknowledgments
+## Institutional Partners & Acknowledgments
 
 <div align="center">
 
@@ -629,12 +621,12 @@ git checkout -b feature/your-feature-name
   <tbody>
     <tr>
       <td align="center">
-        <img src="docs/partners/umsnh.webp" alt="UMSNH Logo" height="60"><br/>
+        <img src="static/images/umsnh.webp" alt="UMSNH Logo" height="60"><br/>
         <br/>
-        <a href="http://www.umich.mx"><img alt="Website" src="https://img.shields.io/badge/🌐_Website-darkred?style=for-the-badge"></a>
+        <a href="http://www.umich.mx"><img alt="Website" src="https://img.shields.io/badge/Website-darkred?style=for-the-badge"></a>
       </td>
       <td>
-        <img alt="University" src="https://img.shields.io/badge/🎓_University-1A3A6B?style=for-the-badge"><br/>
+        <img alt="University" src="https://img.shields.io/badge/University-1A3A6B?style=for-the-badge"><br/>
         <br/>
         <sub>Michoacán, Mexico</sub>
       </td>
@@ -645,12 +637,12 @@ git checkout -b feature/your-feature-name
     </tr>
     <tr>
       <td align="center">
-        <img src="docs/partners/secihti.webp" alt="SECIHTI Logo" height="50"><br/>
+        <img src="static/images/secihti.webp" alt="SECIHTI Logo" height="50"><br/>
         <br/>
-        <a href="https://secihti.mx/"><img alt="Website" src="https://img.shields.io/badge/🌐_Website-darkgreen?style=for-the-badge"></a>
+        <a href="https://secihti.mx/"><img alt="Website" src="https://img.shields.io/badge/Website-darkgreen?style=for-the-badge"></a>
       </td>
       <td>
-        <img alt="Government" src="https://img.shields.io/badge/🏛️_Government-2D6A4F?style=for-the-badge"><br/>
+        <img alt="Government" src="https://img.shields.io/badge/Government-2D6A4F?style=for-the-badge"><br/>
         <br/>
         <sub>Federal, Mexico</sub>
       </td>
@@ -661,12 +653,12 @@ git checkout -b feature/your-feature-name
     </tr>
     <tr>
       <td align="center">
-        <img src="docs/partners/siiia_vertical.png" alt="SIIIA MATH Logo" height="60"><br/>
+        <img src="static/images/siiia_vertical.png" alt="SIIIA MATH Logo" height="60"><br/>
         <br/>
-        <a href="http://www.siiia.com.mx"><img alt="Website" src="https://img.shields.io/badge/🌐_Website-blue?style=for-the-badge"></a>
+        <a href="http://www.siiia.com.mx"><img alt="Website" src="https://img.shields.io/badge/Website-blue?style=for-the-badge"></a>
       </td>
       <td>
-        <img alt="Industry R&D" src="https://img.shields.io/badge/🏭_Industry_R&D-0B1B3A?style=for-the-badge"><br/>
+        <img alt="Industry R&D" src="https://img.shields.io/badge/Industry_R&D-0B1B3A?style=for-the-badge"><br/>
         <br/>
         <sub>Morelia, Mexico</sub>
       </td>
@@ -677,12 +669,12 @@ git checkout -b feature/your-feature-name
     </tr>
     <tr>
       <td align="center">
-        <img src="docs/partners/cimne.webp" alt="CIMNE Logo" height="60"><br/>
+        <img src="static/images/cimne.webp" alt="CIMNE Logo" height="60"><br/>
         <br/>
-        <a href="https://aulas.cimne.com/aula/aula-morelia/"><img alt="Website" src="https://img.shields.io/badge/🌐_Website-orange?style=for-the-badge"></a>
+        <a href="https://aulas.cimne.com/aula/aula-morelia/"><img alt="Website" src="https://img.shields.io/badge/Website-orange?style=for-the-badge"></a>
       </td>
       <td>
-        <img alt="Research Center" src="https://img.shields.io/badge/🌿_Research_Center-EE9B00?style=for-the-badge"><br/>
+        <img alt="Research Center" src="https://img.shields.io/badge/Research_Center-EE9B00?style=for-the-badge"><br/>
         <br/>
         <sub>Spain / Mexico</sub>
       </td>
@@ -696,50 +688,46 @@ git checkout -b feature/your-feature-name
 
 </div>
 
----
+## Scientific References
 
-## :books: Scientific References
-
-### :books: Core Publications (GFD / mGFD Background)
+### Core Publications (GFD / mGFD Background)
 
 1. **Tinoco-Guerrero, G.**, Domínguez-Mota, F. J., Guzmán-Torres, J. A., Pedraza-Jiménez, G., & Tinoco-Ruiz, J. G. (2025). *"mGFD: A meshless generalized finite difference method."* **Computers & Mathematics with Applications**.  
-   :link: **[View on ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S0898122125003232)**
+   **[View on ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S0898122125003232)**
 
 2. Pedraza-Jiménez, G., **Tinoco-Guerrero, G.**, Domínguez-Mota, F. J., Guzmán-Torres, J. A., & Tinoco-Ruiz, J. G. (2025). *"mGFD: CloudGenerator."* **Software Impacts**.  
-   :link: **[View on ScienceDirect](https://www.sciencedirect.com/science/article/pii/S266596382400109X)**
+   **[View on ScienceDirect](https://www.sciencedirect.com/science/article/pii/S266596382400109X)**
 
 3. **Tinoco-Guerrero, G.**, Domínguez-Mota, F. J., Guzmán-Torres, J. A., & Tinoco-Ruiz, J. G. (2022). *"Numerical Solution of Diffusion Equation using a Method of Lines and Generalized Finite Differences."* **Revista Internacional de Métodos Numéricos para Cálculo y Diseño en Ingeniería**, 38(2).  
-   :link: **[DOI: 10.23967/j.rimni.2022.06.003](http://dx.doi.org/10.23967/j.rimni.2022.06.003)**
+   **[DOI: 10.23967/j.rimni.2022.06.003](http://dx.doi.org/10.23967/j.rimni.2022.06.003)**
 
-### :trophy: Project Highlights
+### Key Results
 
 - **Contour-to-cloud pipeline**: interactive image-based contour extraction and multi-region management
 - **Cloud generation methods**: Regular (grid-like) and Natural (Poisson disk sampling) distributions
 - **Region-aware analysis**: neighbor computation constrained by region labels for disconnected domains and holes
 
----
-
-## :memo: Citation & License
+## Citation & License
 
 If you use this software in your research, please cite:
 
 ```bibtex
 @software{tinoco2026mGFD_cloudgenerator,
-  title={mGFD CloudGenerator 2.3: Web platform for generating 2D unstructured point clouds},
+  title={mGFD CloudGenerator 2.4: Web platform for generating 2D unstructured point clouds},
   author={Tinoco-Guerrero, Gerardo and 
           Domínguez-Mota, Francisco Javier and 
           Guzmán-Torres, José Alberto and
           Arias-Rojas, Heriberto},
   year={2026},
   institution={Universidad Michoacana de San Nicolás de Hidalgo},
-  organization={SIIIA MATH: Soluciones en ingeniería},
+  organization={SIIIA MATH: Soluciones en Ingeniería},
   url={https://github.com/gstinoco/mGFD_CloudGenerator},
-  version={2.3},
+  version={2.4},
   note={Web-based preprocessing tool for meshless mGFD workflows: image-to-contour extraction, multi-region handling, point-cloud generation (regular/Poisson), node classification, and region-constrained neighbor analysis}
 }
 ```
 
-### :page_facing_up: License
+### License
 
 This project is licensed under the **MIT License** - see the full license text below:
 
@@ -770,17 +758,15 @@ SOFTWARE.
 
 **Academic Use:** This software is developed for research and educational purposes. Commercial use is permitted under the MIT License terms.
 
----
-
-## :email: Contact & Support
+## Contact & Support
 
 <div align="center">
 
 *Contact channels, technical support, and collaboration opportunities*
 
-[![Issues](https://img.shields.io/badge/🧩-GitHub%20Issues-24292f?style=flat-square&logo=github)](https://github.com/gstinoco/mGFD_CloudGenerator/issues)
-[![Email](https://img.shields.io/badge/📧-Email%20Support-blue?style=flat-square)](mailto:gerardo.tinoco@umich.mx)
-[![Collaboration](https://img.shields.io/badge/🤝-Request%20Collaboration-2E8B57?style=flat-square)](mailto:gerardo.tinoco@umich.mx?subject=mGFD%20CloudGenerator%20Collaboration)
+[![Issues](https://img.shields.io/badge/GitHub%20Issues-24292f?style=flat-square&logo=github)](https://github.com/gstinoco/mGFD_CloudGenerator/issues)
+[![Email](https://img.shields.io/badge/Email%20Support-blue?style=flat-square)](mailto:gerardo.tinoco@umich.mx)
+[![Collaboration](https://img.shields.io/badge/Request%20Collaboration-2E8B57?style=flat-square)](mailto:gerardo.tinoco@umich.mx?subject=mGFD%20CloudGenerator%20Collaboration)
 
 </div>
 
@@ -793,9 +779,7 @@ SOFTWARE.
 
 *Affiliations*: [SIIIA MATH](http://www.siiia.com.mx) • [UMSNH](http://www.umich.mx)
 
----
-
-## :speech_balloon: FAQ
+## FAQ
 
 <details>
   <summary><b>Which image formats are supported?</b></summary>
@@ -826,8 +810,6 @@ SOFTWARE.
   <br/>
   Use the BibTeX entry in the Citation section and the referenced DOI in Scientific References.
 </details>
-
----
 
 <div align="center">
 

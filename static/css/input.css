@@ -16,7 +16,7 @@ Credits:
         Secretary of Science, Humanities, Technology and Innovation, SECIHTI (Secretaria de Ciencia, Humanidades, Tecnología e Innovación). México.
         Coordination of Scientific Research, CIC-UMSNH (Coordinación de la Investigación Científica de la Universidad Michoacana de San Nicolás de Hidalgo, CIC-UMSNH). México.
         Aula CIMNE-Morelia. México.
-        SIIIA-MATH: Soluciones de Ingeniería. México.
+        SIIIA MATH: Soluciones en Ingeniería. México.
 
 Date:
     August, 2025.
@@ -231,21 +231,20 @@ Last Modification:
 
     /* Toolbar active states for visual feedback */
     button.active {
-        background-color: rgba(255, 255, 255, 0.15) !important;
-        color: white !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        @apply bg-black/10 text-black dark:bg-white/15 dark:text-white shadow-[inset_0_0_0_1px_rgba(0,0,0,0.2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)];
     }
-    
+
+    #printModeBtn.active,
+    #colorModeBtn.active {
+        @apply bg-indigo-600/15 dark:bg-indigo-500/20 border-indigo-500/50 text-indigo-700 dark:text-indigo-300 shadow-[inset_0_0_0_1px_rgba(99,102,241,0.35)];
+    }
+
     #toolAdd.active {
-        background-color: rgba(74, 222, 128, 0.15) !important;
-        color: #4ade80 !important;
-        box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.3);
+        @apply bg-green-500/15 text-green-700 dark:text-green-400 shadow-[inset_0_0_0_1px_rgba(34,197,94,0.4)];
     }
-    
+
     #toolDelete.active {
-        background-color: rgba(248, 113, 113, 0.15) !important;
-        color: #f87171 !important;
-        box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.3);
+        @apply bg-red-500/15 text-red-700 dark:text-red-400 shadow-[inset_0_0_0_1px_rgba(239,68,68,0.4)];
     }
 
     /* Input Number Spinners and Tooltips */
@@ -260,8 +259,8 @@ Last Modification:
     .tooltip {
         position: relative;
     }
-    .tooltip:hover::after {
-        content: attr(title);
+    .tooltip[data-tooltip]:hover::after {
+        content: attr(data-tooltip);
         position: absolute;
         bottom: 100%;
         left: 50%;
@@ -289,6 +288,31 @@ Last Modification:
         transform: translateY(0);
     }
   }
+
+  @keyframes floatAurora1 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(4%, 6%) scale(1.06);
+    }
+  }
+
+  @keyframes floatAurora2 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-5%, -4%) scale(1.08);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orb-1,
+    .orb-2 {
+        animation: none !important;
+    }
 }
 
 /* Custom Scrollbar for Workspace */

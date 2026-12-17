@@ -1,0 +1,426 @@
+<!--
+neighbors.html — NeighborsCalculator Module Template
+
+Overview:
+    Provides CSV upload and neighbor count configuration, interactive connectivity
+    canvas inspection, inline nvec recalculation without re-uploading, and
+    downloadable neighbors CSV + PNG/SVG connectivity plots.
+
+Credits:
+    All the codes presented below were developed by:
+        Dr. Gerardo Tinoco-Guerrero
+        Dr. Francisco Javier Domínguez-Mota
+        Dr. José Alberto Guzmán-Torres
+        Universidad Michoacana de San Nicolás de Hidalgo
+        gerardo.tinoco@umich.mx
+
+    With the funding of:
+        Secretary of Science, Humanities, Technology and Innovation, SECIHTI (Secretaria de Ciencia, Humanidades, Tecnología e Innovación). México.
+        Coordination of Scientific Research, CIC-UMSNH (Coordinación de la Investigación Científica de la Universidad Michoacana de San Nicolás de Hidalgo, CIC-UMSNH). México.
+        Aula CIMNE-Morelia. México.
+        SIIIA MATH: Soluciones en Ingeniería. México.
+
+Date:
+    August, 2025.
+Last Modification:
+    December, 2026.
+-->
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-32 pb-24 md:pt-48 md:pb-40 bg-apple-light dark:bg-black min-h-screen flex items-center justify-center">
+    <!-- Animated Background Canvas -->
+    <canvas id="cloud-bg-canvas" class="absolute inset-0 z-0 opacity-40"></canvas>
+
+    <!-- Background Glows -->
+    <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-indigo-600/20 dark:bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2"></div>
+    <div class="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-blue-500/20 dark:bg-blue-500/10 rounded-full blur-[100px] pointer-events-none translate-y-1/3"></div>
+
+    <div class="mx-auto max-w-7xl px-6 text-center relative z-10 w-full">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/20 bg-black/5 dark:bg-white/5 backdrop-blur-md px-4 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 mb-8 opacity-0 animate-[fade-in-up_0.8s_ease-out_forwards]">
+            <span class="flex h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,1)]"></span>
+            {{ _('NeighborsCalculator Module') }}
+        </div>
+
+        <!-- Main Typography -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-black dark:text-white mb-6 max-w-5xl mx-auto drop-shadow-2xl leading-tight opacity-0 animate-[fade-in-up_1s_ease-out_0.2s_forwards]">
+            {{ _('Connect nodes.') }} <br class="hidden md:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:via-blue-400 dark:to-white">{{ _('Define topologies.') }}</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed opacity-0 animate-[fade-in-up_1s_ease-out_0.4s_forwards]">
+            {{ _('Calculate neighbors for your point clouds with strict region isolation. Upload CSV files to generate neighbor lists and visualize the results.') }}
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="flex flex-wrap justify-center gap-3 md:gap-6 opacity-0 animate-[fade-in-up_1s_ease-out_0.6s_forwards]">
+            <div class="flex items-center gap-2 rounded-full bg-white/50 dark:bg-white/5 border border-black/10 dark:border-white/10 px-5 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 backdrop-blur-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10">
+                <i class="fas fa-project-diagram text-indigo-600 dark:text-indigo-400"></i> {{ _('Topology Map') }}
+            </div>
+            <div class="flex items-center gap-2 rounded-full bg-white/50 dark:bg-white/5 border border-black/10 dark:border-white/10 px-5 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 backdrop-blur-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10">
+                <i class="fas fa-calculator text-blue-600 dark:text-blue-400"></i> {{ _('Distances Computation') }}
+            </div>
+            <div class="flex items-center gap-2 rounded-full bg-white/50 dark:bg-white/5 border border-black/10 dark:border-white/10 px-5 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 backdrop-blur-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10">
+                <i class="fas fa-file-export text-purple-600 dark:text-purple-400"></i> {{ _('Data Export') }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Fade out bottom -->
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-gray-100 dark:from-black to-transparent z-10 pointer-events-none"></div>
+</section>
+
+<!-- Main Application Section -->
+<section id="uploadSectionContainer" class="py-12 md:py-24 bg-gray-100 dark:bg-[#0a0a0a] min-h-[60vh] relative z-10 flex items-center justify-center opacity-0 animate-[fade-in-up_1s_ease-out_0.2s_forwards]">
+    <div class="mx-auto w-full max-w-7xl px-6">
+
+        <!-- Upload Workspace -->
+        <div id="uploadWorkspace" class="premium-card bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 p-8 md:p-12 mb-12 shadow-xl dark:shadow-2xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-black dark:text-white mb-3">{{ _('Neighborhood Settings') }}</h2>
+                <p class="text-gray-600 dark:text-gray-400">{{ _('Configure connections and upload your dataset') }}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Dropzone side -->
+                <div class="flex flex-col">
+                    <div id="uploadZone" class="group relative flex flex-col items-center justify-center w-full flex-grow min-h-[280px] border-2 border-dashed border-black/20 dark:border-white/20 rounded-2xl bg-black/5 dark:bg-black/40 transition-all hover:bg-black/10 dark:hover:bg-white/5 hover:border-blue-500/50 cursor-pointer overflow-hidden">
+
+                        <div id="uploadContent" class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4 w-full h-full">
+                            <div class="h-16 w-16 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-blue-200 dark:border-blue-500/20">
+                                <i id="uploadIcon" class="fas fa-network-wired text-3xl text-blue-600 dark:text-blue-400 group-hover:text-blue-500 dark:group-hover:text-blue-300"></i>
+                            </div>
+                            <h3 id="uploadTitle" class="mb-2 text-base font-semibold text-black dark:text-white">{{ _('Drop your CSV file here') }}</h3>
+                            <p id="uploadSubtitle" class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ _('or click to browse files') }}</p>
+                            <div class="flex gap-3 justify-center">
+                                <span class="px-3 py-1.5 rounded-full bg-white dark:bg-white/5 text-xs font-mono text-gray-600 dark:text-gray-300 border border-black/10 dark:border-white/10 shadow-sm dark:shadow-none">CSV</span>
+                                <span class="px-3 py-1.5 rounded-full bg-white dark:bg-white/5 text-xs font-mono text-gray-600 dark:text-gray-300 border border-black/10 dark:border-white/10 shadow-sm dark:shadow-none">{{ _('Max %(max_mb)dMB', max_mb=MAX_UPLOAD_MB) }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress state -->
+                        <div id="uploadProgress" class="relative z-10 hidden py-8 text-center flex-col items-center justify-center w-full h-full">
+                            <div class="relative w-20 h-20 mx-auto mb-6">
+                                <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="4" class="dark:stroke-[rgba(255,255,255,0.1)]"></circle>
+                                    <circle class="progress-ring-circle transition-all duration-300 ease-out" style="transform-origin: 40px 40px;"
+                                            cx="40" cy="40" r="36" fill="none" stroke="#3b82f6" stroke-width="4"
+                                            stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span id="progressText" class="text-lg font-bold text-black dark:text-white font-mono">0%</span>
+                                </div>
+                            </div>
+                            <p id="progressMessage" class="text-lg font-bold text-gray-700 dark:text-gray-300">{{ _('Calculating Neighbors...') }}</p>
+                        </div>
+
+                        <!-- Success state -->
+                        <div id="uploadSuccess" class="relative z-10 hidden py-8 text-center flex-col items-center justify-center w-full h-full">
+                            <div class="h-16 w-16 mx-auto rounded-2xl bg-green-100 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 flex items-center justify-center text-green-600 dark:text-green-400 mb-6">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <h3 id="successTitle" class="text-lg font-bold text-black dark:text-white mb-2">{{ _('Calculation Complete!') }}</h3>
+                            <p id="uploadedFileName" class="text-green-600 dark:text-green-400">{{ _('Results generated successfully') }}</p>
+                        </div>
+
+                        <!-- Error state -->
+                        <div id="uploadError" class="relative z-10 hidden py-8 text-center flex-col items-center justify-center w-full h-full">
+                            <div class="h-16 w-16 mx-auto rounded-2xl bg-red-100 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-6">
+                                <i class="fas fa-exclamation-triangle text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-black dark:text-white mb-2">{{ _('Calculation Failed') }}</h3>
+                            <p id="errorMessage" class="text-red-600 dark:text-red-400">{{ _('Please try again') }}</p>
+                            <button type="button" id="retryBtn" class="mt-4 px-4 py-2 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-black dark:text-white text-sm transition-colors border border-black/10 dark:border-transparent">{{ _('Try Again') }}</button>
+                        </div>
+
+                        <input type="file" id="csvFileInput" name="file" accept=".csv" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Info side -->
+                <div class="flex flex-col justify-center">
+                    <div class="bg-gray-50 dark:bg-black/40 rounded-2xl p-6 border border-black/10 dark:border-white/5 mb-4 shadow-inner dark:shadow-none">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-black dark:text-white font-medium">{{ _('Nearest Neighbors') }}</h3>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">{{ _('Connections per node') }}</p>
+                            </div>
+                            <div class="flex items-center bg-white dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500/50 transition-all shadow-sm dark:shadow-none">
+                                <span class="px-3 py-2 text-blue-600 dark:text-blue-300 font-mono font-bold border-r border-black/10 dark:border-white/10">n = </span>
+                                <input type="number" id="numNeighbors" value="9" min="1" max="100" class="w-20 bg-transparent text-black dark:text-white px-3 py-2 font-mono text-lg font-bold outline-none text-center appearance-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-black/40 rounded-2xl p-6 border border-black/10 dark:border-white/5 shadow-inner dark:shadow-none">
+                        <h3 class="text-base font-semibold text-black dark:text-white mb-4">{{ _('Mathematical Foundations') }}</h3>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 mb-4">{{ _('The meshless Generalized Finite Difference (mGFD) method relies on a Taylor polynomial expansion to approximate derivatives over a cloud of points. To keep the resulting linear system algebraically determined, you must select enough nearest neighbors for the chosen polynomial degree.') }}</p>
+
+                        <div class="p-3 rounded-lg bg-white dark:bg-white/5 border border-black/5 dark:border-white/5 mb-3 flex flex-col gap-1 shadow-sm dark:shadow-none">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ _('Minimum recommended:') }}</span>
+                                <div class="text-sm font-bold text-indigo-600 dark:text-indigo-400 font-mono">
+                                    n &ge; (m+1)(m+2)/2
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-gray-500 dark:text-gray-500 text-right">{{ _('where m = polynomial degree') }}</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg bg-white dark:bg-black border border-black/10 dark:border-white/5 border-l-2 border-l-indigo-500 shadow-sm dark:shadow-none">
+                                <h4 class="text-black dark:text-white font-semibold text-xs mb-1">m = 2</h4>
+                                <p class="text-[10px] text-gray-600 dark:text-gray-400">{{ _('At least n = 6 neighbors') }}</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-white dark:bg-black border border-black/10 dark:border-white/5 border-l-2 border-l-purple-500 shadow-sm dark:shadow-none">
+                                <h4 class="text-black dark:text-white font-semibold text-xs mb-1">m = 3</h4>
+                                <p class="text-[10px] text-gray-600 dark:text-gray-400">{{ _('At least n = 10 neighbors') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="hidden flex flex-col gap-6 opacity-0 transition-opacity duration-700">
+            <!-- Stats Row -->
+            <div id="statsContainer" class="flex flex-wrap gap-4">
+                <!-- Stats injected by JS -->
+            </div>
+
+            <!-- Visualization Canvas Card -->
+            <div class="premium-card bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 overflow-hidden flex flex-col rounded-2xl shadow-xl dark:shadow-2xl p-0">
+                <!-- Toolbar -->
+                <div class="bg-gray-50 dark:bg-black/60 border-b border-black/10 dark:border-white/10 p-3 flex flex-wrap justify-between items-center gap-3 z-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center border border-indigo-200 dark:border-indigo-500/30">
+                            <i class="fas fa-project-diagram text-indigo-600 dark:text-indigo-400 text-sm"></i>
+                        </div>
+                        <h3 class="text-black dark:text-white font-medium">{{ _('Neighbors Visualization') }}</h3>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center bg-white dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-lg overflow-hidden">
+                            <span class="px-2.5 py-1.5 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 border-r border-black/10 dark:border-white/10">n =</span>
+                            <input type="number" id="resultNumNeighbors" value="9" min="1" max="100"
+                                class="w-14 bg-transparent text-black dark:text-white px-2 py-1.5 font-mono text-xs font-bold outline-none text-center appearance-none">
+                        </div>
+                        <button type="button" id="btnRecalculate"
+                            class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5">
+                            <i class="fas fa-sync-alt"></i> {{ _('Recalculate') }}
+                        </button>
+                        <button type="button" id="btnNewFile"
+                            class="px-3.5 py-2 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 text-black dark:text-white text-xs font-medium transition-colors flex items-center gap-1.5">
+                            <i class="fas fa-upload"></i> {{ _('Upload New File') }}
+                        </button>
+                        <button type="button" id="btnResetView" class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors tooltip" data-tooltip="{{ _('Reset View') }}" aria-label="{{ _('Reset View') }}">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="relative w-full bg-gray-100 dark:bg-[#050505] shadow-inner dark:shadow-none overflow-hidden" style="height: 70vh; min-height: 600px;" id="canvasContainer">
+                    <!-- Region Color Legend -->
+                    <div id="regionLegend" class="hidden absolute top-4 left-4 bg-white/90 dark:bg-black/70 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-xl p-3 z-10 max-w-[230px] shadow-lg dark:shadow-2xl pointer-events-none">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">{{ _('Regions') }}</div>
+                        <div id="regionLegendItems" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <!-- Metrics Overlay -->
+                    <div class="absolute top-4 right-4 bg-white/90 dark:bg-black/70 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-xl p-4 z-10 min-w-[200px] shadow-lg dark:shadow-2xl">
+                        <div class="space-y-3 font-mono text-sm">
+                            <div class="flex justify-between items-center gap-4">
+                                <span class="text-gray-600 dark:text-gray-400">{{ _('Central Node:') }}</span>
+                                <strong id="centerIdDisplay" class="text-red-600 dark:text-red-400">{{ _('None') }}</strong>
+                            </div>
+                            <div class="flex justify-between items-center gap-4">
+                                <span class="text-gray-600 dark:text-gray-400">{{ _('Region:') }}</span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span id="regionColorSwatch" class="hidden inline-block w-2.5 h-2.5 rounded-full border border-black/20 dark:border-white/30"></span>
+                                    <strong id="regionDisplay" class="text-blue-600 dark:text-blue-400">-</strong>
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center gap-4">
+                                <span class="text-gray-600 dark:text-gray-400">{{ _('Neighbors:') }}</span>
+                                <strong id="neighborsFoundDisplay" class="text-green-600 dark:text-green-400">0</strong>
+                            </div>
+                            <div class="h-px w-full bg-black/10 dark:bg-white/10 my-2"></div>
+                            <div class="flex justify-between items-center gap-4 text-xs">
+                                <span class="text-gray-500">{{ _('Cursor:') }}</span>
+                                <strong id="coordinatesDisplay" class="text-gray-700 dark:text-gray-300">X: 0.00, Y: 0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="cloudCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
+
+                <!-- Bottom Export Bar -->
+                <div class="bg-gray-50 dark:bg-black/60 border-t border-black/10 dark:border-white/10 p-4 flex flex-col md:flex-row justify-between items-center gap-4 z-20">
+                    <div class="flex gap-3">
+                        <label class="cursor-pointer">
+                            <input type="checkbox" id="toggleColorRegions" class="hidden" checked>
+                            <span id="colorModeBtn" class="active flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300 text-sm font-medium transition-colors shadow-sm dark:shadow-none">
+                                <i class="fas fa-palette"></i> {{ _('Colors') }}
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a id="downloadNeighbors" href="#" download class="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors shadow-[0_0_15px_rgba(79,70,229,0.4)]">
+                            <i class="fas fa-download"></i> {{ _('Download Neighbors CSV') }}
+                        </a>
+                        <a id="downloadNeighborsPng" href="#" download class="hidden flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 text-black dark:text-white text-sm font-medium transition-colors">
+                            <i class="fas fa-image text-purple-600 dark:text-purple-400"></i> {{ _('Download PNG') }}
+                        </a>
+                        <a id="downloadNeighborsSvg" href="#" download class="hidden flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 text-black dark:text-white text-sm font-medium transition-colors">
+                            <i class="fas fa-vector-square text-teal-600 dark:text-teal-400"></i> {{ _('Download SVG') }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="i18n-data" type="application/json">
+    {
+        "dropCsvHereHover": {{ _('Drop your CSV file here') | tojson }},
+        "processFileImmediately": {{ _('We will process your file immediately') | tojson }},
+        "dropCsvHere": {{ _('Drop your CSV file here') | tojson }},
+        "clickToBrowse": {{ _('or click to browse files') | tojson }},
+        "invalidFile": {{ _('Invalid File') | tojson }},
+        "selectCsvFile": {{ _('Please select a CSV file.') | tojson }},
+        "fileTooLarge": {{ _('File too large') | tojson }},
+        "calculatingNeighbors": {{ _('Calculating Neighbors...') | tojson }},
+        "uploadFailed": {{ _('Calculation Failed') | tojson }},
+        "uploadSuccessful": {{ _('Upload Successful!') | tojson }},
+        "calculationComplete": {{ _('Calculation Complete!') | tojson }},
+        "resultsGenerated": {{ _('Results generated successfully') | tojson }},
+        "pleaseTryAgain": {{ _('Please try again') | tojson }},
+        "totalPoints": {{ _('Total Points') | tojson }},
+        "regions": {{ _('Regions') | tojson }},
+        "avgNeighbors": {{ _('Avg Neighbors') | tojson }},
+        "maxNeighbors": {{ _('Max Neighbors') | tojson }},
+        "none": {{ _('None') | tojson }},
+        "invalidNvec": {{ _('Please enter a valid number of neighbors (1 to 100).') | tojson }},
+        "fileMustBeSmallerTemplate": {{ _('File must be smaller than {size}.') | tojson }},
+        "uploadingFileTemplate": {{ _('Uploading {filename}...') | tojson }}
+    }
+</script>
+<script>
+    const BASE_URL = {{ url_for('main.home').rstrip('/') | tojson }};
+    window.I18N = JSON.parse(document.getElementById('i18n-data').textContent);
+</script>
+<script src="{{ url_for('static', filename='js/core/utils.js') }}?v={{ APP_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/pages/neighbors.js') }}?v={{ APP_VERSION }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('cloud-bg-canvas');
+        if (!canvas) return;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let points = [];
+        let animId = null;
+        let isVisible = true;
+        let activeNodeIndex = -1;
+        let lastChangeTime = 0;
+        const K = 6;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initPoints();
+        }
+
+        function initPoints() {
+            points = [];
+            const numPoints = Math.min(Math.floor((width * height) / 9000), 160);
+            for (let i = 0; i < numPoints; i++) {
+                points.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    vy: (Math.random() - 0.5) * 0.2,
+                    radius: Math.random() * 2.5 + 1.0
+                });
+            }
+        }
+
+        function draw(timestamp) {
+            if (!isVisible) {
+                animId = null;
+                return;
+            }
+            ctx.clearRect(0, 0, width, height);
+
+            if (!lastChangeTime || (timestamp && timestamp - lastChangeTime > 2500)) {
+                activeNodeIndex = Math.floor(Math.random() * points.length);
+                lastChangeTime = timestamp || performance.now();
+            }
+
+            points.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+            });
+
+            if (activeNodeIndex >= 0 && points[activeNodeIndex]) {
+                const center = points[activeNodeIndex];
+                const distances = points.map((p, i) => {
+                    if (i === activeNodeIndex) return { i, d: Infinity };
+                    const dx = p.x - center.x;
+                    const dy = p.y - center.y;
+                    return { i, d: dx * dx + dy * dy };
+                });
+
+                distances.sort((a, b) => a.d - b.d);
+                const nearest = distances.slice(0, K);
+
+                ctx.lineWidth = 1.5;
+                nearest.forEach(n => {
+                    const neighbor = points[n.i];
+                    if (!neighbor) return;
+                    ctx.beginPath();
+                    ctx.moveTo(center.x, center.y);
+                    ctx.lineTo(neighbor.x, neighbor.y);
+                    ctx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+                    ctx.stroke();
+                });
+            }
+
+            points.forEach((p, i) => {
+                ctx.beginPath();
+                const isCenter = i === activeNodeIndex;
+                ctx.arc(p.x, p.y, isCenter ? p.radius * 2 : p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = isCenter ? 'rgba(239, 68, 68, 0.9)' : 'rgba(99, 102, 241, 0.4)';
+                ctx.fill();
+            });
+
+            animId = requestAnimationFrame(draw);
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                isVisible = entries[0].isIntersecting;
+                if (isVisible && animId === null) animId = requestAnimationFrame(draw);
+            });
+            observer.observe(canvas);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animId = requestAnimationFrame(draw);
+    });
+</script>
+{% endblock %}
