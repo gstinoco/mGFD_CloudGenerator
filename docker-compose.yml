@@ -13,6 +13,7 @@ services:
       - FLASK_ENV=production
       - PYTHONUNBUFFERED=1
       - SCRIPT_NAME=${SCRIPT_NAME:-}
+      - SITE_URL=${SITE_URL:-}
       - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
       - FILE_CLEANUP_INTERVAL=${FILE_CLEANUP_INTERVAL:-1800}
       - FILE_MAX_AGE=${FILE_MAX_AGE:-3600}

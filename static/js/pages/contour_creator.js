@@ -851,71 +851,71 @@ function updateRegionsList() {
         const deleteTitle   = Utils.escapeHtml(window.I18N.deleteRegion || 'Delete region');
 
         return `
-            <div class="bg-gray-50 dark:bg-[#111] rounded-2xl border ${region.visible ? 'border-black/10 dark:border-white/10' : 'border-black/5 dark:border-white/5 opacity-60'} overflow-hidden shadow-md dark:shadow-xl hover:border-black/20 dark:hover:border-white/20 transition-all flex flex-col h-full group">
+            <div class="bg-slate-50 dark:bg-surface-darkCard rounded-2xl border ${region.visible ? 'border-slate-200 dark:border-slate-700' : 'border-slate-200/60 dark:border-slate-800 opacity-60'} overflow-hidden shadow-md dark:shadow-xl hover:border-sky-400/50 transition-all flex flex-col h-full group">
                 <!-- Header -->
-                <div class="p-4 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-white dark:bg-white/[0.02]">
+                <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-surface-darkElevated">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-3 h-3 rounded-full shrink-0" style="background: ${region.color}; box-shadow: 0 0 10px ${region.color}80;"></div>
-                        <h4 class="font-bold text-black dark:text-white truncate max-w-[140px] md:max-w-[180px]" title="${safeName}">${safeName}</h4>
+                        <h4 class="font-bold text-slate-900 dark:text-white truncate max-w-[140px] md:max-w-[180px]" title="${safeName}">${safeName}</h4>
                     </div>
-                    <span class="text-xs font-mono bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-300 px-2.5 py-1 rounded-md shrink-0">${pointCount} pts</span>
+                    <span class="text-xs font-mono bg-slate-100 dark:bg-surface-darkCard border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-md shrink-0">${pointCount} pts</span>
                 </div>
 
                 <!-- Body -->
                 <div class="p-4 flex-1 space-y-4">
                     <div>
                         <div class="flex items-center justify-between mb-3 text-sm">
-                            <span class="text-gray-600 dark:text-gray-400 font-medium"><i class="fas fa-compress-arrows-alt text-blue-600 dark:text-blue-400/80 mr-1.5"></i> ${Utils.escapeHtml(window.I18N.nodeRetention || 'Node Retention')}</span>
-                            <span id="smoothing-val-${index}" class="font-mono text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-500/10 px-2 py-0.5 rounded">${smoothingPct}%</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium"><i class="fas fa-compress-arrows-alt text-sky-600 dark:text-sky-400/80 mr-1.5" aria-hidden="true"></i> ${Utils.escapeHtml(window.I18N.nodeRetention || 'Node Retention')}</span>
+                            <span id="smoothing-val-${index}" class="font-mono text-sky-700 dark:text-sky-300 bg-sky-100 dark:bg-sky-500/10 px-2 py-0.5 rounded">${smoothingPct}%</span>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <input type="range" id="regionDensity_${index}" class="flex-1 accent-blue-600 dark:accent-blue-500 h-1.5 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer"
+                            <input type="range" id="regionDensity_${index}" class="flex-1 accent-sky-600 dark:accent-sky-400 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"
                                 min="1" max="100" step="0.01" value="${region.smoothing || 100}"
                                 oninput="document.getElementById('smoothing-val-${index}').textContent = parseFloat(this.value).toFixed(2) + '%'"
                                 onchange="applyRegionSmoothingPercentage(${index}, this.value)">
 
-                            <div class="flex items-center gap-1.5 bg-white dark:bg-black/40 px-2 py-1 rounded-lg border border-black/10 dark:border-white/10">
+                            <div class="flex items-center gap-1.5 bg-white dark:bg-surface-darkCanvas px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
                                 <input type="number" id="regionDensityExact_${index}"
-                                    class="w-14 bg-transparent text-center text-black dark:text-white font-mono text-sm outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    class="w-14 bg-transparent text-center text-slate-900 dark:text-white font-mono text-sm outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                     min="3" max="${maxPts}"
                                     value="${region.targetPointsCount || pointCount}"
                                     onchange="applyRegionSmoothingExact(${index}, this.value)">
-                                <span class="text-xs text-gray-500 font-medium">${Utils.escapeHtml(window.I18N.nodesText || 'nodes')}</span>
+                                <span class="text-xs text-slate-500 font-medium">${Utils.escapeHtml(window.I18N.nodesText || 'nodes')}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Live Geometric Metrics -->
-                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-black/5 dark:border-white/5 text-center font-mono text-[11px]">
-                        <div class="rounded-lg bg-white dark:bg-black/30 p-2 border border-black/5 dark:border-white/5">
-                            <div class="text-[10px] text-gray-500 uppercase">${Utils.escapeHtml(window.I18N.areaLabel || 'Area')}</div>
-                            <div class="text-black dark:text-white font-semibold mt-0.5">${metrics.area.toFixed(4)}</div>
+                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 text-center font-mono text-[11px]">
+                        <div class="rounded-lg bg-white dark:bg-surface-darkCanvas p-2 border border-slate-200 dark:border-slate-800">
+                            <div class="text-[10px] text-slate-500 uppercase">${Utils.escapeHtml(window.I18N.areaLabel || 'Area')}</div>
+                            <div class="text-slate-900 dark:text-white font-semibold mt-0.5">${metrics.area.toFixed(4)}</div>
                         </div>
-                        <div class="rounded-lg bg-white dark:bg-black/30 p-2 border border-black/5 dark:border-white/5">
-                            <div class="text-[10px] text-gray-500 uppercase">${Utils.escapeHtml(window.I18N.perimeterLabel || 'Perimeter')}</div>
-                            <div class="text-black dark:text-white font-semibold mt-0.5">${metrics.perimeter.toFixed(4)}</div>
+                        <div class="rounded-lg bg-white dark:bg-surface-darkCanvas p-2 border border-slate-200 dark:border-slate-800">
+                            <div class="text-[10px] text-slate-500 uppercase">${Utils.escapeHtml(window.I18N.perimeterLabel || 'Perimeter')}</div>
+                            <div class="text-slate-900 dark:text-white font-semibold mt-0.5">${metrics.perimeter.toFixed(4)}</div>
                         </div>
-                        <div class="rounded-lg bg-white dark:bg-black/30 p-2 border border-black/5 dark:border-white/5">
-                            <div class="text-[10px] text-gray-500 uppercase">${Utils.escapeHtml(window.I18N.centroidLabel || 'Centroid')}</div>
-                            <div class="text-black dark:text-white font-semibold mt-0.5">${metrics.centroidX.toFixed(2)}, ${metrics.centroidY.toFixed(2)}</div>
+                        <div class="rounded-lg bg-white dark:bg-surface-darkCanvas p-2 border border-slate-200 dark:border-slate-800">
+                            <div class="text-[10px] text-slate-500 uppercase">${Utils.escapeHtml(window.I18N.centroidLabel || 'Centroid')}</div>
+                            <div class="text-slate-900 dark:text-white font-semibold mt-0.5">${metrics.centroidX.toFixed(2)}, ${metrics.centroidY.toFixed(2)}</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Actions -->
-                <div class="grid grid-cols-3 divide-x divide-black/5 dark:divide-white/5 border-t border-black/5 dark:border-white/5 bg-white dark:bg-black/20">
-                    <button type="button" class="py-3 flex items-center justify-center text-gray-500 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${region.visible ? 'text-blue-600 dark:text-blue-400' : ''}"
+                <div class="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-darkElevated">
+                    <button type="button" class="py-3 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${region.visible ? 'text-sky-600 dark:text-sky-400' : ''}"
                         onclick="toggleRegion(${index})" title="${toggleTitle}" aria-label="${toggleTitle}">
-                        <i class="fas ${region.visible ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                        <i class="fas ${region.visible ? 'fa-eye' : 'fa-eye-slash'}" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="py-3 flex items-center justify-center text-gray-500 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-400/10 transition-colors"
+                    <button type="button" class="py-3 flex items-center justify-center text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-400/10 transition-colors"
                         onclick="exportSingleRegion(${index})" title="${exportTitle}" aria-label="${exportTitle}">
-                        <i class="fas fa-download"></i>
+                        <i class="fas fa-download" aria-hidden="true"></i>
                     </button>
-                    <button type="button" class="py-3 flex items-center justify-center text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-400/10 transition-colors"
+                    <button type="button" class="py-3 flex items-center justify-center text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-400/10 transition-colors"
                         onclick="deleteRegion(${index})" title="${deleteTitle}" aria-label="${deleteTitle}">
-                        <i class="fas fa-trash-alt"></i>
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>

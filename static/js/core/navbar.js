@@ -87,18 +87,25 @@ document.addEventListener('DOMContentLoaded', function () {                     
      @since 2025-05-01
      @lastModified 2026-01-21
      */
+    function setMenuOpen(isOpen) {                                                                                                       // Sync active classes, scroll lock, and ARIA expanded state
+        if (!navToggle || !navMenu) return;
+        navToggle.classList.toggle('active', isOpen);
+        navMenu.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
     if (navToggle && navMenu) {                                                                                                        // Evaluate boolean condition check logic
         navToggle.addEventListener('click', function () {                                                                              // Bind event listener DOM state
-            navToggle.classList.toggle('active');                                                                                      // Modify element class list collection
-            navMenu.classList.toggle('active');                                                                                        // Modify element class list collection
+            setMenuOpen(!navMenu.classList.contains('active'));
+        });
 
-                                                                                                                                       // Prevent body scroll when menu is open
-            if (navMenu.classList.contains('active')) {                                                                                // Evaluate boolean condition check logic
-                document.body.style.overflow = 'hidden';                                                                               // Modify element visual style property
-            } else {                                                                                                                   // Terminate block scope execution context
-                document.body.style.overflow = '';                                                                                     // Modify element visual style property
-            }                                                                                                                          // Terminate block scope execution context
-        });                                                                                                                            // Terminate block scope execution context
+        document.addEventListener('keydown', function (e) {                                                                            // Allow closing mobile drawer with Escape
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenuOpen(false);
+                navToggle.focus();
+            }
+        });
     }                                                                                                                                  // Terminate block scope execution context
 
     /*
@@ -120,9 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {                     
     navLinks.forEach(link => {                                                                                                         // Execute sequential evaluation stream node
         link.addEventListener('click', function () {                                                                                   // Bind event listener DOM state
             if (window.innerWidth <= 1280) {                                                                                            // Evaluate boolean condition check logic
-                navToggle.classList.remove('active');                                                                                  // Modify element class list collection
-                navMenu.classList.remove('active');                                                                                    // Modify element class list collection
-                document.body.style.overflow = '';                                                                                     // Modify element visual style property
+                setMenuOpen(false);
             }                                                                                                                          // Terminate block scope execution context
         });                                                                                                                            // Terminate block scope execution context
     });                                                                                                                                // Terminate block scope execution context
@@ -170,9 +175,7 @@ document.addEventListener('DOMContentLoaded', function () {                     
     document.addEventListener('click', function (e) {                                                                                  // Bind event listener DOM state
         if (window.innerWidth <= 1280) {                                                                                                // Evaluate boolean condition check logic
             if (!navbar.contains(e.target) && !navMenu.contains(e.target) && navMenu.classList.contains('active')) {                   // Keep menu open for clicks inside navMenu
-                navToggle.classList.remove('active');                                                                                  // Modify element class list collection
-                navMenu.classList.remove('active');                                                                                    // Modify element class list collection
-                document.body.style.overflow = '';                                                                                     // Modify element visual style property
+                setMenuOpen(false);
             }                                                                                                                          // Terminate block scope execution context
         }                                                                                                                              // Terminate block scope execution context
     });                                                                                                                                // Terminate block scope execution context
@@ -194,9 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {                     
      */
     window.addEventListener('resize', function () {                                                                                    // Bind event listener DOM state
         if (window.innerWidth > 1280) {                                                                                                 // Evaluate boolean condition check logic
-            if (navToggle) navToggle.classList.remove('active');                                                                       // Modify element class list collection
-            if (navMenu) navMenu.classList.remove('active');                                                                           // Modify element class list collection
-            document.body.style.overflow = '';                                                                                         // Modify element visual style property
+            setMenuOpen(false);
 
                                                                                                                                        // Remove active class from dropdowns
             document.querySelectorAll('.dropdown').forEach(dropdown => {                                                               // Query document selector node reference
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {                     
                 const target = document.querySelector(href);                                                                           // Initialize immutable variable state reference
                 if (target) {                                                                                                          // Evaluate boolean condition check logic
                     e.preventDefault();                                                                                                // Execute sequential statement instruction block
-                    const offsetTop = target.offsetTop - 80;                                                                           // Account for fixed navbar
+                    const offsetTop = target.offsetTop - 112;                                                                          // Account for fixed navbar
 
                     window.scrollTo({                                                                                                  // Execute sequential evaluation stream node
                         top: offsetTop,                                                                                                // Execute sequential evaluation stream node
@@ -265,10 +266,8 @@ document.addEventListener('DOMContentLoaded', function () {                     
                     });                                                                                                                // Terminate block scope execution context
 
                                                                                                                                        // Close mobile menu if open
-                    if (window.innerWidth <= 1280 && navMenu.classList.contains('active')) {                                            // Evaluate boolean condition check logic
-                        navToggle.classList.remove('active');                                                                          // Modify element class list collection
-                        navMenu.classList.remove('active');                                                                            // Modify element class list collection
-                        document.body.style.overflow = '';                                                                             // Modify element visual style property
+                    if (window.innerWidth <= 1280 && navMenu && navMenu.classList.contains('active')) {                                // Evaluate boolean condition check logic
+                        setMenuOpen(false);
                     }                                                                                                                  // Terminate block scope execution context
                 }                                                                                                                      // Terminate block scope execution context
             }                                                                                                                          // Terminate block scope execution context

@@ -425,40 +425,40 @@ function applyNeighborsResponse(data) {
         const lblMax     = Utils.escapeHtml(i18n.maxNeighbors || 'Max Neighbors');
 
         statsContainer.innerHTML = `
-            <div class="bg-white dark:bg-[#111] rounded-xl p-5 border border-black/10 dark:border-white/5 flex items-center justify-between min-w-[200px] flex-grow shadow-lg">
+            <div class="bg-white dark:bg-surface-darkCard rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between min-w-[200px] flex-grow shadow-sm">
                 <div>
-                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">${lblTotal}</h4>
-                    <p class="text-2xl font-bold text-black dark:text-white font-mono count-up" data-target="${data.stats.total_points}">0</p>
+                    <h4 class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">${lblTotal}</h4>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white font-mono count-up" data-target="${data.stats.total_points}">0</p>
                 </div>
-                <div class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                    <i class="fas fa-layer-group"></i>
+                <div class="h-10 w-10 rounded-full bg-sky-100 dark:bg-sky-500/10 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
                 </div>
             </div>
-            <div class="bg-white dark:bg-[#111] rounded-xl p-5 border border-black/10 dark:border-white/5 flex items-center justify-between min-w-[200px] flex-grow shadow-lg">
+            <div class="bg-white dark:bg-surface-darkCard rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between min-w-[200px] flex-grow shadow-sm">
                 <div>
-                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">${lblRegions}</h4>
-                    <p class="text-2xl font-bold text-black dark:text-white font-mono count-up" data-target="${data.stats.total_regions}">0</p>
+                    <h4 class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">${lblRegions}</h4>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white font-mono count-up" data-target="${data.stats.total_regions}">0</p>
                 </div>
-                <div class="h-10 w-10 rounded-full bg-purple-100 dark:bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
-                    <i class="fas fa-map-marked-alt"></i>
+                <div class="h-10 w-10 rounded-full bg-cyan-100 dark:bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
                 </div>
             </div>
-            <div class="bg-white dark:bg-[#111] rounded-xl p-5 border border-black/10 dark:border-white/5 flex items-center justify-between min-w-[200px] flex-grow shadow-lg">
+            <div class="bg-white dark:bg-surface-darkCard rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between min-w-[200px] flex-grow shadow-sm">
                 <div>
-                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">${lblAvg}</h4>
-                    <p class="text-2xl font-bold text-black dark:text-white font-mono count-up" data-target="${data.stats.avg_neighbors}" data-decimals="2">0</p>
+                    <h4 class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">${lblAvg}</h4>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white font-mono count-up" data-target="${data.stats.avg_neighbors}" data-decimals="2">0</p>
                 </div>
                 <div class="h-10 w-10 rounded-full bg-teal-100 dark:bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400">
-                    <i class="fas fa-network-wired"></i>
+                    <i class="fas fa-network-wired" aria-hidden="true"></i>
                 </div>
             </div>
-            <div class="bg-white dark:bg-[#111] rounded-xl p-5 border border-black/10 dark:border-white/5 flex items-center justify-between min-w-[200px] flex-grow shadow-lg">
+            <div class="bg-white dark:bg-surface-darkCard rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between min-w-[200px] flex-grow shadow-sm">
                 <div>
-                    <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">${lblMax}</h4>
-                    <p class="text-2xl font-bold text-black dark:text-white font-mono count-up" data-target="${data.stats.max_neighbors}">0</p>
+                    <h4 class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">${lblMax}</h4>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white font-mono count-up" data-target="${data.stats.max_neighbors}">0</p>
                 </div>
-                <div class="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                    <i class="fas fa-chart-bar"></i>
+                <div class="h-10 w-10 rounded-full bg-rose-100 dark:bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400">
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
                 </div>
             </div>
         `;
@@ -796,20 +796,28 @@ function drawCanvas() {
     }
 }
 
-function getPointAt(screenX, screenY) {
-    const thresholdSq = 100;                                                                                                           // 10px hit radius squared
+function getPointAt(screenX, screenY, hitRadius = 10) {
+    const thresholdSq = hitRadius * hitRadius;                                                                                         // Hit radius squared in canvas pixels
+    let closestIdx    = -1;
+    let closestDistSq = thresholdSq;
     for (let i = 0; i < canvasData.points.length; i++) {
         const pt = canvasData.points[i];
         const px = pt[0] * canvasData.scale + canvasData.offsetX;
         const py = -pt[1] * canvasData.scale + canvasData.offsetY;
         const dx = px - screenX;
         const dy = py - screenY;
-        if (dx * dx + dy * dy <= thresholdSq) return i;
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= closestDistSq) {
+            closestDistSq = d2;
+            closestIdx    = i;
+        }
     }
-    return -1;
+    return closestIdx;
 }
 
 function setupCanvasEvents(canvas) {
+    let touchState = { mode: 'none', startX: 0, startY: 0, moved: false, pinchDist: 0 };
+
     canvas.addEventListener('mousedown', (e) => {
         const rect            = canvas.getBoundingClientRect();
         canvasData.lastMouseX = e.clientX - rect.left;
@@ -857,6 +865,69 @@ function setupCanvasEvents(canvas) {
         canvasData.offsetY = y - (y - canvasData.offsetY) * zoomFactor;
         canvasData.scale  *= zoomFactor;
         requestAnimationFrame(() => drawCanvas());
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (e.touches.length === 1) {
+            e.preventDefault();
+            const x = e.touches[0].clientX - rect.left;
+            const y = e.touches[0].clientY - rect.top;
+            touchState            = { mode: 'pan', startX: x, startY: y, moved: false, pinchDist: 0 };
+            canvasData.lastMouseX = x;
+            canvasData.lastMouseY = y;
+        } else if (e.touches.length === 2) {
+            e.preventDefault();
+            const dx   = e.touches[1].clientX - e.touches[0].clientX;
+            const dy   = e.touches[1].clientY - e.touches[0].clientY;
+            touchState = { mode: 'pinch', startX: 0, startY: 0, moved: true, pinchDist: Math.hypot(dx, dy) };
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (touchState.mode === 'pan' && e.touches.length === 1) {
+            e.preventDefault();
+            const x = e.touches[0].clientX - rect.left;
+            const y = e.touches[0].clientY - rect.top;
+            if (Math.hypot(x - touchState.startX, y - touchState.startY) > 6) {
+                touchState.moved = true;
+            }
+            if (touchState.moved) {
+                canvasData.offsetX   += x - canvasData.lastMouseX;
+                canvasData.offsetY   += y - canvasData.lastMouseY;
+                canvasData.lastMouseX = x;
+                canvasData.lastMouseY = y;
+                requestAnimationFrame(() => drawCanvas());
+            }
+        } else if (touchState.mode === 'pinch' && e.touches.length === 2 && touchState.pinchDist > 0) {
+            e.preventDefault();
+            const dx         = e.touches[1].clientX - e.touches[0].clientX;
+            const dy         = e.touches[1].clientY - e.touches[0].clientY;
+            const newDist    = Math.hypot(dx, dy);
+            const midX       = (e.touches[0].clientX + e.touches[1].clientX) * 0.5 - rect.left;
+            const midY       = (e.touches[0].clientY + e.touches[1].clientY) * 0.5 - rect.top;
+            const zoomFactor = newDist / touchState.pinchDist;
+
+            canvasData.offsetX   = midX - (midX - canvasData.offsetX) * zoomFactor;
+            canvasData.offsetY   = midY - (midY - canvasData.offsetY) * zoomFactor;
+            canvasData.scale    *= zoomFactor;
+            touchState.pinchDist = newDist;
+            requestAnimationFrame(() => drawCanvas());
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', () => {
+        if (touchState.mode === 'pan' && !touchState.moved) {
+            const mathX        = (touchState.startX - canvasData.offsetX) / canvasData.scale;
+            const mathY        = -(touchState.startY - canvasData.offsetY) / canvasData.scale;
+            const coordDisplay = document.getElementById('coordinatesDisplay');
+            if (coordDisplay) coordDisplay.textContent = `X: ${formatSci(mathX)}, Y: ${formatSci(mathY)}`;
+
+            canvasData.hoverIdx = getPointAt(touchState.startX, touchState.startY, 22);
+            requestAnimationFrame(() => drawCanvas());
+        }
+        touchState.mode = 'none';
     });
 }
 

@@ -15,6 +15,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       colors: {
         apple: {
@@ -23,6 +24,18 @@ module.exports = {
           blue: '#0066cc',
           blueHover: '#004499',
           gray: '#86868b'
+        },
+        surface: {
+          light: '#F8FAFC',
+          dark: '#0B1120',
+          darkCard: '#0F172A',
+          darkElevated: '#162033',
+          darkCanvas: '#080E1A',
+        },
+        brand: {
+          blue: '#0284C7',
+          sky: '#38BDF8',
+          coral: '#DC2626',
         }
       },
       boxShadow: {

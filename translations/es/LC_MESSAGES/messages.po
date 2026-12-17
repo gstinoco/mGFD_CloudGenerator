@@ -1236,14 +1236,14 @@ msgstr "Ejercicio de sus derechos"
 #: templates/pages/privacy_notice.html:241
 msgid ""
 "To exercise any of these rights, please contact us at <a "
-"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark"
-":text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 "
+"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-sky-600 dark"
+":text-sky-400 hover:text-sky-500 dark:hover:text-sky-300 "
 "hover:underline transition-colors\">gerardo.tinoco@umich.mx</a>. We will "
 "respond to your request within 30 days."
 msgstr ""
 "Para ejercer cualquiera de estos derechos, contáctenos en <a "
-"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-indigo-600 dark"
-":text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 "
+"href=\"mailto:gerardo.tinoco@umich.mx\" class=\"text-sky-600 dark"
+":text-sky-400 hover:text-sky-500 dark:hover:text-sky-300 "
 "hover:underline transition-colors\">gerardo.tinoco@umich.mx</a>. "
 "Responderemos a su solicitud en un plazo de 30 días."
 
@@ -2472,6 +2472,82 @@ msgstr "Región"
 #~ "Calcula relaciones de K-vecinos más "
 #~ "cercanos para construir las estrellas en"
 #~ " solucionadores mGFD."
+
+#: templates/base.html:35
+msgid "2D Point Cloud and Contour Generator"
+msgstr "Generador de Contornos y Nubes de Puntos 2D"
+
+#: templates/base.html:36
+msgid "Web platform for extracting 2D geometric contours from images, generating unstructured point clouds with holes, and analyzing regional neighbors for meshless mGFD workflows."
+msgstr "Plataforma web para extraer contornos geométricos 2D desde imágenes, generar nubes de puntos no estructuradas con huecos y analizar vecinos por región en flujos de trabajo mGFD sin malla."
+
+#: templates/base.html:40
+msgid "mGFD CloudGenerator 2D point cloud and Lake Pátzcuaro preview card"
+msgstr "Tarjeta de presentación de mGFD CloudGenerator con nube de puntos 2D del Lago de Pátzcuaro"
+
+#: templates/pages/about.html:28
+msgid "About mGFD CloudGenerator"
+msgstr "Acerca de mGFD CloudGenerator"
+
+#: templates/pages/about.html:29
+msgid "Research team at UMSNH, sponsoring institutions, Software Impacts publication, and BibTeX citation for mGFD CloudGenerator."
+msgstr "Equipo de investigación en la UMSNH, instituciones patrocinadoras, publicación en Software Impacts y cita BibTeX de mGFD CloudGenerator."
+
+#: templates/pages/examples.html:28
+msgid "Examples Gallery"
+msgstr "Galería de Ejemplos"
+
+#: templates/pages/examples.html:29
+msgid "Browse real-world 2D lake domains and download contour and unstructured point cloud datasets for mGFD validation."
+msgstr "Explora dominios reales de lagos en 2D y descarga conjuntos de contornos y nubes de puntos no estructuradas para validar métodos mGFD."
+
+#: templates/pages/privacy_notice.html:29
+msgid "Privacy notice covering temporary image and coordinate processing, automatic 60-minute artifact removal, and cookie usage."
+msgstr "Aviso de privacidad sobre el procesamiento temporal de imágenes y coordenadas, la eliminación automática de archivos cada 60 minutos y el uso de cookies."
+
+#: templates/tools/cloud_generator.html:31
+msgid "Generate regular or natural 2D unstructured point clouds from boundary CSV files with configurable node density and interior hole meshing."
+msgstr "Genera nubes de puntos 2D no estructuradas regulares o naturales a partir de archivos CSV de contorno con densidad configurable y huecos interiores."
+
+#: templates/tools/contour_creator.html:31
+msgid "Extract closed 2D geometric contours and interior holes from images with OpenCV Flood Fill, brush refinement, and CSV, GeoJSON, SVG, or DXF export."
+msgstr "Extrae contornos geométricos 2D cerrados y huecos interiores desde imágenes con Flood Fill de OpenCV, refinamiento con pincel y exportación a CSV, GeoJSON, SVG o DXF."
+
+#: templates/tools/neighbors.html:31
+msgid "Compute region-isolated k-nearest neighbor stencils for mGFD simulations, inspect local stars on the canvas, and export connectivity graphs."
+msgstr "Calcula vecindades k más cercanas aisladas por región para simulaciones mGFD, inspecciona estrellas locales en el lienzo y exporta gráficas de conectividad."
+
+#: templates/tools/viewer.html:31
+msgid "Inspect 2D point clouds interactively with pan and zoom, node editing, O(N) spatial spacing metrics, and CSV, SVG, or PNG export."
+msgstr "Inspecciona nubes de puntos 2D de forma interactiva con desplazamiento, acercamiento, edición de nodos, métricas espaciales O(N) y exportación a CSV, SVG o PNG."
+
+#: templates/base.html:132
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+#: templates/base.html:138
+msgid "Primary Navigation"
+msgstr "Navegación principal"
+
+#: templates/base.html:201
+msgid "Toggle theme"
+msgstr "Cambiar tema"
+
+#: templates/base.html:214
+msgid "Toggle menu"
+msgstr "Abrir menú"
+
+#: templates/pages/examples.html:49
+msgid "Real-world case studies."
+msgstr "Casos de estudio reales."
+
+#: templates/pages/examples.html:71
+msgid "Switch Original / Point Cloud preview"
+msgstr "Alternar vista Original / Nube de puntos"
+
+#: templates/tools/contour_creator.html:85 templates/tools/cloud_generator.html:89 templates/tools/viewer.html:73 templates/tools/neighbors.html:73
+msgid "View Guide"
+msgstr "Ver guía"
 
 #~ msgid ""
 #~ "Your privacy and intellectual property "

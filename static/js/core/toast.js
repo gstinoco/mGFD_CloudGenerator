@@ -61,8 +61,8 @@ window.showToast = function (title, message, type = 'info', duration = 4000) {
 
     const toast     = document.createElement('div');                                                                                   // Build toast root node
     toast.className = (                                                                                                                // Light and Dark theme styling
-        'pointer-events-auto flex items-start gap-3 w-80 p-4 rounded-2xl border border-black/10 dark:border-white/10 '
-        + 'bg-white/95 dark:bg-[#111]/95 backdrop-blur-xl shadow-2xl transform transition-all duration-300 translate-x-full opacity-0'
+        'pointer-events-auto flex items-start gap-3 w-80 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 '
+        + 'bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xl shadow-2xl transform transition-all duration-300 translate-x-full opacity-0'
     );
 
     let iconClass = 'fa-info-circle text-blue-600 dark:text-blue-400';                                                                 // Default info icon classes

@@ -8,6 +8,8 @@ Overview:
 Public API:
     home
     health
+    robots_txt
+    sitemap_xml
     set_language
     examples
     about
@@ -33,9 +35,11 @@ Last Modification:
     December, 2026.
 """
 
-from flask import current_app, jsonify, make_response, redirect, render_template, request, url_for                                      # Flask core components
+from xml.sax.saxutils import escape as xml_escape                                                                                     # Safe XML character escaping
+from flask import Response, current_app, jsonify, make_response, redirect, render_template, request, url_for                            # Flask core components
 from flask_babel import gettext as _                                                                                                    # Localization helper
 
+from cloudgen.config import resolve_public_base_url                                                                                     # Canonical external URL resolver
 from cloudgen.services.security import is_safe_redirect_url                                                                               # Open redirect guard
 
 from . import main_bp                                                                                                                   # Import main Blueprint
@@ -258,3 +262,87 @@ def privacy_notice():
         html          str             Rendered HTML template for the privacy notice page.
     """
     return render_template('pages/privacy_notice.html')                                                                                 # Render and return privacy template
+
+
+def _resolve_site_url() -> str:
+    """
+    _resolve_site_url
+    Return the resolved public base URL for the active request without a trailing slash.
+
+    Input:
+        None
+
+    Output:
+        base_url      str             Normalized canonical root URL.
+    """
+    return resolve_public_base_url(request, current_app.config.get('SITE_URL', ''))                                                     # Resolve dynamic or explicit base URL
+
+
+@main_bp.route('/robots.txt')                                                                                                           # Bind crawler policy endpoint
+def robots_txt():
+    """
+    robots_txt
+    Serve crawler directives and sitemap location for search engines.
+
+    Input:
+        None
+
+    Output:
+        response      Response        Plain-text robots.txt directives.
+    """
+    base_url = _resolve_site_url()                                                                                                      # Resolve canonical base URL
+    lines    = [                                                                                                                        # Build crawler rules
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /uploads/',
+        'Disallow: /output/',
+        'Disallow: /download_',
+        'Disallow: /health',
+        '',
+        f'Sitemap: {base_url}/sitemap.xml',
+        '',
+    ]
+    return Response('\n'.join(lines), mimetype='text/plain; charset=utf-8')                                                             # Return plain text response
+
+
+@main_bp.route('/sitemap.xml')                                                                                                          # Bind XML sitemap endpoint
+def sitemap_xml():
+    """
+    sitemap_xml
+    Serve an XML sitemap covering every public HTML page of the application.
+
+    Input:
+        None
+
+    Output:
+        response      Response        UTF-8 XML sitemap document.
+    """
+    base_url = _resolve_site_url()                                                                                                      # Resolve canonical base URL
+    entries  = [                                                                                                                        # Public crawlable routes
+        ('/',                'weekly',  '1.0'),
+        ('/contour_creator', 'monthly', '0.9'),
+        ('/cloud_generator', 'monthly', '0.9'),
+        ('/viewer',          'monthly', '0.8'),
+        ('/neighbors',       'monthly', '0.8'),
+        ('/examples',        'monthly', '0.8'),
+        ('/about',           'monthly', '0.7'),
+        ('/privacy_notice',  'yearly',  '0.4'),
+    ]
+    url_blocks = []                                                                                                                     # Collect <url> elements
+    for path, changefreq, priority in entries:
+        loc = xml_escape(f'{base_url}/' if path == '/' else f'{base_url}{path}')                                                        # Build canonical URL safely
+        url_blocks.append(
+            f'  <url>\n'
+            f'    <loc>{loc}</loc>\n'
+            f'    <changefreq>{changefreq}</changefreq>\n'
+            f'    <priority>{priority}</priority>\n'
+            f'  </url>'
+        )
+
+    xml_doc = (                                                                                                                         # Assemble valid sitemap XML
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '\n'.join(url_blocks)
+        + '\n</urlset>\n'
+    )
+    return Response(xml_doc, mimetype='application/xml; charset=utf-8')                                                                 # Return XML sitemap response

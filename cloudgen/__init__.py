@@ -47,6 +47,7 @@ from cloudgen.config import (                                                   
     MAX_UPLOAD_MB,                                                                                                                      # Upload limit in megabytes
     SUPPORTED_LANGUAGES,                                                                                                                # Allowed UI language codes
     build_runtime_config,                                                                                                               # Runtime config factory
+    resolve_public_base_url,                                                                                                            # Canonical external URL resolver
 )
 from cloudgen.routes import register_blueprints                                                                                         # Blueprint registrar
 from cloudgen.tasks.cleanup import start_cleanup_scheduler                                                                              # Periodic artifact cleanup launcher
@@ -160,11 +161,18 @@ def create_app(
         Output:
             context   dict            Global template context dictionary.
         """
+        site_url = resolve_public_base_url(request, flask_app.config.get('SITE_URL', ''))                                               # Resolve canonical public base URL
+        canonical_url = f'{site_url}/' if request.path == '/' else f'{site_url}{request.path}'                                          # Canonical URL for current route
+        static_prefix = flask_app.static_url_path.rstrip('/')                                                                           # Static assets mount path
+        og_image_url  = f'{site_url}{static_prefix}/images/og-image.png'                                                                # Absolute social preview card URL
         return {                                                                                                                        # Expose globals across every template
             'APP_VERSION':   flask_app.config.get('APP_VERSION', APP_VERSION),
             'MAX_UPLOAD_MB': MAX_UPLOAD_MB,
             'CURRENT_YEAR':  CURRENT_YEAR,
             'CURRENT_LANG':  get_locale(),
+            'SITE_URL':      site_url,
+            'CANONICAL_URL': canonical_url,
+            'OG_IMAGE_URL':  og_image_url,
         }
 
     @flask_app.errorhandler(413)

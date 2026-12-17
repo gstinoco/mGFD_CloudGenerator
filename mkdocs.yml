@@ -11,6 +11,7 @@ copyright: "MIT License - Universidad Michoacana de San Nicolás de Hidalgo (UMS
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: en
   logo: assets/images/icon-dark.svg
   favicon: assets/images/icon.svg
